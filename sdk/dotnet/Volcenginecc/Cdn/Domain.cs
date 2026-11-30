@@ -25,454 +25,10 @@ namespace Volcengine.Pulumi.Volcenginecc.Cdn
     /// {
     ///     var cDNDomainDemo = new Volcenginecc.Cdn.Domain("CDNDomainDemo", new()
     ///     {
-    ///         AreaAccessRule = new Volcenginecc.Cdn.Inputs.DomainAreaAccessRuleArgs
-    ///         {
-    ///             Rule_type = "",
-    ///             Switch = false,
-    ///         },
-    ///         Caches = new[]
-    ///         {
-    ///             new Volcenginecc.Cdn.Inputs.DomainCacheArgs
-    ///             {
-    ///                 Cache_action = 
-    ///                 {
-    ///                     { "action", "cache" },
-    ///                     { "defaultPolicy", "force_cache" },
-    ///                     { "ttl", 2 },
-    ///                 },
-    ///                 Condition = new Volcenginecc.Cdn.Inputs.DomainCacheConditionArgs
-    ///                 {
-    ///                     ConditionRule = new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "name", "" },
-    ///                             { "object", "path" },
-    ///                             { "operator", "match" },
-    ///                             { "type", "url" },
-    ///                             { "value", "/index.shtml;/index.html;/index.php;/index.aspx;/index.htm;/;/C" },
-    ///                         },
-    ///                     },
-    ///                     Connective = "OR",
-    ///                 },
-    ///             },
-    ///             new Volcenginecc.Cdn.Inputs.DomainCacheArgs
-    ///             {
-    ///                 Cache_action = 
-    ///                 {
-    ///                     { "action", "cache" },
-    ///                     { "defaultPolicy", "default" },
-    ///                     { "ttl", 0 },
-    ///                 },
-    ///                 Condition = new Volcenginecc.Cdn.Inputs.DomainCacheConditionArgs
-    ///                 {
-    ///                     ConditionRule = new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "name", "" },
-    ///                             { "object", "filetype" },
-    ///                             { "operator", "match" },
-    ///                             { "type", "url" },
-    ///                             { "value", "php;jsp;asp;aspx" },
-    ///                         },
-    ///                     },
-    ///                     Connective = "OR",
-    ///                 },
-    ///             },
-    ///             new Volcenginecc.Cdn.Inputs.DomainCacheArgs
-    ///             {
-    ///                 Cache_action = 
-    ///                 {
-    ///                     { "action", "cache" },
-    ///                     { "defaultPolicy", "default" },
-    ///                     { "ttl", 2592000 },
-    ///                 },
-    ///                 Condition = new Volcenginecc.Cdn.Inputs.DomainCacheConditionArgs
-    ///                 {
-    ///                     ConditionRule = new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "name", "" },
-    ///                             { "object", "directory" },
-    ///                             { "operator", "match" },
-    ///                             { "type", "url" },
-    ///                             { "value", "/" },
-    ///                         },
-    ///                     },
-    ///                     Connective = "OR",
-    ///                 },
-    ///             },
-    ///         },
-    ///         CacheKeys = new[]
-    ///         {
-    ///             new Volcenginecc.Cdn.Inputs.DomainCacheKeyArgs
-    ///             {
-    ///                 Cache_key_action = 
-    ///                 {
-    ///                     { "cacheKeyComponents", new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "action", "exclude" },
-    ///                             { "ignoreCase", false },
-    ///                             { "object", "queryString" },
-    ///                             { "subobject", "*" },
-    ///                         },
-    ///                     } },
-    ///                 },
-    ///                 Condition = new Volcenginecc.Cdn.Inputs.DomainCacheKeyConditionArgs
-    ///                 {
-    ///                     ConditionRule = new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "name", "" },
-    ///                             { "object", "path" },
-    ///                             { "operator", "match" },
-    ///                             { "type", "url" },
-    ///                             { "value", "/A" },
-    ///                         },
-    ///                     },
-    ///                     Connective = "OR",
-    ///                 },
-    ///             },
-    ///             new Volcenginecc.Cdn.Inputs.DomainCacheKeyArgs
-    ///             {
-    ///                 Cache_key_action = 
-    ///                 {
-    ///                     { "cacheKeyComponents", new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "action", "includePart" },
-    ///                             { "ignoreCase", true },
-    ///                             { "object", "queryString" },
-    ///                             { "subobject", "A" },
-    ///                         },
-    ///                     } },
-    ///                 },
-    ///                 Condition = new Volcenginecc.Cdn.Inputs.DomainCacheKeyConditionArgs
-    ///                 {
-    ///                     ConditionRule = new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "name", "" },
-    ///                             { "object", "filetype" },
-    ///                             { "operator", "match" },
-    ///                             { "type", "url" },
-    ///                             { "value", "jpg;jpeg;png;gif;webp;bmp;ico;tiff;htm;shtml;html;css;js;xml;json;bin;zip;rar;ipa;apk;sis;xap;msi;exe;cab;7z;txt;wmv;mp3;wma;ogg;flv;mp4;avi;mpg;mpeg;f4v;hlv;rmvb;rm;3pg;img;m3u8;ts;swf;A" },
-    ///                         },
-    ///                     },
-    ///                     Connective = "OR",
-    ///                 },
-    ///             },
-    ///             new Volcenginecc.Cdn.Inputs.DomainCacheKeyArgs
-    ///             {
-    ///                 Cache_key_action = 
-    ///                 {
-    ///                     { "cacheKeyComponents", new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "action", "include" },
-    ///                             { "ignoreCase", false },
-    ///                             { "object", "queryString" },
-    ///                             { "subobject", "*" },
-    ///                         },
-    ///                     } },
-    ///                 },
-    ///                 Condition = new Volcenginecc.Cdn.Inputs.DomainCacheKeyConditionArgs
-    ///                 {
-    ///                     ConditionRule = new[]
-    ///                     {
-    ///                         
-    ///                         {
-    ///                             { "name", "" },
-    ///                             { "object", "directory" },
-    ///                             { "operator", "match" },
-    ///                             { "type", "url" },
-    ///                             { "value", "/" },
-    ///                         },
-    ///                     },
-    ///                     Connective = "OR",
-    ///                 },
-    ///             },
-    ///         },
-    ///         Compression = new Volcenginecc.Cdn.Inputs.DomainCompressionArgs
-    ///         {
-    ///             Compression_rules = new[]
-    ///             {
-    ///                 
-    ///                 {
-    ///                     { "compressionAction", 
-    ///                     {
-    ///                         { "compressionFormat", "all" },
-    ///                         { "compressionTarget", "*" },
-    ///                         { "compressionType", new[]
-    ///                         {
-    ///                             "gzip",
-    ///                             "br",
-    ///                         } },
-    ///                         { "maxFileSizeKb", 2048 },
-    ///                         { "minFileSizeKb", 0 },
-    ///                     } },
-    ///                     { "condition", 
-    ///                     {
-    ///                         { "conditionRule", new[]
-    ///                         {
-    ///                             
-    ///                             {
-    ///                                 { "name", "" },
-    ///                                 { "object", "path" },
-    ///                                 { "operator", "match" },
-    ///                                 { "type", "url" },
-    ///                                 { "value", "/F" },
-    ///                             },
-    ///                         } },
-    ///                         { "connective", "OR" },
-    ///                     } },
-    ///                 },
-    ///                 
-    ///                 {
-    ///                     { "compressionAction", 
-    ///                     {
-    ///                         { "compressionFormat", "all" },
-    ///                         { "compressionTarget", "*" },
-    ///                         { "compressionType", new[]
-    ///                         {
-    ///                             "gzip",
-    ///                             "br",
-    ///                         } },
-    ///                         { "maxFileSizeKb", 2048 },
-    ///                         { "minFileSizeKb", 0 },
-    ///                     } },
-    ///                     { "condition", 
-    ///                     {
-    ///                         { "conditionRule", new[]
-    ///                         {
-    ///                             
-    ///                             {
-    ///                                 { "name", "" },
-    ///                                 { "object", "directory" },
-    ///                                 { "operator", "match" },
-    ///                                 { "type", "url" },
-    ///                                 { "value", "/E/" },
-    ///                             },
-    ///                         } },
-    ///                         { "connective", "OR" },
-    ///                     } },
-    ///                 },
-    ///                 
-    ///                 {
-    ///                     { "compressionAction", 
-    ///                     {
-    ///                         { "compressionFormat", "all" },
-    ///                         { "compressionTarget", "*" },
-    ///                         { "compressionType", new[]
-    ///                         {
-    ///                             "gzip",
-    ///                             "br",
-    ///                         } },
-    ///                         { "maxFileSizeKb", 2048 },
-    ///                         { "minFileSizeKb", 0 },
-    ///                     } },
-    ///                     { "condition", 
-    ///                     {
-    ///                         { "conditionRule", new[]
-    ///                         {
-    ///                             
-    ///                             {
-    ///                                 { "name", "" },
-    ///                                 { "object", "filetype" },
-    ///                                 { "operator", "match" },
-    ///                                 { "type", "url" },
-    ///                                 { "value", "D" },
-    ///                             },
-    ///                         } },
-    ///                         { "connective", "OR" },
-    ///                     } },
-    ///                 },
-    ///                 
-    ///                 {
-    ///                     { "compressionAction", 
-    ///                     {
-    ///                         { "compressionFormat", "default" },
-    ///                         { "compressionTarget", "*" },
-    ///                         { "compressionType", new[]
-    ///                         {
-    ///                             "gzip",
-    ///                         } },
-    ///                         { "maxFileSizeKb", 2048 },
-    ///                         { "minFileSizeKb", 0 },
-    ///                     } },
-    ///                 },
-    ///             },
-    ///             Switch = true,
-    ///         },
-    ///         ConditionalOrigin = new Volcenginecc.Cdn.Inputs.DomainConditionalOriginArgs
-    ///         {
-    ///             Origin_rules = new[]
-    ///             {
-    ///                 
-    ///                 {
-    ///                     { "actions", 
-    ///                     {
-    ///                         { "originLines", new[]
-    ///                         {
-    ///                             
-    ///                             {
-    ///                                 { "address", "192.168.0.4" },
-    ///                                 { "httpPort", "80" },
-    ///                                 { "httpsPort", "443" },
-    ///                                 { "instanceType", "ip" },
-    ///                                 { "originHost", "192.168.0.5" },
-    ///                             },
-    ///                             
-    ///                             {
-    ///                                 { "address", "192.168.0.5" },
-    ///                                 { "httpPort", "80" },
-    ///                                 { "httpsPort", "443" },
-    ///                                 { "instanceType", "ip" },
-    ///                                 { "originHost", "192.168.0.6" },
-    ///                             },
-    ///                         } },
-    ///                     } },
-    ///                     { "condition", 
-    ///                     {
-    ///                         { "conditionGroups", new[]
-    ///                         {
-    ///                             
-    ///                             {
-    ///                                 { "condition", 
-    ///                                 {
-    ///                                     { "object", "path" },
-    ///                                     { "operator", "equal" },
-    ///                                     { "value", new[]
-    ///                                     {
-    ///                                         "/a",
-    ///                                     } },
-    ///                                 } },
-    ///                             },
-    ///                             
-    ///                             {
-    ///                                 { "condition", 
-    ///                                 {
-    ///                                     { "object", "directory" },
-    ///                                     { "operator", "equal" },
-    ///                                     { "value", new[]
-    ///                                     {
-    ///                                         "/b/",
-    ///                                     } },
-    ///                                 } },
-    ///                             },
-    ///                             
-    ///                             {
-    ///                                 { "condition", 
-    ///                                 {
-    ///                                     { "object", "filetype" },
-    ///                                     { "operator", "equal" },
-    ///                                     { "value", new[]
-    ///                                     {
-    ///                                         "c",
-    ///                                     } },
-    ///                                 } },
-    ///                             },
-    ///                             
-    ///                             {
-    ///                                 { "condition", 
-    ///                                 {
-    ///                                     { "object", "client_ip" },
-    ///                                     { "operator", "equal" },
-    ///                                     { "value", new[]
-    ///                                     {
-    ///                                         "192.168.0.3",
-    ///                                     } },
-    ///                                 } },
-    ///                             },
-    ///                             
-    ///                             {
-    ///                                 { "condition", 
-    ///                                 {
-    ///                                     { "object", "client_ip_operator" },
-    ///                                     { "operator", "belong" },
-    ///                                     { "value", new[]
-    ///                                     {
-    ///                                         "CT",
-    ///                                         "CM",
-    ///                                         "CU",
-    ///                                         "CMTIETONG",
-    ///                                         "CBN",
-    ///                                         "CERNET",
-    ///                                         "DRPENG",
-    ///                                     } },
-    ///                                 } },
-    ///                             },
-    ///                         } },
-    ///                         { "connective", "and" },
-    ///                         { "isGroup", true },
-    ///                     } },
-    ///                 },
-    ///             },
-    ///             Switch = true,
-    ///         },
-    ///         CustomErrorPage = new Volcenginecc.Cdn.Inputs.DomainCustomErrorPageArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         CustomizeAccessRule = new Volcenginecc.Cdn.Inputs.DomainCustomizeAccessRuleArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         DomainValue = "ccapi-test-web.com",
-    ///         DownloadSpeedLimit = new Volcenginecc.Cdn.Inputs.DomainDownloadSpeedLimitArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         FollowRedirect = true,
-    ///         Https = new Volcenginecc.Cdn.Inputs.DomainHttpsArgs
-    ///         {
-    ///             Disable_http = false,
-    ///             Forced_redirect = 
-    ///             {
-    ///                 { "enableForcedRedirect", false },
-    ///                 { "statusCode", "301" },
-    ///             },
-    ///             Http2 = false,
-    ///             Hsts = new Volcenginecc.Cdn.Inputs.DomainHttpsHstsArgs
-    ///             {
-    ///                 Switch = false,
-    ///                 Ttl = 0,
-    ///             },
-    ///             Ocsp = false,
-    ///             Switch = false,
-    ///         },
-    ///         HttpForcedRedirect = new Volcenginecc.Cdn.Inputs.DomainHttpForcedRedirectArgs
-    ///         {
-    ///             Enable_forced_redirect = false,
-    ///             Status_code = "301",
-    ///         },
-    ///         IPv6 = new Volcenginecc.Cdn.Inputs.DomainIPv6Args
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         MethodDeniedRule = new Volcenginecc.Cdn.Inputs.DomainMethodDeniedRuleArgs
-    ///         {
-    ///             Methods = "",
-    ///             Switch = false,
-    ///         },
-    ///         MultiRange = new Volcenginecc.Cdn.Inputs.DomainMultiRangeArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         OfflineCache = new Volcenginecc.Cdn.Inputs.DomainOfflineCacheArgs
-    ///         {
-    ///             Object = "",
-    ///             Status_code = "",
-    ///             Switch = false,
-    ///         },
+    ///         DomainValue = "cdn-ve.example.com",
+    ///         Project = "default",
+    ///         ServiceType = "web",
+    ///         ServiceRegion = "outside_chinese_mainland",
     ///         Origins = new[]
     ///         {
     ///             new Volcenginecc.Cdn.Inputs.DomainOriginArgs
@@ -483,53 +39,248 @@ namespace Volcengine.Pulumi.Volcenginecc.Cdn
     ///                     {
     ///                         
     ///                         {
-    ///                             { "address", "192.168.0.1" },
-    ///                             { "httpPort", "80" },
-    ///                             { "httpsPort", "443" },
+    ///                             { "address", "192.0.2.10" },
     ///                             { "instanceType", "ip" },
-    ///                             { "originHost", "a.com" },
     ///                             { "originType", "primary" },
-    ///                             { "privateBucketAccess", false },
     ///                             { "weight", "1" },
     ///                         },
     ///                         
     ///                         {
-    ///                             { "address", "b.com" },
-    ///                             { "httpPort", "80" },
-    ///                             { "httpsPort", "443" },
+    ///                             { "address", "origin-ve.example.com" },
     ///                             { "instanceType", "domain" },
-    ///                             { "originHost", "c.com" },
     ///                             { "originType", "primary" },
-    ///                             { "privateBucketAccess", false },
+    ///                             { "originHost", "origin-ve.example.com" },
     ///                             { "weight", "1" },
     ///                         },
     ///                         
     ///                         {
-    ///                             { "address", "ccapi-test-red.tos-cn-beijing.volces.com" },
-    ///                             { "httpPort", "" },
-    ///                             { "httpsPort", "" },
+    ///                             { "address", "bucket-ve.example.com" },
     ///                             { "instanceType", "tos" },
-    ///                             { "originHost", "ccapi-test-red.tos-cn-beijing.volces.com" },
     ///                             { "originType", "primary" },
     ///                             { "privateBucketAccess", true },
-    ///                             { "privateBucketAuth", 
-    ///                             {
-    ///                                 { "authType", "tos" },
-    ///                                 { "switch", true },
-    ///                             } },
     ///                             { "weight", "1" },
     ///                         },
     ///                         
     ///                         {
-    ///                             { "address", "192.168.0.2" },
-    ///                             { "httpPort", "80" },
-    ///                             { "httpsPort", "443" },
+    ///                             { "address", "192.0.2.20" },
     ///                             { "instanceType", "ip" },
-    ///                             { "originHost", "d.com" },
     ///                             { "originType", "backup" },
-    ///                             { "privateBucketAccess", false },
     ///                             { "weight", "1" },
     ///                         },
+    ///                     } },
+    ///                 },
+    ///             },
+    ///         },
+    ///         OriginProtocol = "followclient",
+    ///         FollowRedirect = true,
+    ///         OriginRange = true,
+    ///         Caches = new[]
+    ///         {
+    ///             new Volcenginecc.Cdn.Inputs.DomainCacheArgs
+    ///             {
+    ///                 Condition = new Volcenginecc.Cdn.Inputs.DomainCacheConditionArgs
+    ///                 {
+    ///                     Connective = "OR",
+    ///                     ConditionRule = new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "type", "url" },
+    ///                             { "object", "path" },
+    ///                             { "operator", "match" },
+    ///                             { "value", "/index.html;/" },
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Cache_action = 
+    ///                 {
+    ///                     { "action", "cache" },
+    ///                     { "defaultPolicy", "force_cache" },
+    ///                     { "ttl", 60 },
+    ///                 },
+    ///             },
+    ///             new Volcenginecc.Cdn.Inputs.DomainCacheArgs
+    ///             {
+    ///                 Condition = new Volcenginecc.Cdn.Inputs.DomainCacheConditionArgs
+    ///                 {
+    ///                     Connective = "OR",
+    ///                     ConditionRule = new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "type", "url" },
+    ///                             { "object", "filetype" },
+    ///                             { "operator", "match" },
+    ///                             { "value", "php;jsp;asp;aspx" },
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Cache_action = 
+    ///                 {
+    ///                     { "action", "cache" },
+    ///                     { "defaultPolicy", "default" },
+    ///                     { "ttl", 0 },
+    ///                 },
+    ///             },
+    ///             new Volcenginecc.Cdn.Inputs.DomainCacheArgs
+    ///             {
+    ///                 Condition = new Volcenginecc.Cdn.Inputs.DomainCacheConditionArgs
+    ///                 {
+    ///                     Connective = "OR",
+    ///                     ConditionRule = new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "type", "url" },
+    ///                             { "object", "directory" },
+    ///                             { "operator", "match" },
+    ///                             { "value", "/" },
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Cache_action = 
+    ///                 {
+    ///                     { "action", "cache" },
+    ///                     { "defaultPolicy", "default" },
+    ///                     { "ttl", 86400 },
+    ///                 },
+    ///             },
+    ///         },
+    ///         CacheKeys = new[]
+    ///         {
+    ///             new Volcenginecc.Cdn.Inputs.DomainCacheKeyArgs
+    ///             {
+    ///                 Condition = new Volcenginecc.Cdn.Inputs.DomainCacheKeyConditionArgs
+    ///                 {
+    ///                     Connective = "OR",
+    ///                     ConditionRule = new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "type", "url" },
+    ///                             { "object", "directory" },
+    ///                             { "operator", "match" },
+    ///                             { "value", "/static/" },
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Cache_key_action = 
+    ///                 {
+    ///                     { "cacheKeyComponents", new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "action", "includePart" },
+    ///                             { "object", "queryString" },
+    ///                             { "subobject", "v" },
+    ///                         },
+    ///                     } },
+    ///                 },
+    ///             },
+    ///             new Volcenginecc.Cdn.Inputs.DomainCacheKeyArgs
+    ///             {
+    ///                 Condition = new Volcenginecc.Cdn.Inputs.DomainCacheKeyConditionArgs
+    ///                 {
+    ///                     Connective = "OR",
+    ///                     ConditionRule = new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "type", "url" },
+    ///                             { "object", "directory" },
+    ///                             { "operator", "match" },
+    ///                             { "value", "/" },
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 Cache_key_action = 
+    ///                 {
+    ///                     { "cacheKeyComponents", new[]
+    ///                     {
+    ///                         
+    ///                         {
+    ///                             { "action", "include" },
+    ///                             { "object", "queryString" },
+    ///                             { "subobject", "*" },
+    ///                         },
+    ///                     } },
+    ///                 },
+    ///             },
+    ///         },
+    ///         Compression = new Volcenginecc.Cdn.Inputs.DomainCompressionArgs
+    ///         {
+    ///             Switch = true,
+    ///             Compression_rules = new[]
+    ///             {
+    ///                 
+    ///                 {
+    ///                     { "condition", 
+    ///                     {
+    ///                         { "connective", "OR" },
+    ///                         { "conditionRule", new[]
+    ///                         {
+    ///                             
+    ///                             {
+    ///                                 { "type", "url" },
+    ///                                 { "object", "directory" },
+    ///                                 { "operator", "match" },
+    ///                                 { "value", "/static/" },
+    ///                             },
+    ///                         } },
+    ///                     } },
+    ///                     { "compressionAction", 
+    ///                     {
+    ///                         { "compressionFormat", "all" },
+    ///                         { "compressionTarget", "*" },
+    ///                         { "compressionType", new[]
+    ///                         {
+    ///                             "gzip",
+    ///                             "br",
+    ///                         } },
+    ///                         { "minFileSizeKb", 0 },
+    ///                         { "maxFileSizeKb", 2048 },
+    ///                     } },
+    ///                 },
+    ///             },
+    ///         },
+    ///         ConditionalOrigin = new Volcenginecc.Cdn.Inputs.DomainConditionalOriginArgs
+    ///         {
+    ///             Switch = true,
+    ///             Origin_rules = new[]
+    ///             {
+    ///                 
+    ///                 {
+    ///                     { "condition", 
+    ///                     {
+    ///                         { "connective", "and" },
+    ///                         { "isGroup", true },
+    ///                         { "conditionGroups", new[]
+    ///                         {
+    ///                             
+    ///                             {
+    ///                                 { "condition", 
+    ///                                 {
+    ///                                     { "object", "directory" },
+    ///                                     { "operator", "equal" },
+    ///                                     { "value", new[]
+    ///                                     {
+    ///                                         "/api/",
+    ///                                     } },
+    ///                                 } },
+    ///                             },
+    ///                         } },
+    ///                     } },
+    ///                     { "actions", 
+    ///                     {
+    ///                         { "originLines", new[]
+    ///                         {
+    ///                             
+    ///                             {
+    ///                                 { "address", "api-origin-ve.example.com" },
+    ///                                 { "instanceType", "domain" },
+    ///                                 { "originHost", "api-origin-ve.example.com" },
+    ///                             },
+    ///                         } },
     ///                     } },
     ///                 },
     ///             },
@@ -540,18 +291,17 @@ namespace Volcengine.Pulumi.Volcenginecc.Cdn
     ///             {
     ///                 Condition = new Volcenginecc.Cdn.Inputs.DomainOriginArgConditionArgs
     ///                 {
+    ///                     Connective = "OR",
     ///                     ConditionRule = new[]
     ///                     {
     ///                         
     ///                         {
-    ///                             { "name", "" },
+    ///                             { "type", "url" },
     ///                             { "object", "directory" },
     ///                             { "operator", "match" },
-    ///                             { "type", "url" },
     ///                             { "value", "/" },
     ///                         },
     ///                     },
-    ///                     Connective = "OR",
     ///                 },
     ///                 Origin_arg_action = 
     ///                 {
@@ -567,77 +317,23 @@ namespace Volcengine.Pulumi.Volcenginecc.Cdn
     ///                 },
     ///             },
     ///         },
-    ///         OriginCertCheck = new Volcenginecc.Cdn.Inputs.DomainOriginCertCheckArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         OriginHost = "",
-    ///         OriginIPv6 = "followclient",
-    ///         OriginProtocol = "followclient",
-    ///         OriginRange = true,
-    ///         OriginRetry = new Volcenginecc.Cdn.Inputs.DomainOriginRetryArgs
-    ///         {
-    ///             Status_code = "",
-    ///             Switch = false,
-    ///         },
-    ///         OriginRewrite = new Volcenginecc.Cdn.Inputs.DomainOriginRewriteArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         OriginSni = new Volcenginecc.Cdn.Inputs.DomainOriginSniArgs
-    ///         {
-    ///             Sni_domain = "",
-    ///             Switch = false,
-    ///         },
     ///         PageOptimization = new Volcenginecc.Cdn.Inputs.DomainPageOptimizationArgs
     ///         {
+    ///             Switch = true,
     ///             Optimization_type = new[]
     ///             {
     ///                 "html",
     ///                 "js",
     ///                 "css",
     ///             },
-    ///             Switch = true,
     ///         },
-    ///         Project = "default",
-    ///         RedirectionRewrite = new Volcenginecc.Cdn.Inputs.DomainRedirectionRewriteArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         RemoteAuth = new Volcenginecc.Cdn.Inputs.DomainRemoteAuthArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         RequestBlockRule = new Volcenginecc.Cdn.Inputs.DomainRequestBlockRuleArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         RewriteHls = new Volcenginecc.Cdn.Inputs.DomainRewriteHlsArgs
-    ///         {
-    ///             Sign_name = "",
-    ///             Switch = false,
-    ///         },
-    ///         ServiceRegion = "outside_chinese_mainland",
-    ///         ServiceType = "web",
     ///         Tags = new[]
     ///         {
     ///             new Volcenginecc.Cdn.Inputs.DomainTagArgs
     ///             {
     ///                 Key = "env",
-    ///                 Value = "test",
+    ///                 Value = "demo",
     ///             },
-    ///         },
-    ///         Timeout = new Volcenginecc.Cdn.Inputs.DomainTimeoutArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         UrlNormalize = new Volcenginecc.Cdn.Inputs.DomainUrlNormalizeArgs
-    ///         {
-    ///             Switch = false,
-    ///         },
-    ///         VideoDrag = new Volcenginecc.Cdn.Inputs.DomainVideoDragArgs
-    ///         {
-    ///             Switch = false,
     ///         },
     ///     });
     /// 

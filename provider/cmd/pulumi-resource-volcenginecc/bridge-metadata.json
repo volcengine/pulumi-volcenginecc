@@ -3310,6 +3310,9 @@
                     "account_privileges_sql": {
                         "maxItemsOne": false
                     },
+                    "global_account_privileges": {
+                        "maxItemsOne": false
+                    },
                     "has_table_column_privilege_db_names": {
                         "maxItemsOne": false
                     },
@@ -10387,6 +10390,9 @@
                         }
                     },
                     "account_privileges_sql": {
+                        "maxItemsOne": false
+                    },
+                    "global_account_privileges": {
                         "maxItemsOne": false
                     },
                     "has_table_column_privilege_db_names": {
