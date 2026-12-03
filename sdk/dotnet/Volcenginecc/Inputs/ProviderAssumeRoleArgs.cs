@@ -14,7 +14,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Inputs
     public sealed class ProviderAssumeRoleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// he TRN of the role to assume.
+        /// The TRN of the Volcengine IAM role to assume.
         /// </summary>
         [Input("assumeRoleTrn", required: true)]
         public Input<string> AssumeRoleTrn { get; set; } = null!;

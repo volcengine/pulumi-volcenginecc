@@ -1214,7 +1214,11 @@
                 "current": "volcenginecc:clb/nlbListener:NlbListener",
                 "fields": {
                     "health": {
-                        "maxItemsOne": false
+                        "fields": {
+                            "results": {
+                                "maxItemsOne": false
+                            }
+                        }
                     },
                     "tags": {
                         "maxItemsOne": false
@@ -7223,7 +7227,11 @@
                 "current": "volcenginecc:clb/getNlbListener:getNlbListener",
                 "fields": {
                     "health": {
-                        "maxItemsOne": false
+                        "fields": {
+                            "results": {
+                                "maxItemsOne": false
+                            }
+                        }
                     },
                     "tags": {
                         "maxItemsOne": false
