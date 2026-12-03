@@ -178,7 +178,7 @@ namespace Volcengine.Pulumi.Volcenginecc
              public class AssumeRole
              {
             /// <summary>
-            /// he TRN of the role to assume.
+            /// The TRN of the Volcengine IAM role to assume.
             /// </summary>
                 public string AssumeRoleTrn { get; set; }
             /// <summary>
