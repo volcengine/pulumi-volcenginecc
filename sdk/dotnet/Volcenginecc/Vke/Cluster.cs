@@ -29,6 +29,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Vke
     ///         Name = "VKEClusterDemo",
     ///         Description = "VKEClusterDemo",
     ///         DeleteProtectionEnabled = true,
+    ///         KubernetesVersionCreate = "1.36",
     ///         ClusterConfig = new Volcenginecc.Vke.Inputs.ClusterClusterConfigArgs
     ///         {
     ///             Subnet_ids = new[]
@@ -56,7 +57,6 @@ namespace Volcengine.Pulumi.Volcenginecc.Vke
     ///                 {
     ///                     "subnet-***",
     ///                 } },
-    ///                 { "trunkEniEnabled", false },
     ///             },
     ///         },
     ///         ServicesConfig = new Volcenginecc.Vke.Inputs.ClusterServicesConfigArgs
@@ -66,6 +66,26 @@ namespace Volcengine.Pulumi.Volcenginecc.Vke
     ///                 "172.22.xxx.0/22",
     ///             },
     ///         },
+    ///         KubernetesConfig = 
+    ///         {
+    ///             { "controlPlaneConfig", 
+    ///             {
+    ///                 { "kubeApiServerConfig", 
+    ///                 {
+    ///                     { "featureGates", 
+    ///                     {
+    ///                         { "clusterTrustBundle", true },
+    ///                         { "clusterTrustBundleProjection", true },
+    ///                         { "podCertificateRequest", true },
+    ///                     } },
+    ///                 } },
+    ///             } },
+    ///         },
+    ///         MaintenanceWindowConfig = 
+    ///         {
+    ///             { "exemptStartDate", "20261217" },
+    ///             { "exemptEndDate", "20261219" },
+    ///         },
     ///         Tags = new[]
     ///         {
     ///             new Volcenginecc.Vke.Inputs.ClusterTagArgs
@@ -74,7 +94,6 @@ namespace Volcengine.Pulumi.Volcenginecc.Vke
     ///                 Value = "test",
     ///             },
     ///         },
-    ///         KubernetesVersionCreate = "1.30",
     ///     });
     /// 
     /// });

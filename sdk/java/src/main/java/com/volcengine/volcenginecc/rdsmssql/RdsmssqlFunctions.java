@@ -16,12 +16,16 @@ import com.volcengine.volcenginecc.rdsmssql.inputs.GetBackupArgs;
 import com.volcengine.volcenginecc.rdsmssql.inputs.GetBackupPlainArgs;
 import com.volcengine.volcenginecc.rdsmssql.inputs.GetInstanceArgs;
 import com.volcengine.volcenginecc.rdsmssql.inputs.GetInstancePlainArgs;
+import com.volcengine.volcenginecc.rdsmssql.inputs.GetSslArgs;
+import com.volcengine.volcenginecc.rdsmssql.inputs.GetSslPlainArgs;
 import com.volcengine.volcenginecc.rdsmssql.outputs.GetAllowListResult;
 import com.volcengine.volcenginecc.rdsmssql.outputs.GetAllowListsResult;
 import com.volcengine.volcenginecc.rdsmssql.outputs.GetBackupResult;
 import com.volcengine.volcenginecc.rdsmssql.outputs.GetBackupsResult;
 import com.volcengine.volcenginecc.rdsmssql.outputs.GetInstanceResult;
 import com.volcengine.volcenginecc.rdsmssql.outputs.GetInstancesResult;
+import com.volcengine.volcenginecc.rdsmssql.outputs.GetSslResult;
+import com.volcengine.volcenginecc.rdsmssql.outputs.GetSslsResult;
 import java.util.concurrent.CompletableFuture;
 
 public final class RdsmssqlFunctions {
@@ -276,5 +280,89 @@ public final class RdsmssqlFunctions {
      */
     public static CompletableFuture<GetInstancesResult> getInstancesPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("volcenginecc:rdsmssql/getInstances:getInstances", TypeShape.of(GetInstancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslResult> getSsl(GetSslArgs args) {
+        return getSsl(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::RDSMsSQL::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslResult> getSslPlain(GetSslPlainArgs args) {
+        return getSslPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslResult> getSsl(GetSslArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:rdsmssql/getSsl:getSsl", TypeShape.of(GetSslResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslResult> getSsl(GetSslArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:rdsmssql/getSsl:getSsl", TypeShape.of(GetSslResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::RDSMsSQL::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslResult> getSslPlain(GetSslPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:rdsmssql/getSsl:getSsl", TypeShape.of(GetSslResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls() {
+        return getSsls(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::RDSMsSQL::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslsResult> getSslsPlain() {
+        return getSslsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls(InvokeArgs args) {
+        return getSsls(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::RDSMsSQL::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslsResult> getSslsPlain(InvokeArgs args) {
+        return getSslsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:rdsmssql/getSsls:getSsls", TypeShape.of(GetSslsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::RDSMsSQL::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:rdsmssql/getSsls:getSsls", TypeShape.of(GetSslsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::RDSMsSQL::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslsResult> getSslsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:rdsmssql/getSsls:getSsls", TypeShape.of(GetSslsResult.class), args, Utilities.withVersion(options));
     }
 }

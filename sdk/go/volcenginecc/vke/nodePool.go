@@ -37,7 +37,7 @@ import (
 //					Priority:         pulumi.Int(10),
 //					Subnet_policy:    "ZoneBalance",
 //				},
-//				ClusterId: pulumi.String("cd6gojxxxxxxxxxxx"),
+//				ClusterId: pulumi.String("cdcccokxxxxxxxxxxx"),
 //				KubernetesConfig: &vke.NodePoolKubernetesConfigArgs{
 //					Auto_sync_disabled: false,
 //					Containerd_config: map[string]interface{}{
@@ -61,6 +61,11 @@ import (
 //								"key":   "memory.available",
 //								"value": "15%",
 //							},
+//						},
+//						"featureGates": map[string]interface{}{
+//							"clusterTrustBundle":           true,
+//							"clusterTrustBundleProjection": true,
+//							"podCertificateRequest":        true,
 //						},
 //						"kubeApiBurst": 10,
 //						"kubeApiQps":   5,
@@ -104,7 +109,7 @@ import (
 //					Enabled: pulumi.Bool(true),
 //					Remedy_config: map[string]interface{}{
 //						"enabled":  true,
-//						"remedyId": "R20260227xxxxxxxxxxx",
+//						"remedyId": "R20260506xxxxxxxxxxx",
 //					},
 //				},
 //				Name: pulumi.String("test"),
@@ -119,7 +124,7 @@ import (
 //					},
 //					Security: &vke.NodePoolNodeConfigSecurityArgs{
 //						SecurityGroupIds: pulumi.StringArray{
-//							pulumi.String("sg-1a14cxqxxxxxxxxxx"),
+//							pulumi.String("sg-bu4rdr6xxxxxxxxxx"),
 //						},
 //						SecurityStrategies: pulumi.StringArray{
 //							pulumi.String("Hids"),
@@ -132,7 +137,7 @@ import (
 //						map[string]interface{}{
 //							"mountPoint": "/dev/vdb",
 //							"size":       100,
-//							"snapshotId": "snap-3wvah8xxxxxxxxxx",
+//							"snapshotId": "snap-3xel8sxxxxxxxxxx",
 //							"type":       "ESSD_PL0",
 //						},
 //					},
@@ -144,14 +149,15 @@ import (
 //					Deployment_set_group_number:          0,
 //					Deployment_set_id:                    "dps-yedy0wxxxxxxxxxx",
 //					Hostname:                             pulumi.String("node-host"),
-//					Image_id:                             "image-ybqi99xxxxxxxxxxx",
+//					Image_id:                             "image-ydf193xxxxxxxxxxx",
 //					Initialize_script:                    "YmFzaCxxxxx9maxxxxx",
 //					Instance_name:                        "node",
 //					Instance_type_ids: []string{
-//						"ecs.g4il.large",
+//						"ecs.g3il.large",
 //					},
 //					Name_prefix:          "name-prefix",
 //					Network_traffic_mode: "Standard",
+//					Pre_script:           "IyEvYmluL2Jhc2gKZWNobyBwcmUtc2NyaXB0Cg==",
 //					Project_name:         "default",
 //					Public_access_config: map[string]interface{}{
 //						"billingType": 2,
@@ -160,7 +166,7 @@ import (
 //					},
 //					Public_access_enabled: false,
 //					Subnet_ids: []string{
-//						"subnet-ijifxxxxxo8cuxxxxx",
+//						"subnet-3pt406xxxxxxxxxxx",
 //					},
 //					Tags: vke.NodePoolNodeConfigTagArray{
 //						&vke.NodePoolNodeConfigTagArgs{
