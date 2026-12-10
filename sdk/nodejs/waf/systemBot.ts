@@ -16,7 +16,6 @@ import * as utilities from "../utilities";
  * const example = new volcenginecc.waf.SystemBot("example", {
  *     host: "www.testwaf.com",
  *     ruleTag: "J000000000025",
- *     botType: "search_engine_bot",
  *     action: "js",
  *     projectName: "default",
  *     verificationExemptionTime: 300,

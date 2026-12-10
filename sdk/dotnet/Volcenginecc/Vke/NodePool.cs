@@ -34,7 +34,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Vke
     ///             Priority = 10,
     ///             Subnet_policy = "ZoneBalance",
     ///         },
-    ///         ClusterId = "cd6gojxxxxxxxxxxx",
+    ///         ClusterId = "cdcccokxxxxxxxxxxx",
     ///         KubernetesConfig = new Volcenginecc.Vke.Inputs.NodePoolKubernetesConfigArgs
     ///         {
     ///             Auto_sync_disabled = false,
@@ -67,6 +67,12 @@ namespace Volcengine.Pulumi.Volcenginecc.Vke
     ///                         { "key", "memory.available" },
     ///                         { "value", "15%" },
     ///                     },
+    ///                 } },
+    ///                 { "featureGates", 
+    ///                 {
+    ///                     { "clusterTrustBundle", true },
+    ///                     { "clusterTrustBundleProjection", true },
+    ///                     { "podCertificateRequest", true },
     ///                 } },
     ///                 { "kubeApiBurst", 10 },
     ///                 { "kubeApiQps", 5 },
@@ -120,7 +126,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Vke
     ///             Remedy_config = 
     ///             {
     ///                 { "enabled", true },
-    ///                 { "remedyId", "R20260227xxxxxxxxxxx" },
+    ///                 { "remedyId", "R20260506xxxxxxxxxxx" },
     ///             },
     ///         },
     ///         Name = "test",
@@ -139,7 +145,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Vke
     ///             {
     ///                 SecurityGroupIds = new[]
     ///                 {
-    ///                     "sg-1a14cxqxxxxxxxxxx",
+    ///                     "sg-bu4rdr6xxxxxxxxxx",
     ///                 },
     ///                 SecurityStrategies = new[]
     ///                 {
@@ -156,7 +162,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Vke
     ///                 {
     ///                     { "mountPoint", "/dev/vdb" },
     ///                     { "size", 100 },
-    ///                     { "snapshotId", "snap-3wvah8xxxxxxxxxx" },
+    ///                     { "snapshotId", "snap-3xel8sxxxxxxxxxx" },
     ///                     { "type", "ESSD_PL0" },
     ///                 },
     ///             },
@@ -169,15 +175,16 @@ namespace Volcengine.Pulumi.Volcenginecc.Vke
     ///             Deployment_set_group_number = 0,
     ///             Deployment_set_id = "dps-yedy0wxxxxxxxxxx",
     ///             Hostname = "node-host",
-    ///             Image_id = "image-ybqi99xxxxxxxxxxx",
+    ///             Image_id = "image-ydf193xxxxxxxxxxx",
     ///             Initialize_script = "YmFzaCxxxxx9maxxxxx",
     ///             Instance_name = "node",
     ///             Instance_type_ids = new[]
     ///             {
-    ///                 "ecs.g4il.large",
+    ///                 "ecs.g3il.large",
     ///             },
     ///             Name_prefix = "name-prefix",
     ///             Network_traffic_mode = "Standard",
+    ///             Pre_script = "IyEvYmluL2Jhc2gKZWNobyBwcmUtc2NyaXB0Cg==",
     ///             Project_name = "default",
     ///             Public_access_config = 
     ///             {
@@ -188,7 +195,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Vke
     ///             Public_access_enabled = false,
     ///             Subnet_ids = new[]
     ///             {
-    ///                 "subnet-ijifxxxxxo8cuxxxxx",
+    ///                 "subnet-3pt406xxxxxxxxxxx",
     ///             },
     ///             Tags = new[]
     ///             {

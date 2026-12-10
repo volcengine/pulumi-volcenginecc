@@ -1554,6 +1554,14 @@ _utilities.register(
  },
  {
   "pkg": "volcenginecc",
+  "mod": "rdsmssql/ssl",
+  "fqn": "pulumi_volcenginecc.rdsmssql",
+  "classes": {
+   "volcenginecc:rdsmssql/ssl:Ssl": "Ssl"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
   "mod": "rdsmysql/allowList",
   "fqn": "pulumi_volcenginecc.rdsmysql",
   "classes": {

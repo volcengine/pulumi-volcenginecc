@@ -3242,6 +3242,9 @@
                     }
                 }
             },
+            "volcenginecc_rdsmssql_ssl": {
+                "current": "volcenginecc:rdsmssql/ssl:Ssl"
+            },
             "volcenginecc_rdsmysql_allow_list": {
                 "current": "volcenginecc:rdsmysql/allowList:AllowList",
                 "fields": {
@@ -10297,6 +10300,17 @@
                     }
                 }
             },
+            "volcenginecc_rdsmssql_ssl": {
+                "current": "volcenginecc:rdsmssql/getSsl:getSsl"
+            },
+            "volcenginecc_rdsmssql_ssls": {
+                "current": "volcenginecc:rdsmssql/getSsls:getSsls",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "volcenginecc_rdsmysql_allow_list": {
                 "current": "volcenginecc:rdsmysql/getAllowList:getAllowList",
                 "fields": {
@@ -14214,6 +14228,7 @@
             "volcenginecc_rdsmssql_allow_list": {},
             "volcenginecc_rdsmssql_backup": {},
             "volcenginecc_rdsmssql_instance": {},
+            "volcenginecc_rdsmssql_ssl": {},
             "volcenginecc_rdsmysql_allow_list": {},
             "volcenginecc_rdsmysql_backup": {},
             "volcenginecc_rdsmysql_database": {},
