@@ -12,7 +12,9 @@ import com.volcengine.volcenginecc.vke.ClusterArgs;
 import com.volcengine.volcenginecc.vke.inputs.ClusterState;
 import com.volcengine.volcenginecc.vke.outputs.ClusterClusterConfig;
 import com.volcengine.volcenginecc.vke.outputs.ClusterIrsaConfig;
+import com.volcengine.volcenginecc.vke.outputs.ClusterKubernetesConfig;
 import com.volcengine.volcenginecc.vke.outputs.ClusterLoggingConfig;
+import com.volcengine.volcenginecc.vke.outputs.ClusterMaintenanceWindowConfig;
 import com.volcengine.volcenginecc.vke.outputs.ClusterMonitoringConfig;
 import com.volcengine.volcenginecc.vke.outputs.ClusterNodeStatistics;
 import com.volcengine.volcenginecc.vke.outputs.ClusterPodsConfig;
@@ -42,6 +44,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.volcenginecc.vke.inputs.ClusterClusterConfigArgs;
  * import com.pulumi.volcenginecc.vke.inputs.ClusterPodsConfigArgs;
  * import com.pulumi.volcenginecc.vke.inputs.ClusterServicesConfigArgs;
+ * import com.pulumi.volcenginecc.vke.inputs.ClusterKubernetesConfigArgs;
+ * import com.pulumi.volcenginecc.vke.inputs.ClusterMaintenanceWindowConfigArgs;
  * import com.pulumi.volcenginecc.vke.inputs.ClusterTagArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
@@ -79,15 +83,17 @@ import javax.annotation.Nullable;
  *             .servicesConfig(ClusterServicesConfigArgs.builder()
  *                 .service_cidrsv_4(Arrays.asList("172.22.xxx.0/22"))
  *                 .build())
- *             .kubernetesConfig(Map.of("controlPlaneConfig", Map.of("kubeApiServerConfig", Map.of("featureGates", Map.ofEntries(
- *                 Map.entry("clusterTrustBundle", true),
- *                 Map.entry("clusterTrustBundleProjection", true),
- *                 Map.entry("podCertificateRequest", true)
- *             )))))
- *             .maintenanceWindowConfig(Map.ofEntries(
- *                 Map.entry("exemptStartDate", "20261217"),
- *                 Map.entry("exemptEndDate", "20261219")
- *             ))
+ *             .kubernetesConfig(ClusterKubernetesConfigArgs.builder()
+ *                 .control_plane_config(Map.of("kubeApiServerConfig", Map.of("featureGates", Map.ofEntries(
+ *                     Map.entry("clusterTrustBundle", true),
+ *                     Map.entry("clusterTrustBundleProjection", true),
+ *                     Map.entry("podCertificateRequest", true)
+ *                 ))))
+ *                 .build())
+ *             .maintenanceWindowConfig(ClusterMaintenanceWindowConfigArgs.builder()
+ *                 .exempt_start_date("20261217")
+ *                 .exempt_end_date("20261219")
+ *                 .build())
  *             .tags(ClusterTagArgs.builder()
  *                 .key("env")
  *                 .value("test")
@@ -194,6 +200,20 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.irsaConfig;
     }
     /**
+     * Cluster Kubernetes-related parameter settings
+     * 
+     */
+    @Export(name="kubernetesConfig", refs={ClusterKubernetesConfig.class}, tree="[0]")
+    private Output<ClusterKubernetesConfig> kubernetesConfig;
+
+    /**
+     * @return Cluster Kubernetes-related parameter settings
+     * 
+     */
+    public Output<ClusterKubernetesConfig> kubernetesConfig() {
+        return this.kubernetesConfig;
+    }
+    /**
      * Cluster Kubernetes version in the format x.xx. When creating a cluster, the system automatically matches the latest VKE version corresponding to this Kubernetes version (for query use)
      * 
      */
@@ -234,6 +254,20 @@ public class Cluster extends com.pulumi.resources.CustomResource {
      */
     public Output<ClusterLoggingConfig> loggingConfig() {
         return this.loggingConfig;
+    }
+    /**
+     * Cluster maintenance configuration information
+     * 
+     */
+    @Export(name="maintenanceWindowConfig", refs={ClusterMaintenanceWindowConfig.class}, tree="[0]")
+    private Output<ClusterMaintenanceWindowConfig> maintenanceWindowConfig;
+
+    /**
+     * @return Cluster maintenance configuration information
+     * 
+     */
+    public Output<ClusterMaintenanceWindowConfig> maintenanceWindowConfig() {
+        return this.maintenanceWindowConfig;
     }
     /**
      * Cluster status description.

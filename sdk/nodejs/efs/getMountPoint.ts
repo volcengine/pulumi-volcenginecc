@@ -65,7 +65,7 @@ export interface GetMountPointResult {
      */
     readonly permissionGroupName: string;
     /**
-     * Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+     * Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
      */
     readonly status: string;
     /**

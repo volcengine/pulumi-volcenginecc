@@ -14,12 +14,11 @@ import * as utilities from "../utilities";
  * import * as volcenginecc from "@volcengine/pulumi-volcenginecc";
  *
  * const example = new volcenginecc.fwcenter.NatFireWall("example", {
- *     natGatewayId: "ngw-xxxxxx",
+ *     natGatewayId: "ngw-example",
  *     natFirewallName: "example",
  *     firewallCidr: "192.168.208.0/28",
  *     bandwidth: 100,
- *     projectName: "default",
- *     cloudFirewallId: "CloudFirewallxxxxxxxx",
+ *     cloudFirewallId: "CloudFirewall-example",
  * });
  * ```
  *

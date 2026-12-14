@@ -17,19 +17,7 @@ import * as utilities from "../utilities";
  *
  * const example = new volcenginecc.vpc.Ipam("example", {
  *     operatingRegions: ["cn-beijing"],
- *     projectName: "default",
  *     ipamName: "tf-ipam-full",
- *     description: "created by terraform full case",
- *     tags: [
- *         {
- *             key: "case",
- *             value: "tf-c02",
- *         },
- *         {
- *             key: "env",
- *             value: "terraform",
- *         },
- *     ],
  * });
  * ```
  *

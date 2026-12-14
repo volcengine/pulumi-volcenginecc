@@ -40,7 +40,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Waf
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import volcenginecc:waf/hostGroup:HostGroup example "host_group_id"
+    /// $ pulumi import volcenginecc:waf/hostGroup:HostGroup example "host_group_id|waf_instance_id"
     /// ```
     /// </summary>
     [VolcengineccResourceType("volcenginecc:waf/hostGroup:HostGroup")]
@@ -94,6 +94,12 @@ namespace Volcengine.Pulumi.Volcenginecc.Waf
         /// </summary>
         [Output("updateTime")]
         public Output<string> UpdateTime { get; private set; } = null!;
+
+        /// <summary>
+        /// WAF instance ID. Used to locate instances across regions.
+        /// </summary>
+        [Output("wafInstanceId")]
+        public Output<string> WafInstanceId { get; private set; } = null!;
 
 
         /// <summary>
@@ -172,6 +178,12 @@ namespace Volcengine.Pulumi.Volcenginecc.Waf
         [Input("projectName")]
         public Input<string>? ProjectName { get; set; }
 
+        /// <summary>
+        /// WAF instance ID. Used to locate instances across regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
+
         public HostGroupArgs()
         {
         }
@@ -240,6 +252,12 @@ namespace Volcengine.Pulumi.Volcenginecc.Waf
         /// </summary>
         [Input("updateTime")]
         public Input<string>? UpdateTime { get; set; }
+
+        /// <summary>
+        /// WAF instance ID. Used to locate instances across regions.
+        /// </summary>
+        [Input("wafInstanceId")]
+        public Input<string>? WafInstanceId { get; set; }
 
         public HostGroupState()
         {

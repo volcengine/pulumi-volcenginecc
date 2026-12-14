@@ -37,6 +37,8 @@ if typing.TYPE_CHECKING:
     cloudidentity = __cloudidentity
     import pulumi_volcenginecc.cloudmonitor as __cloudmonitor
     cloudmonitor = __cloudmonitor
+    import pulumi_volcenginecc.cloudtrail as __cloudtrail
+    cloudtrail = __cloudtrail
     import pulumi_volcenginecc.config as __config
     config = __config
     import pulumi_volcenginecc.cr as __cr
@@ -137,6 +139,7 @@ else:
     clb = _utilities.lazy_import('pulumi_volcenginecc.clb')
     cloudidentity = _utilities.lazy_import('pulumi_volcenginecc.cloudidentity')
     cloudmonitor = _utilities.lazy_import('pulumi_volcenginecc.cloudmonitor')
+    cloudtrail = _utilities.lazy_import('pulumi_volcenginecc.cloudtrail')
     config = _utilities.lazy_import('pulumi_volcenginecc.config')
     cr = _utilities.lazy_import('pulumi_volcenginecc.cr')
     directconnect = _utilities.lazy_import('pulumi_volcenginecc.directconnect')
@@ -670,6 +673,14 @@ _utilities.register(
   "fqn": "pulumi_volcenginecc.cloudmonitor",
   "classes": {
    "volcenginecc:cloudmonitor/rule:Rule": "Rule"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "cloudtrail/trail",
+  "fqn": "pulumi_volcenginecc.cloudtrail",
+  "classes": {
+   "volcenginecc:cloudtrail/trail:Trail": "Trail"
   }
  },
  {
@@ -1814,6 +1825,14 @@ _utilities.register(
   "fqn": "pulumi_volcenginecc.securitycenter",
   "classes": {
    "volcenginecc:securitycenter/agent:Agent": "Agent"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "securitycenter/baselineCheckConfig",
+  "fqn": "pulumi_volcenginecc.securitycenter",
+  "classes": {
+   "volcenginecc:securitycenter/baselineCheckConfig:BaselineCheckConfig": "BaselineCheckConfig"
   }
  },
  {
