@@ -32,19 +32,7 @@ import (
 //				OperatingRegions: pulumi.StringArray{
 //					pulumi.String("cn-beijing"),
 //				},
-//				ProjectName: pulumi.String("default"),
-//				IpamName:    pulumi.String("tf-ipam-full"),
-//				Description: pulumi.String("created by terraform full case"),
-//				Tags: vpc.IpamTagArray{
-//					&vpc.IpamTagArgs{
-//						Key:   pulumi.String("case"),
-//						Value: pulumi.String("tf-c02"),
-//					},
-//					&vpc.IpamTagArgs{
-//						Key:   pulumi.String("env"),
-//						Value: pulumi.String("terraform"),
-//					},
-//				},
+//				IpamName: pulumi.String("tf-ipam-full"),
 //			})
 //			if err != nil {
 //				return err

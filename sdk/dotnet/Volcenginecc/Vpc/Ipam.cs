@@ -29,22 +29,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Vpc
     ///         {
     ///             "cn-beijing",
     ///         },
-    ///         ProjectName = "default",
     ///         IpamName = "tf-ipam-full",
-    ///         Description = "created by terraform full case",
-    ///         Tags = new[]
-    ///         {
-    ///             new Volcenginecc.Vpc.Inputs.IpamTagArgs
-    ///             {
-    ///                 Key = "case",
-    ///                 Value = "tf-c02",
-    ///             },
-    ///             new Volcenginecc.Vpc.Inputs.IpamTagArgs
-    ///             {
-    ///                 Key = "env",
-    ///                 Value = "terraform",
-    ///             },
-    ///         },
     ///     });
     /// 
     /// });

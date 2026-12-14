@@ -48,7 +48,7 @@ type LookupMountPointResult struct {
 	PermissionGroupId string `pulumi:"permissionGroupId"`
 	// Name of the permission group bound to the mount point
 	PermissionGroupName string `pulumi:"permissionGroupName"`
-	// Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+	// Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
 	Status string `pulumi:"status"`
 	// ID of the subnet associated with the mount point
 	SubnetId string `pulumi:"subnetId"`
@@ -145,7 +145,7 @@ func (o LookupMountPointResultOutput) PermissionGroupName() pulumi.StringOutput 
 	return o.ApplyT(func(v LookupMountPointResult) string { return v.PermissionGroupName }).(pulumi.StringOutput)
 }
 
-// Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+// Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
 func (o LookupMountPointResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMountPointResult) string { return v.Status }).(pulumi.StringOutput)
 }

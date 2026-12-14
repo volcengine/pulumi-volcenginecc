@@ -131,7 +131,7 @@ class _MountPointState:
         :param pulumi.Input[_builtins.str] mount_point_name: Name of the mount point
         :param pulumi.Input[_builtins.str] permission_group_id: ID of the permission group bound to the mount point
         :param pulumi.Input[_builtins.str] permission_group_name: Name of the permission group bound to the mount point
-        :param pulumi.Input[_builtins.str] status: Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+        :param pulumi.Input[_builtins.str] status: Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
         :param pulumi.Input[_builtins.str] subnet_id: ID of the subnet associated with the mount point
         :param pulumi.Input[_builtins.str] subnet_name: Name of the subnet associated with the mount point
         :param pulumi.Input[_builtins.str] update_time: Last update time of the mount point
@@ -273,7 +273,7 @@ class _MountPointState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+        Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
         """
         return pulumi.get(self, "status")
 
@@ -388,11 +388,11 @@ class MountPoint(pulumi.CustomResource):
         import pulumi_volcenginecc as volcenginecc
 
         primary_efs_mountpoint_case1 = volcenginecc.efs.MountPoint("primary_efs_mountpoint_case_1",
-            file_system_id="vol-1234567890abcdef",
+            file_system_id="vol-example",
             mount_point_name="test-dx-full",
-            permission_group_id="pgroup-default",
-            vpc_id="vpc-1234567890abcdef",
-            subnet_id="subnet-1234567890abcdef")
+            permission_group_id="pgroup-example",
+            vpc_id="vpc-example",
+            subnet_id="subnet-example")
         ```
 
         ## Import
@@ -426,11 +426,11 @@ class MountPoint(pulumi.CustomResource):
         import pulumi_volcenginecc as volcenginecc
 
         primary_efs_mountpoint_case1 = volcenginecc.efs.MountPoint("primary_efs_mountpoint_case_1",
-            file_system_id="vol-1234567890abcdef",
+            file_system_id="vol-example",
             mount_point_name="test-dx-full",
-            permission_group_id="pgroup-default",
-            vpc_id="vpc-1234567890abcdef",
-            subnet_id="subnet-1234567890abcdef")
+            permission_group_id="pgroup-example",
+            vpc_id="vpc-example",
+            subnet_id="subnet-example")
         ```
 
         ## Import
@@ -534,7 +534,7 @@ class MountPoint(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] mount_point_name: Name of the mount point
         :param pulumi.Input[_builtins.str] permission_group_id: ID of the permission group bound to the mount point
         :param pulumi.Input[_builtins.str] permission_group_name: Name of the permission group bound to the mount point
-        :param pulumi.Input[_builtins.str] status: Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+        :param pulumi.Input[_builtins.str] status: Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
         :param pulumi.Input[_builtins.str] subnet_id: ID of the subnet associated with the mount point
         :param pulumi.Input[_builtins.str] subnet_name: Name of the subnet associated with the mount point
         :param pulumi.Input[_builtins.str] update_time: Last update time of the mount point
@@ -633,7 +633,7 @@ class MountPoint(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+        Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
         """
         return pulumi.get(self, "status")
 

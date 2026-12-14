@@ -26116,6 +26116,17 @@ export namespace rdspostgresql {
         zoneId: string;
     }
 
+    export interface GetInstanceParameter {
+        /**
+         * Parameter Name
+         */
+        name: string;
+        /**
+         * Parameter Value (current instance value)
+         */
+        value: string;
+    }
+
     export interface GetInstanceReplicationSlot {
         /**
          * Database associated with the slot
@@ -26179,6 +26190,41 @@ export namespace rdspostgresql {
          * Name of the new database after restoration
          */
         newDbName: string;
+    }
+
+    export interface GetInstanceRunningParameter {
+        /**
+         * Parameter Value Range
+         */
+        checkingCode: string;
+        /**
+         * Default Parameter Value (as provided in the default template for this instance)
+         */
+        defaultValue: string;
+        /**
+         * Parameter Description (English)
+         */
+        description: string;
+        /**
+         * Parameter Description (Chinese)
+         */
+        descriptionZh: string;
+        /**
+         * Takes effect after restart: `true` or `false`
+         */
+        forceRestart: boolean;
+        /**
+         * Parameter Name
+         */
+        name: string;
+        /**
+         * Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+         */
+        type: string;
+        /**
+         * Parameter Value (current instance value)
+         */
+        value: string;
     }
 
     export interface GetInstanceTag {
@@ -26464,6 +26510,17 @@ export namespace rdspostgresql {
         zoneId: string;
     }
 
+    export interface InstanceParameter {
+        /**
+         * Parameter Name
+         */
+        name: string;
+        /**
+         * Parameter Value (current instance value)
+         */
+        value: string;
+    }
+
     export interface InstanceReplicationSlot {
         /**
          * Database associated with the slot
@@ -26528,6 +26585,41 @@ export namespace rdspostgresql {
          * Name of the new database after restoration
          */
         newDbName: string;
+    }
+
+    export interface InstanceRunningParameter {
+        /**
+         * Parameter Value Range
+         */
+        checkingCode: string;
+        /**
+         * Default Parameter Value (as provided in the default template for this instance)
+         */
+        defaultValue: string;
+        /**
+         * Parameter Description (English)
+         */
+        description: string;
+        /**
+         * Parameter Description (Chinese)
+         */
+        descriptionZh: string;
+        /**
+         * Takes effect after restart: `true` or `false`
+         */
+        forceRestart: boolean;
+        /**
+         * Parameter Name
+         */
+        name: string;
+        /**
+         * Parameter Value Type. Options: `string`, `integer`, `real`, `bool`, `enum`
+         */
+        type: string;
+        /**
+         * Parameter Value (current instance value)
+         */
+        value: string;
     }
 
     export interface InstanceTag {
@@ -27607,6 +27699,17 @@ export namespace securitycenter {
         zoneId: string;
     }
 
+    export interface BaselineCheckConfigBaselineList {
+        /**
+         * BaselineIDList identifier value, can be obtained from the corresponding resource list API
+         */
+        baselineIdLists: number[];
+        /**
+         * GroupID identifier value, can be obtained from the corresponding resource list API
+         */
+        groupId: number;
+    }
+
     export interface GetAgentAutoProtectConfig {
         /**
          * Enable auto protection
@@ -27707,6 +27810,17 @@ export namespace securitycenter {
          * Zone ID
          */
         zoneId: string;
+    }
+
+    export interface GetBaselineCheckConfigBaselineList {
+        /**
+         * BaselineIDList identifier value, can be obtained from the corresponding resource list API
+         */
+        baselineIdLists: number[];
+        /**
+         * GroupID identifier value, can be obtained from the corresponding resource list API
+         */
+        groupId: number;
     }
 
 }
@@ -38533,6 +38647,69 @@ export namespace vke {
         openIdConfigUrl: string;
     }
 
+    export interface ClusterKubernetesConfig {
+        /**
+         * Custom parameter configuration for Kubernetes core components
+         */
+        controlPlaneConfig: outputs.vke.ClusterKubernetesConfigControlPlaneConfig;
+    }
+
+    export interface ClusterKubernetesConfigControlPlaneConfig {
+        /**
+         * Custom parameter configuration for the kube-apiserver component
+         */
+        kubeApiServerConfig: outputs.vke.ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig;
+    }
+
+    export interface ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig {
+        /**
+         * Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins
+         */
+        admissionPlugins: outputs.vke.ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins;
+        /**
+         * Feature gate configuration for kube-apiserver
+         */
+        featureGates: outputs.vke.ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates;
+    }
+
+    export interface ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins {
+        /**
+         * Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+         */
+        alwaysPullImages: boolean;
+        /**
+         * Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+         */
+        podNodeSelector: boolean;
+        /**
+         * Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+         */
+        podTolerationRestriction: boolean;
+    }
+
+    export interface ClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates {
+        /**
+         * Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+         */
+        clusterTrustBundle: boolean;
+        /**
+         * Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+         */
+        clusterTrustBundleProjection: boolean;
+        /**
+         * Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+         */
+        imageVolume: boolean;
+        /**
+         * Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+         */
+        podCertificateRequest: boolean;
+        /**
+         * Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+         */
+        sidecarSetServerlessPod: boolean;
+    }
+
     export interface ClusterLoggingConfig {
         /**
          * Cluster log project (Log Project) ID. If empty, the cluster log project has not been created.
@@ -38558,6 +38735,17 @@ export namespace vke {
          * Currently enabled log types. Parameter values: Audit: cluster audit log; KubeApiServer: kube-apiserver component log; KubeScheduler: kube-scheduler component log; KubeControllerManager: kube-controller-manager component log.
          */
         logType: string;
+    }
+
+    export interface ClusterMaintenanceWindowConfig {
+        /**
+         * End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+         */
+        exemptEndDate: string;
+        /**
+         * Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
+         */
+        exemptStartDate: string;
     }
 
     export interface ClusterMonitoringConfig {
@@ -39316,6 +39504,69 @@ export namespace vke {
         openIdConfigUrl: string;
     }
 
+    export interface GetClusterKubernetesConfig {
+        /**
+         * Custom parameter configuration for Kubernetes core components
+         */
+        controlPlaneConfig: outputs.vke.GetClusterKubernetesConfigControlPlaneConfig;
+    }
+
+    export interface GetClusterKubernetesConfigControlPlaneConfig {
+        /**
+         * Custom parameter configuration for the kube-apiserver component
+         */
+        kubeApiServerConfig: outputs.vke.GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig;
+    }
+
+    export interface GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfig {
+        /**
+         * Status of additional admission control plugins enabled in kube-apiserver beyond the default plugins
+         */
+        admissionPlugins: outputs.vke.GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins;
+        /**
+         * Feature gate configuration for kube-apiserver
+         */
+        featureGates: outputs.vke.GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates;
+    }
+
+    export interface GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigAdmissionPlugins {
+        /**
+         * Status of the AlwaysPullImages admission control plugin; when enabled, forces image pull on Pod modification
+         */
+        alwaysPullImages: boolean;
+        /**
+         * Status of the PodNodeSelector admission control plugin; when enabled, attaches node selectors to Pods within a Namespace to restrict scheduling to nodes with specified labels
+         */
+        podNodeSelector: boolean;
+        /**
+         * Status of the PodTolerationRestriction admission control plugin, used to centrally manage taint tolerations for Pods within a Namespace and prevent abuse of high-privilege tolerations
+         */
+        podTolerationRestriction: boolean;
+    }
+
+    export interface GetClusterKubernetesConfigControlPlaneConfigKubeApiServerConfigFeatureGates {
+        /**
+         * Enable cluster-level ClusterTrustBundle API for centralized management of PEM-formatted X.509 trust anchors
+         */
+        clusterTrustBundle: boolean;
+        /**
+         * Allow Pods to reference ClusterTrustBundle via projected volumes, mounting certificate bundles into containers and updating them as the bundle changes
+         */
+        clusterTrustBundleProjection: boolean;
+        /**
+         * Allow Pods to mount OCI images or artifact contents as read-only volumes in containers via spec.volumes[].image
+         */
+        imageVolume: boolean;
+        /**
+         * Enable X.509 certificate request, mounting, and automatic rotation capabilities for Pods
+         */
+        podCertificateRequest: boolean;
+        /**
+         * Allow SidecarSet to automatically inject and manage sidecar containers for Pods running on VCI
+         */
+        sidecarSetServerlessPod: boolean;
+    }
+
     export interface GetClusterLoggingConfig {
         /**
          * Cluster log project (Log Project) ID. If empty, the cluster log project has not been created.
@@ -39344,6 +39595,17 @@ export namespace vke {
          * Currently enabled log types. Parameter values: Audit: cluster audit log; KubeApiServer: kube-apiserver component log; KubeScheduler: kube-scheduler component log; KubeControllerManager: kube-controller-manager component log.
          */
         logType: string;
+    }
+
+    export interface GetClusterMaintenanceWindowConfig {
+        /**
+         * End date of the automatic maintenance exemption window, specifying the deadline for pausing automatic maintenance tasks
+         */
+        exemptEndDate: string;
+        /**
+         * Start date of the automatic maintenance exemption window, specifying the start time for pausing automatic maintenance tasks
+         */
+        exemptStartDate: string;
     }
 
     export interface GetClusterMonitoringConfig {
@@ -40109,7 +40371,7 @@ export namespace vke {
          */
         evictionHards: outputs.vke.GetNodePoolKubernetesConfigKubeletConfigEvictionHard[];
         /**
-         * Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+         * Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
          */
         featureGates: outputs.vke.GetNodePoolKubernetesConfigKubeletConfigFeatureGates;
         /**
@@ -40167,9 +40429,21 @@ export namespace vke {
 
     export interface GetNodePoolKubernetesConfigKubeletConfigFeatureGates {
         /**
+         * Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+         */
+        clusterTrustBundle: boolean;
+        /**
+         * Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+         */
+        clusterTrustBundleProjection: boolean;
+        /**
          * Enable Pod vertical scaling. Options: true: enabled. false: disabled.
          */
         inPlacePodVerticalScaling: boolean;
+        /**
+         * Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+         */
+        podCertificateRequest: boolean;
         /**
          * Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
          */
@@ -40751,7 +41025,7 @@ export namespace vke {
          */
         evictionHards: outputs.vke.NodePoolKubernetesConfigKubeletConfigEvictionHard[];
         /**
-         * Feature gates, which are a set of key-value pairs that describe Kubernetes features. Note: These feature gates are only supported in clusters running Kubernetes v1.26 or earlier.
+         * Feature gate: a set of key-value pairs describing Kubernetes features. Note: Different feature switches support different Kubernetes cluster versions. Please refer to the supported range for your current cluster version.
          */
         featureGates: outputs.vke.NodePoolKubernetesConfigKubeletConfigFeatureGates;
         /**
@@ -40811,9 +41085,21 @@ export namespace vke {
 
     export interface NodePoolKubernetesConfigKubeletConfigFeatureGates {
         /**
+         * Enable kubelet support for ClusterTrustBundle to provide unified management of trust anchor data for workloads. Suitable for scenarios where certificate trust chains need centralized maintenance and distribution.
+         */
+        clusterTrustBundle: boolean;
+        /**
+         * Allow Pods to reference ClusterTrustBundle via projected volumes, write certificate bundle contents to files inside containers, and synchronize updates when the bundle changes. Suitable for mounting cluster-level trust anchors inside containers.
+         */
+        clusterTrustBundleProjection: boolean;
+        /**
          * Enable Pod vertical scaling. Options: true: enabled. false: disabled.
          */
         inPlacePodVerticalScaling: boolean;
+        /**
+         * Enable Pod X.509 certificate request, mounting, and automatic rotation. Suitable for scenarios requiring automated certificate distribution and rotation.
+         */
+        podCertificateRequest: boolean;
         /**
          * Whether to enable the QoS resource manager to support micro-topology scheduling. Values: true: Enable the QoS resource manager. false: (default) Do not enable the QoS resource manager.
          */

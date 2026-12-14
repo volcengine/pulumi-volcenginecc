@@ -69,6 +69,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Waf
         public readonly string ProjectName;
         public readonly string RuleTag;
         public readonly int VerificationExemptionTime;
+        public readonly string WafInstanceId;
 
         [OutputConstructor]
         private GetSystemBotResult(
@@ -92,7 +93,9 @@ namespace Volcengine.Pulumi.Volcenginecc.Waf
 
             string ruleTag,
 
-            int verificationExemptionTime)
+            int verificationExemptionTime,
+
+            string wafInstanceId)
         {
             Action = action;
             BotType = botType;
@@ -105,6 +108,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Waf
             ProjectName = projectName;
             RuleTag = ruleTag;
             VerificationExemptionTime = verificationExemptionTime;
+            WafInstanceId = wafInstanceId;
         }
     }
 }

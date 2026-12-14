@@ -42,11 +42,11 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var primaryEfsMountpointCase1 = new MountPoint("primaryEfsMountpointCase1", MountPointArgs.builder()
- *             .fileSystemId("vol-1234567890abcdef")
+ *             .fileSystemId("vol-example")
  *             .mountPointName("test-dx-full")
- *             .permissionGroupId("pgroup-default")
- *             .vpcId("vpc-1234567890abcdef")
- *             .subnetId("subnet-1234567890abcdef")
+ *             .permissionGroupId("pgroup-example")
+ *             .vpcId("vpc-example")
+ *             .subnetId("subnet-example")
  *             .build());
  * 
  *     }
@@ -177,14 +177,14 @@ public class MountPoint extends com.pulumi.resources.CustomResource {
         return this.permissionGroupName;
     }
     /**
-     * Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+     * Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+     * @return Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
      * 
      */
     public Output<String> status() {

@@ -12,8 +12,12 @@ import com.pulumi.resources.InvokeArgs;
 import com.volcengine.volcenginecc.Utilities;
 import com.volcengine.volcenginecc.securitycenter.inputs.GetAgentArgs;
 import com.volcengine.volcenginecc.securitycenter.inputs.GetAgentPlainArgs;
+import com.volcengine.volcenginecc.securitycenter.inputs.GetBaselineCheckConfigArgs;
+import com.volcengine.volcenginecc.securitycenter.inputs.GetBaselineCheckConfigPlainArgs;
 import com.volcengine.volcenginecc.securitycenter.outputs.GetAgentResult;
 import com.volcengine.volcenginecc.securitycenter.outputs.GetAgentsResult;
+import com.volcengine.volcenginecc.securitycenter.outputs.GetBaselineCheckConfigResult;
+import com.volcengine.volcenginecc.securitycenter.outputs.GetBaselineCheckConfigsResult;
 import java.util.concurrent.CompletableFuture;
 
 public final class SecuritycenterFunctions {
@@ -100,5 +104,89 @@ public final class SecuritycenterFunctions {
      */
     public static CompletableFuture<GetAgentsResult> getAgentsPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("volcenginecc:securitycenter/getAgents:getAgents", TypeShape.of(GetAgentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigResult> getBaselineCheckConfig(GetBaselineCheckConfigArgs args) {
+        return getBaselineCheckConfig(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static CompletableFuture<GetBaselineCheckConfigResult> getBaselineCheckConfigPlain(GetBaselineCheckConfigPlainArgs args) {
+        return getBaselineCheckConfigPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigResult> getBaselineCheckConfig(GetBaselineCheckConfigArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:securitycenter/getBaselineCheckConfig:getBaselineCheckConfig", TypeShape.of(GetBaselineCheckConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigResult> getBaselineCheckConfig(GetBaselineCheckConfigArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:securitycenter/getBaselineCheckConfig:getBaselineCheckConfig", TypeShape.of(GetBaselineCheckConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static CompletableFuture<GetBaselineCheckConfigResult> getBaselineCheckConfigPlain(GetBaselineCheckConfigPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:securitycenter/getBaselineCheckConfig:getBaselineCheckConfig", TypeShape.of(GetBaselineCheckConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigsResult> getBaselineCheckConfigs() {
+        return getBaselineCheckConfigs(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static CompletableFuture<GetBaselineCheckConfigsResult> getBaselineCheckConfigsPlain() {
+        return getBaselineCheckConfigsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigsResult> getBaselineCheckConfigs(InvokeArgs args) {
+        return getBaselineCheckConfigs(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static CompletableFuture<GetBaselineCheckConfigsResult> getBaselineCheckConfigsPlain(InvokeArgs args) {
+        return getBaselineCheckConfigsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigsResult> getBaselineCheckConfigs(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:securitycenter/getBaselineCheckConfigs:getBaselineCheckConfigs", TypeShape.of(GetBaselineCheckConfigsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static Output<GetBaselineCheckConfigsResult> getBaselineCheckConfigs(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:securitycenter/getBaselineCheckConfigs:getBaselineCheckConfigs", TypeShape.of(GetBaselineCheckConfigsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::SecurityCenter::BaselineCheckConfig
+     * 
+     */
+    public static CompletableFuture<GetBaselineCheckConfigsResult> getBaselineCheckConfigsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:securitycenter/getBaselineCheckConfigs:getBaselineCheckConfigs", TypeShape.of(GetBaselineCheckConfigsResult.class), args, Utilities.withVersion(options));
     }
 }

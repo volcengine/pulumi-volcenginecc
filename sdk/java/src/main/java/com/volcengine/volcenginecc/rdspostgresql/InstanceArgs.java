@@ -9,6 +9,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.volcengine.volcenginecc.rdspostgresql.inputs.InstanceChargeDetailArgs;
 import com.volcengine.volcenginecc.rdspostgresql.inputs.InstanceMaintenanceWindowArgs;
 import com.volcengine.volcenginecc.rdspostgresql.inputs.InstanceNodeInfoArgs;
+import com.volcengine.volcenginecc.rdspostgresql.inputs.InstanceParameterArgs;
 import com.volcengine.volcenginecc.rdspostgresql.inputs.InstanceReplicationSlotArgs;
 import com.volcengine.volcenginecc.rdspostgresql.inputs.InstanceRestoreToExistedInstanceArgs;
 import com.volcengine.volcenginecc.rdspostgresql.inputs.InstanceTagArgs;
@@ -130,6 +131,23 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Output<List<InstanceNodeInfoArgs>> nodeInfos() {
         return this.nodeInfos;
+    }
+
+    /**
+     * Configuration Parameter (Kernel Parameter)
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    @Import(name="parameters")
+    private @Nullable Output<List<InstanceParameterArgs>> parameters;
+
+    /**
+     * @return Configuration Parameter (Kernel Parameter)
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    public Optional<Output<List<InstanceParameterArgs>>> parameters() {
+        return Optional.ofNullable(this.parameters);
     }
 
     /**
@@ -281,6 +299,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         this.kmsTrn = $.kmsTrn;
         this.maintenanceWindow = $.maintenanceWindow;
         this.nodeInfos = $.nodeInfos;
+        this.parameters = $.parameters;
         this.projectName = $.projectName;
         this.replicationSlots = $.replicationSlots;
         this.restoreToExistedInstance = $.restoreToExistedInstance;
@@ -478,6 +497,40 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder nodeInfos(InstanceNodeInfoArgs... nodeInfos) {
             return nodeInfos(List.of(nodeInfos));
+        }
+
+        /**
+         * @param parameters Configuration Parameter (Kernel Parameter)
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder parameters(@Nullable Output<List<InstanceParameterArgs>> parameters) {
+            $.parameters = parameters;
+            return this;
+        }
+
+        /**
+         * @param parameters Configuration Parameter (Kernel Parameter)
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder parameters(List<InstanceParameterArgs> parameters) {
+            return parameters(Output.of(parameters));
+        }
+
+        /**
+         * @param parameters Configuration Parameter (Kernel Parameter)
+         * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder parameters(InstanceParameterArgs... parameters) {
+            return parameters(List.of(parameters));
         }
 
         /**

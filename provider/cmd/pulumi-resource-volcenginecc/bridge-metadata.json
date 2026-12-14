@@ -1548,6 +1548,14 @@
                     }
                 }
             },
+            "volcenginecc_cloudtrail_trail": {
+                "current": "volcenginecc:cloudtrail/trail:Trail",
+                "fields": {
+                    "event_sources": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "volcenginecc_config_configuration_recorder": {
                 "current": "volcenginecc:config/configurationRecorder:ConfigurationRecorder",
                 "fields": {
@@ -3538,6 +3546,9 @@
                     "node_info": {
                         "maxItemsOne": false
                     },
+                    "parameters": {
+                        "maxItemsOne": false
+                    },
                     "replication_slots": {
                         "maxItemsOne": false
                     },
@@ -3547,6 +3558,9 @@
                                 "maxItemsOne": false
                             }
                         }
+                    },
+                    "running_parameters": {
+                        "maxItemsOne": false
                     },
                     "tags": {
                         "maxItemsOne": false
@@ -3729,6 +3743,27 @@
                         }
                     },
                     "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_securitycenter_baseline_check_config": {
+                "current": "volcenginecc:securitycenter/baselineCheckConfig:BaselineCheckConfig",
+                "fields": {
+                    "agent_id_list": {
+                        "maxItemsOne": false
+                    },
+                    "baseline_list": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "baseline_id_list": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "leaf_group_ids": {
                         "maxItemsOne": false
                     }
                 }
@@ -5091,9 +5126,6 @@
                                 "maxItemsOne": false
                             }
                         }
-                    },
-                    "retain_resources": {
-                        "maxItemsOne": false
                     },
                     "status": {
                         "fields": {
@@ -7710,6 +7742,22 @@
             },
             "volcenginecc_cloudmonitor_rules": {
                 "current": "volcenginecc:cloudmonitor/getRules:getRules",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_cloudtrail_trail": {
+                "current": "volcenginecc:cloudtrail/getTrail:getTrail",
+                "fields": {
+                    "event_sources": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_cloudtrail_trails": {
+                "current": "volcenginecc:cloudtrail/getTrails:getTrails",
                 "fields": {
                     "ids": {
                         "maxItemsOne": false
@@ -10731,6 +10779,9 @@
                     "node_info": {
                         "maxItemsOne": false
                     },
+                    "parameters": {
+                        "maxItemsOne": false
+                    },
                     "replication_slots": {
                         "maxItemsOne": false
                     },
@@ -10740,6 +10791,9 @@
                                 "maxItemsOne": false
                             }
                         }
+                    },
+                    "running_parameters": {
+                        "maxItemsOne": false
                     },
                     "tags": {
                         "maxItemsOne": false
@@ -11063,6 +11117,35 @@
             },
             "volcenginecc_securitycenter_agents": {
                 "current": "volcenginecc:securitycenter/getAgents:getAgents",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_securitycenter_baseline_check_config": {
+                "current": "volcenginecc:securitycenter/getBaselineCheckConfig:getBaselineCheckConfig",
+                "fields": {
+                    "agent_id_list": {
+                        "maxItemsOne": false
+                    },
+                    "baseline_list": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "baseline_id_list": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "leaf_group_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_securitycenter_baseline_check_configs": {
+                "current": "volcenginecc:securitycenter/getBaselineCheckConfigs:getBaselineCheckConfigs",
                 "fields": {
                     "ids": {
                         "maxItemsOne": false
@@ -13094,9 +13177,6 @@
                             }
                         }
                     },
-                    "retain_resources": {
-                        "maxItemsOne": false
-                    },
                     "status": {
                         "fields": {
                             "conditions": {
@@ -14118,6 +14198,7 @@
             "volcenginecc_cloudmonitor_event_rule": {},
             "volcenginecc_cloudmonitor_object_group": {},
             "volcenginecc_cloudmonitor_rule": {},
+            "volcenginecc_cloudtrail_trail": {},
             "volcenginecc_config_configuration_recorder": {},
             "volcenginecc_config_group_rule": {},
             "volcenginecc_config_rule": {},
@@ -14261,6 +14342,7 @@
             "volcenginecc_rocketmq_instance": {},
             "volcenginecc_rocketmq_topic": {},
             "volcenginecc_securitycenter_agent": {},
+            "volcenginecc_securitycenter_baseline_check_config": {},
             "volcenginecc_storageebs_snapshot": {},
             "volcenginecc_storageebs_snapshot_group": {},
             "volcenginecc_storageebs_snapshot_policy": {},

@@ -25,11 +25,11 @@ namespace Volcengine.Pulumi.Volcenginecc.Efs
     /// {
     ///     var primaryEfsMountpointCase1 = new Volcenginecc.Efs.MountPoint("primary_efs_mountpoint_case_1", new()
     ///     {
-    ///         FileSystemId = "vol-1234567890abcdef",
+    ///         FileSystemId = "vol-example",
     ///         MountPointName = "test-dx-full",
-    ///         PermissionGroupId = "pgroup-default",
-    ///         VpcId = "vpc-1234567890abcdef",
-    ///         SubnetId = "subnet-1234567890abcdef",
+    ///         PermissionGroupId = "pgroup-example",
+    ///         VpcId = "vpc-example",
+    ///         SubnetId = "subnet-example",
     ///     });
     /// 
     /// });
@@ -93,7 +93,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Efs
         public Output<string> PermissionGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+        /// Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -274,7 +274,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Efs
         public Input<string>? PermissionGroupName { get; set; }
 
         /// <summary>
-        /// Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+        /// Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

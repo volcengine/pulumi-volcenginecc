@@ -14,11 +14,11 @@ import * as utilities from "../utilities";
  * import * as volcenginecc from "@volcengine/pulumi-volcenginecc";
  *
  * const primaryEfsMountpointCase1 = new volcenginecc.efs.MountPoint("primary_efs_mountpoint_case_1", {
- *     fileSystemId: "vol-1234567890abcdef",
+ *     fileSystemId: "vol-example",
  *     mountPointName: "test-dx-full",
- *     permissionGroupId: "pgroup-default",
- *     vpcId: "vpc-1234567890abcdef",
- *     subnetId: "subnet-1234567890abcdef",
+ *     permissionGroupId: "pgroup-example",
+ *     vpcId: "vpc-example",
+ *     subnetId: "subnet-example",
  * });
  * ```
  *
@@ -89,7 +89,7 @@ export class MountPoint extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly permissionGroupName: pulumi.Output<string>;
     /**
-     * Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+     * Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -223,7 +223,7 @@ export interface MountPointState {
      */
     permissionGroupName?: pulumi.Input<string | undefined>;
     /**
-     * Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+     * Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
      */
     status?: pulumi.Input<string | undefined>;
     /**

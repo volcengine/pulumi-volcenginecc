@@ -14,8 +14,10 @@ import com.volcengine.volcenginecc.rdspostgresql.outputs.InstanceChargeDetail;
 import com.volcengine.volcenginecc.rdspostgresql.outputs.InstanceEndpoint;
 import com.volcengine.volcenginecc.rdspostgresql.outputs.InstanceMaintenanceWindow;
 import com.volcengine.volcenginecc.rdspostgresql.outputs.InstanceNodeInfo;
+import com.volcengine.volcenginecc.rdspostgresql.outputs.InstanceParameter;
 import com.volcengine.volcenginecc.rdspostgresql.outputs.InstanceReplicationSlot;
 import com.volcengine.volcenginecc.rdspostgresql.outputs.InstanceRestoreToExistedInstance;
+import com.volcengine.volcenginecc.rdspostgresql.outputs.InstanceRunningParameter;
 import com.volcengine.volcenginecc.rdspostgresql.outputs.InstanceTag;
 import java.lang.Boolean;
 import java.lang.Double;
@@ -67,8 +69,8 @@ import javax.annotation.Nullable;
  *                     .node_type("Secondary")
  *                     .build())
  *             .storageType("LocalSSD")
- *             .vpcId("vpc-***")
- *             .subnetId("subnet-***")
+ *             .vpcId("vpc-example")
+ *             .subnetId("subnet-example")
  *             .chargeDetail(InstanceChargeDetailArgs.builder()
  *                 .charge_type("PostPaid")
  *                 .build())
@@ -318,6 +320,22 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.nodeSpec;
     }
     /**
+     * Configuration Parameter (Kernel Parameter)
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    @Export(name="parameters", refs={List.class,InstanceParameter.class}, tree="[0,1]")
+    private Output<List<InstanceParameter>> parameters;
+
+    /**
+     * @return Configuration Parameter (Kernel Parameter)
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    public Output<List<InstanceParameter>> parameters() {
+        return this.parameters;
+    }
+    /**
      * Project. Default value: default project
      * 
      */
@@ -360,6 +378,22 @@ public class Instance extends com.pulumi.resources.CustomResource {
      */
     public Output<InstanceRestoreToExistedInstance> restoreToExistedInstance() {
         return this.restoreToExistedInstance;
+    }
+    /**
+     * Current Instance Parameter Configuration (Kernel Parameter)
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    @Export(name="runningParameters", refs={List.class,InstanceRunningParameter.class}, tree="[0,1]")
+    private Output<List<InstanceRunningParameter>> runningParameters;
+
+    /**
+     * @return Current Instance Parameter Configuration (Kernel Parameter)
+     * Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+     * 
+     */
+    public Output<List<InstanceRunningParameter>> runningParameters() {
+        return this.runningParameters;
     }
     /**
      * Data file space used by the primary node. Unit: Byte

@@ -25,12 +25,11 @@ namespace Volcengine.Pulumi.Volcenginecc.Fwcenter
     /// {
     ///     var example = new Volcenginecc.Fwcenter.NatFireWall("example", new()
     ///     {
-    ///         NatGatewayId = "ngw-xxxxxx",
+    ///         NatGatewayId = "ngw-example",
     ///         NatFirewallName = "example",
     ///         FirewallCidr = "192.168.208.0/28",
     ///         Bandwidth = 100,
-    ///         ProjectName = "default",
-    ///         CloudFirewallId = "CloudFirewallxxxxxxxx",
+    ///         CloudFirewallId = "CloudFirewall-example",
     ///     });
     /// 
     /// });

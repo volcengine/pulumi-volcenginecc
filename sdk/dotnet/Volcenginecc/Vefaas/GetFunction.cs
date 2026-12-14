@@ -117,6 +117,10 @@ namespace Volcengine.Pulumi.Volcenginecc.Vefaas
         /// </summary>
         public readonly string FunctionId;
         /// <summary>
+        /// Function Type
+        /// </summary>
+        public readonly string FunctionType;
+        /// <summary>
         /// Uniquely identifies the resource.
         /// </summary>
         public readonly string Id;
@@ -233,6 +237,8 @@ namespace Volcengine.Pulumi.Volcenginecc.Vefaas
 
             string functionId,
 
+            string functionType,
+
             string id,
 
             int initializerSec,
@@ -290,6 +296,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Vefaas
             Envs = envs;
             ExclusiveMode = exclusiveMode;
             FunctionId = functionId;
+            FunctionType = functionType;
             Id = id;
             InitializerSec = initializerSec;
             InstanceType = instanceType;

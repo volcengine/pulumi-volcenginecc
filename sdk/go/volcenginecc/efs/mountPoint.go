@@ -29,11 +29,11 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := efs.NewMountPoint(ctx, "primary_efs_mountpoint_case_1", &efs.MountPointArgs{
-//				FileSystemId:      pulumi.String("vol-1234567890abcdef"),
+//				FileSystemId:      pulumi.String("vol-example"),
 //				MountPointName:    pulumi.String("test-dx-full"),
-//				PermissionGroupId: pulumi.String("pgroup-default"),
-//				VpcId:             pulumi.String("vpc-1234567890abcdef"),
-//				SubnetId:          pulumi.String("subnet-1234567890abcdef"),
+//				PermissionGroupId: pulumi.String("pgroup-example"),
+//				VpcId:             pulumi.String("vpc-example"),
+//				SubnetId:          pulumi.String("subnet-example"),
 //			})
 //			if err != nil {
 //				return err
@@ -68,7 +68,7 @@ type MountPoint struct {
 	PermissionGroupId pulumi.StringOutput `pulumi:"permissionGroupId"`
 	// Name of the permission group bound to the mount point
 	PermissionGroupName pulumi.StringOutput `pulumi:"permissionGroupName"`
-	// Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+	// Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// ID of the subnet associated with the mount point
 	SubnetId pulumi.StringOutput `pulumi:"subnetId"`
@@ -144,7 +144,7 @@ type mountPointState struct {
 	PermissionGroupId *string `pulumi:"permissionGroupId"`
 	// Name of the permission group bound to the mount point
 	PermissionGroupName *string `pulumi:"permissionGroupName"`
-	// Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+	// Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
 	Status *string `pulumi:"status"`
 	// ID of the subnet associated with the mount point
 	SubnetId *string `pulumi:"subnetId"`
@@ -179,7 +179,7 @@ type MountPointState struct {
 	PermissionGroupId pulumi.StringPtrInput
 	// Name of the permission group bound to the mount point
 	PermissionGroupName pulumi.StringPtrInput
-	// Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+	// Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
 	Status pulumi.StringPtrInput
 	// ID of the subnet associated with the mount point
 	SubnetId pulumi.StringPtrInput
@@ -355,7 +355,7 @@ func (o MountPointOutput) PermissionGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *MountPoint) pulumi.StringOutput { return v.PermissionGroupName }).(pulumi.StringOutput)
 }
 
-// Status of the mount point. Creating: In progress; Running: Available; Updating: In progress; Deleting: In progress; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled; Unknown: Unknown
+// Mount point status. Creating: Creating; Running: Available; Updating: Updating; Deleting: Deleting; CreateError: Creation failed; DeleteError: Deletion failed; Disabled: Disabled.
 func (o MountPointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *MountPoint) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

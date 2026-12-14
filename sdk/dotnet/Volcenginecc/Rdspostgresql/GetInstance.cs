@@ -133,6 +133,10 @@ namespace Volcengine.Pulumi.Volcenginecc.Rdspostgresql
         /// </summary>
         public readonly string NodeSpec;
         /// <summary>
+        /// Configuration Parameter (Kernel Parameter)
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetInstanceParameterResult> Parameters;
+        /// <summary>
         /// Project. Default value: default project
         /// </summary>
         public readonly string ProjectName;
@@ -144,6 +148,10 @@ namespace Volcengine.Pulumi.Volcenginecc.Rdspostgresql
         /// Restore backup data to the current instance
         /// </summary>
         public readonly Outputs.GetInstanceRestoreToExistedInstanceResult RestoreToExistedInstance;
+        /// <summary>
+        /// Current Instance Parameter Configuration (Kernel Parameter)
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetInstanceRunningParameterResult> RunningParameters;
         /// <summary>
         /// Data file space used by the primary node. Unit: Byte
         /// </summary>
@@ -237,11 +245,15 @@ namespace Volcengine.Pulumi.Volcenginecc.Rdspostgresql
 
             string nodeSpec,
 
+            ImmutableArray<Outputs.GetInstanceParameterResult> parameters,
+
             string projectName,
 
             ImmutableArray<Outputs.GetInstanceReplicationSlotResult> replicationSlots,
 
             Outputs.GetInstanceRestoreToExistedInstanceResult restoreToExistedInstance,
+
+            ImmutableArray<Outputs.GetInstanceRunningParameterResult> runningParameters,
 
             double storageDataUse,
 
@@ -288,9 +300,11 @@ namespace Volcengine.Pulumi.Volcenginecc.Rdspostgresql
             NodeInfos = nodeInfos;
             NodeNumber = nodeNumber;
             NodeSpec = nodeSpec;
+            Parameters = parameters;
             ProjectName = projectName;
             ReplicationSlots = replicationSlots;
             RestoreToExistedInstance = restoreToExistedInstance;
+            RunningParameters = runningParameters;
             StorageDataUse = storageDataUse;
             StorageLogUse = storageLogUse;
             StorageSpace = storageSpace;
