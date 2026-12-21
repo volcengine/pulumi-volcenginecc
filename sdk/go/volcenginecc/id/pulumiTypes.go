@@ -423,6 +423,1086 @@ func (o AuthConfigJwtAuthConfigPtrOutput) DiscoveryUrl() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
+type IdentityProviderOauthAttributeMapping struct {
+	// Serialized additional mapping configuration, such as fixed value mapping content.
+	AdditionalConfig *string `pulumi:"additionalConfig"`
+	// Attribute mapping method, such as ATTRIBUTE*IMPORTER or HARDCODED*VALUE.
+	MappingType *string `pulumi:"mappingType"`
+	// Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.
+	SourceAttributeName *string `pulumi:"sourceAttributeName"`
+	// Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.
+	TargetAttributeName *string `pulumi:"targetAttributeName"`
+}
+
+// IdentityProviderOauthAttributeMappingInput is an input type that accepts IdentityProviderOauthAttributeMappingArgs and IdentityProviderOauthAttributeMappingOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthAttributeMappingInput` via:
+//
+//	IdentityProviderOauthAttributeMappingArgs{...}
+type IdentityProviderOauthAttributeMappingInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthAttributeMappingOutput() IdentityProviderOauthAttributeMappingOutput
+	ToIdentityProviderOauthAttributeMappingOutputWithContext(context.Context) IdentityProviderOauthAttributeMappingOutput
+}
+
+type IdentityProviderOauthAttributeMappingArgs struct {
+	// Serialized additional mapping configuration, such as fixed value mapping content.
+	AdditionalConfig pulumi.StringPtrInput `pulumi:"additionalConfig"`
+	// Attribute mapping method, such as ATTRIBUTE*IMPORTER or HARDCODED*VALUE.
+	MappingType pulumi.StringPtrInput `pulumi:"mappingType"`
+	// Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.
+	SourceAttributeName pulumi.StringPtrInput `pulumi:"sourceAttributeName"`
+	// Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.
+	TargetAttributeName pulumi.StringPtrInput `pulumi:"targetAttributeName"`
+}
+
+func (IdentityProviderOauthAttributeMappingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthAttributeMapping)(nil)).Elem()
+}
+
+func (i IdentityProviderOauthAttributeMappingArgs) ToIdentityProviderOauthAttributeMappingOutput() IdentityProviderOauthAttributeMappingOutput {
+	return i.ToIdentityProviderOauthAttributeMappingOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthAttributeMappingArgs) ToIdentityProviderOauthAttributeMappingOutputWithContext(ctx context.Context) IdentityProviderOauthAttributeMappingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthAttributeMappingOutput)
+}
+
+// IdentityProviderOauthAttributeMappingArrayInput is an input type that accepts IdentityProviderOauthAttributeMappingArray and IdentityProviderOauthAttributeMappingArrayOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthAttributeMappingArrayInput` via:
+//
+//	IdentityProviderOauthAttributeMappingArray{ IdentityProviderOauthAttributeMappingArgs{...} }
+type IdentityProviderOauthAttributeMappingArrayInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthAttributeMappingArrayOutput() IdentityProviderOauthAttributeMappingArrayOutput
+	ToIdentityProviderOauthAttributeMappingArrayOutputWithContext(context.Context) IdentityProviderOauthAttributeMappingArrayOutput
+}
+
+type IdentityProviderOauthAttributeMappingArray []IdentityProviderOauthAttributeMappingInput
+
+func (IdentityProviderOauthAttributeMappingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IdentityProviderOauthAttributeMapping)(nil)).Elem()
+}
+
+func (i IdentityProviderOauthAttributeMappingArray) ToIdentityProviderOauthAttributeMappingArrayOutput() IdentityProviderOauthAttributeMappingArrayOutput {
+	return i.ToIdentityProviderOauthAttributeMappingArrayOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthAttributeMappingArray) ToIdentityProviderOauthAttributeMappingArrayOutputWithContext(ctx context.Context) IdentityProviderOauthAttributeMappingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthAttributeMappingArrayOutput)
+}
+
+type IdentityProviderOauthAttributeMappingOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthAttributeMappingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthAttributeMapping)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthAttributeMappingOutput) ToIdentityProviderOauthAttributeMappingOutput() IdentityProviderOauthAttributeMappingOutput {
+	return o
+}
+
+func (o IdentityProviderOauthAttributeMappingOutput) ToIdentityProviderOauthAttributeMappingOutputWithContext(ctx context.Context) IdentityProviderOauthAttributeMappingOutput {
+	return o
+}
+
+// Serialized additional mapping configuration, such as fixed value mapping content.
+func (o IdentityProviderOauthAttributeMappingOutput) AdditionalConfig() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthAttributeMapping) *string { return v.AdditionalConfig }).(pulumi.StringPtrOutput)
+}
+
+// Attribute mapping method, such as ATTRIBUTE*IMPORTER or HARDCODED*VALUE.
+func (o IdentityProviderOauthAttributeMappingOutput) MappingType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthAttributeMapping) *string { return v.MappingType }).(pulumi.StringPtrOutput)
+}
+
+// Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.
+func (o IdentityProviderOauthAttributeMappingOutput) SourceAttributeName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthAttributeMapping) *string { return v.SourceAttributeName }).(pulumi.StringPtrOutput)
+}
+
+// Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.
+func (o IdentityProviderOauthAttributeMappingOutput) TargetAttributeName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthAttributeMapping) *string { return v.TargetAttributeName }).(pulumi.StringPtrOutput)
+}
+
+type IdentityProviderOauthAttributeMappingArrayOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthAttributeMappingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IdentityProviderOauthAttributeMapping)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthAttributeMappingArrayOutput) ToIdentityProviderOauthAttributeMappingArrayOutput() IdentityProviderOauthAttributeMappingArrayOutput {
+	return o
+}
+
+func (o IdentityProviderOauthAttributeMappingArrayOutput) ToIdentityProviderOauthAttributeMappingArrayOutputWithContext(ctx context.Context) IdentityProviderOauthAttributeMappingArrayOutput {
+	return o
+}
+
+func (o IdentityProviderOauthAttributeMappingArrayOutput) Index(i pulumi.IntInput) IdentityProviderOauthAttributeMappingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) IdentityProviderOauthAttributeMapping {
+		return vs[0].([]IdentityProviderOauthAttributeMapping)[vs[1].(int)]
+	}).(IdentityProviderOauthAttributeMappingOutput)
+}
+
+type IdentityProviderOauthClaimsPropagationConfig struct {
+	// Custom claim rules used in CUSTOM mode.
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	ClaimRules []IdentityProviderOauthClaimsPropagationConfigClaimRule `pulumi:"claimRules"`
+	// Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+	Mode *string `pulumi:"mode"`
+}
+
+// IdentityProviderOauthClaimsPropagationConfigInput is an input type that accepts IdentityProviderOauthClaimsPropagationConfigArgs and IdentityProviderOauthClaimsPropagationConfigOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthClaimsPropagationConfigInput` via:
+//
+//	IdentityProviderOauthClaimsPropagationConfigArgs{...}
+type IdentityProviderOauthClaimsPropagationConfigInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthClaimsPropagationConfigOutput() IdentityProviderOauthClaimsPropagationConfigOutput
+	ToIdentityProviderOauthClaimsPropagationConfigOutputWithContext(context.Context) IdentityProviderOauthClaimsPropagationConfigOutput
+}
+
+type IdentityProviderOauthClaimsPropagationConfigArgs struct {
+	// Custom claim rules used in CUSTOM mode.
+	// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+	ClaimRules IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayInput `pulumi:"claimRules"`
+	// Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
+}
+
+func (IdentityProviderOauthClaimsPropagationConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthClaimsPropagationConfig)(nil)).Elem()
+}
+
+func (i IdentityProviderOauthClaimsPropagationConfigArgs) ToIdentityProviderOauthClaimsPropagationConfigOutput() IdentityProviderOauthClaimsPropagationConfigOutput {
+	return i.ToIdentityProviderOauthClaimsPropagationConfigOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthClaimsPropagationConfigArgs) ToIdentityProviderOauthClaimsPropagationConfigOutputWithContext(ctx context.Context) IdentityProviderOauthClaimsPropagationConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthClaimsPropagationConfigOutput)
+}
+
+func (i IdentityProviderOauthClaimsPropagationConfigArgs) ToIdentityProviderOauthClaimsPropagationConfigPtrOutput() IdentityProviderOauthClaimsPropagationConfigPtrOutput {
+	return i.ToIdentityProviderOauthClaimsPropagationConfigPtrOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthClaimsPropagationConfigArgs) ToIdentityProviderOauthClaimsPropagationConfigPtrOutputWithContext(ctx context.Context) IdentityProviderOauthClaimsPropagationConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthClaimsPropagationConfigOutput).ToIdentityProviderOauthClaimsPropagationConfigPtrOutputWithContext(ctx)
+}
+
+// IdentityProviderOauthClaimsPropagationConfigPtrInput is an input type that accepts IdentityProviderOauthClaimsPropagationConfigArgs, IdentityProviderOauthClaimsPropagationConfigPtr and IdentityProviderOauthClaimsPropagationConfigPtrOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthClaimsPropagationConfigPtrInput` via:
+//
+//	        IdentityProviderOauthClaimsPropagationConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type IdentityProviderOauthClaimsPropagationConfigPtrInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthClaimsPropagationConfigPtrOutput() IdentityProviderOauthClaimsPropagationConfigPtrOutput
+	ToIdentityProviderOauthClaimsPropagationConfigPtrOutputWithContext(context.Context) IdentityProviderOauthClaimsPropagationConfigPtrOutput
+}
+
+type identityProviderOauthClaimsPropagationConfigPtrType IdentityProviderOauthClaimsPropagationConfigArgs
+
+func IdentityProviderOauthClaimsPropagationConfigPtr(v *IdentityProviderOauthClaimsPropagationConfigArgs) IdentityProviderOauthClaimsPropagationConfigPtrInput {
+	return (*identityProviderOauthClaimsPropagationConfigPtrType)(v)
+}
+
+func (*identityProviderOauthClaimsPropagationConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IdentityProviderOauthClaimsPropagationConfig)(nil)).Elem()
+}
+
+func (i *identityProviderOauthClaimsPropagationConfigPtrType) ToIdentityProviderOauthClaimsPropagationConfigPtrOutput() IdentityProviderOauthClaimsPropagationConfigPtrOutput {
+	return i.ToIdentityProviderOauthClaimsPropagationConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *identityProviderOauthClaimsPropagationConfigPtrType) ToIdentityProviderOauthClaimsPropagationConfigPtrOutputWithContext(ctx context.Context) IdentityProviderOauthClaimsPropagationConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthClaimsPropagationConfigPtrOutput)
+}
+
+type IdentityProviderOauthClaimsPropagationConfigOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthClaimsPropagationConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthClaimsPropagationConfig)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthClaimsPropagationConfigOutput) ToIdentityProviderOauthClaimsPropagationConfigOutput() IdentityProviderOauthClaimsPropagationConfigOutput {
+	return o
+}
+
+func (o IdentityProviderOauthClaimsPropagationConfigOutput) ToIdentityProviderOauthClaimsPropagationConfigOutputWithContext(ctx context.Context) IdentityProviderOauthClaimsPropagationConfigOutput {
+	return o
+}
+
+func (o IdentityProviderOauthClaimsPropagationConfigOutput) ToIdentityProviderOauthClaimsPropagationConfigPtrOutput() IdentityProviderOauthClaimsPropagationConfigPtrOutput {
+	return o.ToIdentityProviderOauthClaimsPropagationConfigPtrOutputWithContext(context.Background())
+}
+
+func (o IdentityProviderOauthClaimsPropagationConfigOutput) ToIdentityProviderOauthClaimsPropagationConfigPtrOutputWithContext(ctx context.Context) IdentityProviderOauthClaimsPropagationConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IdentityProviderOauthClaimsPropagationConfig) *IdentityProviderOauthClaimsPropagationConfig {
+		return &v
+	}).(IdentityProviderOauthClaimsPropagationConfigPtrOutput)
+}
+
+// Custom claim rules used in CUSTOM mode.
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o IdentityProviderOauthClaimsPropagationConfigOutput) ClaimRules() IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput {
+	return o.ApplyT(func(v IdentityProviderOauthClaimsPropagationConfig) []IdentityProviderOauthClaimsPropagationConfigClaimRule {
+		return v.ClaimRules
+	}).(IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput)
+}
+
+// Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+func (o IdentityProviderOauthClaimsPropagationConfigOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthClaimsPropagationConfig) *string { return v.Mode }).(pulumi.StringPtrOutput)
+}
+
+type IdentityProviderOauthClaimsPropagationConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthClaimsPropagationConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IdentityProviderOauthClaimsPropagationConfig)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthClaimsPropagationConfigPtrOutput) ToIdentityProviderOauthClaimsPropagationConfigPtrOutput() IdentityProviderOauthClaimsPropagationConfigPtrOutput {
+	return o
+}
+
+func (o IdentityProviderOauthClaimsPropagationConfigPtrOutput) ToIdentityProviderOauthClaimsPropagationConfigPtrOutputWithContext(ctx context.Context) IdentityProviderOauthClaimsPropagationConfigPtrOutput {
+	return o
+}
+
+func (o IdentityProviderOauthClaimsPropagationConfigPtrOutput) Elem() IdentityProviderOauthClaimsPropagationConfigOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthClaimsPropagationConfig) IdentityProviderOauthClaimsPropagationConfig {
+		if v != nil {
+			return *v
+		}
+		var ret IdentityProviderOauthClaimsPropagationConfig
+		return ret
+	}).(IdentityProviderOauthClaimsPropagationConfigOutput)
+}
+
+// Custom claim rules used in CUSTOM mode.
+// Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+func (o IdentityProviderOauthClaimsPropagationConfigPtrOutput) ClaimRules() IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthClaimsPropagationConfig) []IdentityProviderOauthClaimsPropagationConfigClaimRule {
+		if v == nil {
+			return nil
+		}
+		return v.ClaimRules
+	}).(IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput)
+}
+
+// Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+func (o IdentityProviderOauthClaimsPropagationConfigPtrOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthClaimsPropagationConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Mode
+	}).(pulumi.StringPtrOutput)
+}
+
+type IdentityProviderOauthClaimsPropagationConfigClaimRule struct {
+	// Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.
+	ClaimType *string `pulumi:"claimType"`
+	// Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.
+	Required *bool `pulumi:"required"`
+	// JSON path for extracting claim fields from upstream data.
+	SourceClaimPath *string `pulumi:"sourceClaimPath"`
+	// Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.
+	TargetClaim *string `pulumi:"targetClaim"`
+}
+
+// IdentityProviderOauthClaimsPropagationConfigClaimRuleInput is an input type that accepts IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs and IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthClaimsPropagationConfigClaimRuleInput` via:
+//
+//	IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs{...}
+type IdentityProviderOauthClaimsPropagationConfigClaimRuleInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput() IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput
+	ToIdentityProviderOauthClaimsPropagationConfigClaimRuleOutputWithContext(context.Context) IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput
+}
+
+type IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs struct {
+	// Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.
+	ClaimType pulumi.StringPtrInput `pulumi:"claimType"`
+	// Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.
+	Required pulumi.BoolPtrInput `pulumi:"required"`
+	// JSON path for extracting claim fields from upstream data.
+	SourceClaimPath pulumi.StringPtrInput `pulumi:"sourceClaimPath"`
+	// Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.
+	TargetClaim pulumi.StringPtrInput `pulumi:"targetClaim"`
+}
+
+func (IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthClaimsPropagationConfigClaimRule)(nil)).Elem()
+}
+
+func (i IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs) ToIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput() IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput {
+	return i.ToIdentityProviderOauthClaimsPropagationConfigClaimRuleOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs) ToIdentityProviderOauthClaimsPropagationConfigClaimRuleOutputWithContext(ctx context.Context) IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput)
+}
+
+// IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayInput is an input type that accepts IdentityProviderOauthClaimsPropagationConfigClaimRuleArray and IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayInput` via:
+//
+//	IdentityProviderOauthClaimsPropagationConfigClaimRuleArray{ IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs{...} }
+type IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput() IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput
+	ToIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutputWithContext(context.Context) IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput
+}
+
+type IdentityProviderOauthClaimsPropagationConfigClaimRuleArray []IdentityProviderOauthClaimsPropagationConfigClaimRuleInput
+
+func (IdentityProviderOauthClaimsPropagationConfigClaimRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IdentityProviderOauthClaimsPropagationConfigClaimRule)(nil)).Elem()
+}
+
+func (i IdentityProviderOauthClaimsPropagationConfigClaimRuleArray) ToIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput() IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput {
+	return i.ToIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthClaimsPropagationConfigClaimRuleArray) ToIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutputWithContext(ctx context.Context) IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput)
+}
+
+type IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthClaimsPropagationConfigClaimRule)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) ToIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput() IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput {
+	return o
+}
+
+func (o IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) ToIdentityProviderOauthClaimsPropagationConfigClaimRuleOutputWithContext(ctx context.Context) IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput {
+	return o
+}
+
+// Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.
+func (o IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) ClaimType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthClaimsPropagationConfigClaimRule) *string { return v.ClaimType }).(pulumi.StringPtrOutput)
+}
+
+// Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.
+func (o IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) Required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthClaimsPropagationConfigClaimRule) *bool { return v.Required }).(pulumi.BoolPtrOutput)
+}
+
+// JSON path for extracting claim fields from upstream data.
+func (o IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) SourceClaimPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthClaimsPropagationConfigClaimRule) *string { return v.SourceClaimPath }).(pulumi.StringPtrOutput)
+}
+
+// Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.
+func (o IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) TargetClaim() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthClaimsPropagationConfigClaimRule) *string { return v.TargetClaim }).(pulumi.StringPtrOutput)
+}
+
+type IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IdentityProviderOauthClaimsPropagationConfigClaimRule)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput) ToIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput() IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput {
+	return o
+}
+
+func (o IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput) ToIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutputWithContext(ctx context.Context) IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput {
+	return o
+}
+
+func (o IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput) Index(i pulumi.IntInput) IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) IdentityProviderOauthClaimsPropagationConfigClaimRule {
+		return vs[0].([]IdentityProviderOauthClaimsPropagationConfigClaimRule)[vs[1].(int)]
+	}).(IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput)
+}
+
+type IdentityProviderOauthExtraProviderConfiguration struct {
+	// DingTalk identity provider extended configuration.
+	DingDingExtraProviderConfiguration *IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration `pulumi:"dingDingExtraProviderConfiguration"`
+}
+
+// IdentityProviderOauthExtraProviderConfigurationInput is an input type that accepts IdentityProviderOauthExtraProviderConfigurationArgs and IdentityProviderOauthExtraProviderConfigurationOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthExtraProviderConfigurationInput` via:
+//
+//	IdentityProviderOauthExtraProviderConfigurationArgs{...}
+type IdentityProviderOauthExtraProviderConfigurationInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthExtraProviderConfigurationOutput() IdentityProviderOauthExtraProviderConfigurationOutput
+	ToIdentityProviderOauthExtraProviderConfigurationOutputWithContext(context.Context) IdentityProviderOauthExtraProviderConfigurationOutput
+}
+
+type IdentityProviderOauthExtraProviderConfigurationArgs struct {
+	// DingTalk identity provider extended configuration.
+	DingDingExtraProviderConfiguration IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrInput `pulumi:"dingDingExtraProviderConfiguration"`
+}
+
+func (IdentityProviderOauthExtraProviderConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthExtraProviderConfiguration)(nil)).Elem()
+}
+
+func (i IdentityProviderOauthExtraProviderConfigurationArgs) ToIdentityProviderOauthExtraProviderConfigurationOutput() IdentityProviderOauthExtraProviderConfigurationOutput {
+	return i.ToIdentityProviderOauthExtraProviderConfigurationOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthExtraProviderConfigurationArgs) ToIdentityProviderOauthExtraProviderConfigurationOutputWithContext(ctx context.Context) IdentityProviderOauthExtraProviderConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthExtraProviderConfigurationOutput)
+}
+
+func (i IdentityProviderOauthExtraProviderConfigurationArgs) ToIdentityProviderOauthExtraProviderConfigurationPtrOutput() IdentityProviderOauthExtraProviderConfigurationPtrOutput {
+	return i.ToIdentityProviderOauthExtraProviderConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthExtraProviderConfigurationArgs) ToIdentityProviderOauthExtraProviderConfigurationPtrOutputWithContext(ctx context.Context) IdentityProviderOauthExtraProviderConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthExtraProviderConfigurationOutput).ToIdentityProviderOauthExtraProviderConfigurationPtrOutputWithContext(ctx)
+}
+
+// IdentityProviderOauthExtraProviderConfigurationPtrInput is an input type that accepts IdentityProviderOauthExtraProviderConfigurationArgs, IdentityProviderOauthExtraProviderConfigurationPtr and IdentityProviderOauthExtraProviderConfigurationPtrOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthExtraProviderConfigurationPtrInput` via:
+//
+//	        IdentityProviderOauthExtraProviderConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type IdentityProviderOauthExtraProviderConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthExtraProviderConfigurationPtrOutput() IdentityProviderOauthExtraProviderConfigurationPtrOutput
+	ToIdentityProviderOauthExtraProviderConfigurationPtrOutputWithContext(context.Context) IdentityProviderOauthExtraProviderConfigurationPtrOutput
+}
+
+type identityProviderOauthExtraProviderConfigurationPtrType IdentityProviderOauthExtraProviderConfigurationArgs
+
+func IdentityProviderOauthExtraProviderConfigurationPtr(v *IdentityProviderOauthExtraProviderConfigurationArgs) IdentityProviderOauthExtraProviderConfigurationPtrInput {
+	return (*identityProviderOauthExtraProviderConfigurationPtrType)(v)
+}
+
+func (*identityProviderOauthExtraProviderConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IdentityProviderOauthExtraProviderConfiguration)(nil)).Elem()
+}
+
+func (i *identityProviderOauthExtraProviderConfigurationPtrType) ToIdentityProviderOauthExtraProviderConfigurationPtrOutput() IdentityProviderOauthExtraProviderConfigurationPtrOutput {
+	return i.ToIdentityProviderOauthExtraProviderConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *identityProviderOauthExtraProviderConfigurationPtrType) ToIdentityProviderOauthExtraProviderConfigurationPtrOutputWithContext(ctx context.Context) IdentityProviderOauthExtraProviderConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthExtraProviderConfigurationPtrOutput)
+}
+
+type IdentityProviderOauthExtraProviderConfigurationOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthExtraProviderConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthExtraProviderConfiguration)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationOutput) ToIdentityProviderOauthExtraProviderConfigurationOutput() IdentityProviderOauthExtraProviderConfigurationOutput {
+	return o
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationOutput) ToIdentityProviderOauthExtraProviderConfigurationOutputWithContext(ctx context.Context) IdentityProviderOauthExtraProviderConfigurationOutput {
+	return o
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationOutput) ToIdentityProviderOauthExtraProviderConfigurationPtrOutput() IdentityProviderOauthExtraProviderConfigurationPtrOutput {
+	return o.ToIdentityProviderOauthExtraProviderConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationOutput) ToIdentityProviderOauthExtraProviderConfigurationPtrOutputWithContext(ctx context.Context) IdentityProviderOauthExtraProviderConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IdentityProviderOauthExtraProviderConfiguration) *IdentityProviderOauthExtraProviderConfiguration {
+		return &v
+	}).(IdentityProviderOauthExtraProviderConfigurationPtrOutput)
+}
+
+// DingTalk identity provider extended configuration.
+func (o IdentityProviderOauthExtraProviderConfigurationOutput) DingDingExtraProviderConfiguration() IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthExtraProviderConfiguration) *IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration {
+		return v.DingDingExtraProviderConfiguration
+	}).(IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput)
+}
+
+type IdentityProviderOauthExtraProviderConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthExtraProviderConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IdentityProviderOauthExtraProviderConfiguration)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationPtrOutput) ToIdentityProviderOauthExtraProviderConfigurationPtrOutput() IdentityProviderOauthExtraProviderConfigurationPtrOutput {
+	return o
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationPtrOutput) ToIdentityProviderOauthExtraProviderConfigurationPtrOutputWithContext(ctx context.Context) IdentityProviderOauthExtraProviderConfigurationPtrOutput {
+	return o
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationPtrOutput) Elem() IdentityProviderOauthExtraProviderConfigurationOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthExtraProviderConfiguration) IdentityProviderOauthExtraProviderConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret IdentityProviderOauthExtraProviderConfiguration
+		return ret
+	}).(IdentityProviderOauthExtraProviderConfigurationOutput)
+}
+
+// DingTalk identity provider extended configuration.
+func (o IdentityProviderOauthExtraProviderConfigurationPtrOutput) DingDingExtraProviderConfiguration() IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthExtraProviderConfiguration) *IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.DingDingExtraProviderConfiguration
+	}).(IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput)
+}
+
+type IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration struct {
+	// Application AgentId used to synchronize DingTalk application's visible scope.
+	AgentId *string `pulumi:"agentId"`
+}
+
+// IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationInput is an input type that accepts IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs and IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationInput` via:
+//
+//	IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs{...}
+type IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput() IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput
+	ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutputWithContext(context.Context) IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput
+}
+
+type IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs struct {
+	// Application AgentId used to synchronize DingTalk application's visible scope.
+	AgentId pulumi.StringPtrInput `pulumi:"agentId"`
+}
+
+func (IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration)(nil)).Elem()
+}
+
+func (i IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs) ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput() IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput {
+	return i.ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs) ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutputWithContext(ctx context.Context) IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput)
+}
+
+func (i IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs) ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput() IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput {
+	return i.ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs) ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutputWithContext(ctx context.Context) IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput).ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutputWithContext(ctx)
+}
+
+// IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrInput is an input type that accepts IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs, IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtr and IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrInput` via:
+//
+//	        IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput() IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput
+	ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutputWithContext(context.Context) IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput
+}
+
+type identityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrType IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs
+
+func IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtr(v *IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs) IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrInput {
+	return (*identityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrType)(v)
+}
+
+func (*identityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration)(nil)).Elem()
+}
+
+func (i *identityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrType) ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput() IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput {
+	return i.ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *identityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrType) ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutputWithContext(ctx context.Context) IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput)
+}
+
+type IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput) ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput() IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput {
+	return o
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput) ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutputWithContext(ctx context.Context) IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput {
+	return o
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput) ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput() IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput {
+	return o.ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput) ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutputWithContext(ctx context.Context) IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration) *IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration {
+		return &v
+	}).(IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput)
+}
+
+// Application AgentId used to synchronize DingTalk application's visible scope.
+func (o IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput) AgentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration) *string {
+		return v.AgentId
+	}).(pulumi.StringPtrOutput)
+}
+
+type IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput) ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput() IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput {
+	return o
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput) ToIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutputWithContext(ctx context.Context) IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput {
+	return o
+}
+
+func (o IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput) Elem() IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration) IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration
+		return ret
+	}).(IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput)
+}
+
+// Application AgentId used to synchronize DingTalk application's visible scope.
+func (o IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput) AgentId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AgentId
+	}).(pulumi.StringPtrOutput)
+}
+
+type IdentityProviderOauthPassvaultOauth2CredentialProviderOptions struct {
+	// Create a Passvault OAuth2 credential provider for this connection.
+	CreatePassvaultOauth2CredentialProvider *bool `pulumi:"createPassvaultOauth2CredentialProvider"`
+	// Workload pool name used when creating the credential provider.
+	WorkloadPoolName *string `pulumi:"workloadPoolName"`
+}
+
+// IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsInput is an input type that accepts IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs and IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsInput` via:
+//
+//	IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs{...}
+type IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput() IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput
+	ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutputWithContext(context.Context) IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput
+}
+
+type IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs struct {
+	// Create a Passvault OAuth2 credential provider for this connection.
+	CreatePassvaultOauth2CredentialProvider pulumi.BoolPtrInput `pulumi:"createPassvaultOauth2CredentialProvider"`
+	// Workload pool name used when creating the credential provider.
+	WorkloadPoolName pulumi.StringPtrInput `pulumi:"workloadPoolName"`
+}
+
+func (IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthPassvaultOauth2CredentialProviderOptions)(nil)).Elem()
+}
+
+func (i IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs) ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput() IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput {
+	return i.ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs) ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutputWithContext(ctx context.Context) IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput)
+}
+
+func (i IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs) ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput() IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput {
+	return i.ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs) ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutputWithContext(ctx context.Context) IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput).ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutputWithContext(ctx)
+}
+
+// IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrInput is an input type that accepts IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs, IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtr and IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrInput` via:
+//
+//	        IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput() IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput
+	ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutputWithContext(context.Context) IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput
+}
+
+type identityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrType IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs
+
+func IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtr(v *IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs) IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrInput {
+	return (*identityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrType)(v)
+}
+
+func (*identityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IdentityProviderOauthPassvaultOauth2CredentialProviderOptions)(nil)).Elem()
+}
+
+func (i *identityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrType) ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput() IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput {
+	return i.ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i *identityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrType) ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutputWithContext(ctx context.Context) IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput)
+}
+
+type IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthPassvaultOauth2CredentialProviderOptions)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput) ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput() IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput {
+	return o
+}
+
+func (o IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput) ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutputWithContext(ctx context.Context) IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput {
+	return o
+}
+
+func (o IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput) ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput() IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput {
+	return o.ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutputWithContext(context.Background())
+}
+
+func (o IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput) ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutputWithContext(ctx context.Context) IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IdentityProviderOauthPassvaultOauth2CredentialProviderOptions) *IdentityProviderOauthPassvaultOauth2CredentialProviderOptions {
+		return &v
+	}).(IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput)
+}
+
+// Create a Passvault OAuth2 credential provider for this connection.
+func (o IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput) CreatePassvaultOauth2CredentialProvider() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthPassvaultOauth2CredentialProviderOptions) *bool {
+		return v.CreatePassvaultOauth2CredentialProvider
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Workload pool name used when creating the credential provider.
+func (o IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput) WorkloadPoolName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthPassvaultOauth2CredentialProviderOptions) *string {
+		return v.WorkloadPoolName
+	}).(pulumi.StringPtrOutput)
+}
+
+type IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IdentityProviderOauthPassvaultOauth2CredentialProviderOptions)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput) ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput() IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput {
+	return o
+}
+
+func (o IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput) ToIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutputWithContext(ctx context.Context) IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput {
+	return o
+}
+
+func (o IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput) Elem() IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthPassvaultOauth2CredentialProviderOptions) IdentityProviderOauthPassvaultOauth2CredentialProviderOptions {
+		if v != nil {
+			return *v
+		}
+		var ret IdentityProviderOauthPassvaultOauth2CredentialProviderOptions
+		return ret
+	}).(IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput)
+}
+
+// Create a Passvault OAuth2 credential provider for this connection.
+func (o IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput) CreatePassvaultOauth2CredentialProvider() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthPassvaultOauth2CredentialProviderOptions) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CreatePassvaultOauth2CredentialProvider
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Workload pool name used when creating the credential provider.
+func (o IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput) WorkloadPoolName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthPassvaultOauth2CredentialProviderOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return v.WorkloadPoolName
+	}).(pulumi.StringPtrOutput)
+}
+
+type IdentityProviderOauthProviderOptions struct {
+	// Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+	AutoLinking *string `pulumi:"autoLinking"`
+	// Automatically create a user pool account when the user logs in for the first time via this identity provider.
+	IsAutoCreation *bool `pulumi:"isAutoCreation"`
+	// Automatically update user pool account attributes using information returned by the upstream identity provider.
+	IsAutoUpdate *bool `pulumi:"isAutoUpdate"`
+	// Allow users to create a user pool account when logging in or registering for the first time.
+	IsCreationAllowed *bool `pulumi:"isCreationAllowed"`
+	// Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+	IsLinkingAllowed *bool `pulumi:"isLinkingAllowed"`
+	// Show account linking prompt to users.
+	UserLinkingPromptEnabled *bool `pulumi:"userLinkingPromptEnabled"`
+}
+
+// IdentityProviderOauthProviderOptionsInput is an input type that accepts IdentityProviderOauthProviderOptionsArgs and IdentityProviderOauthProviderOptionsOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthProviderOptionsInput` via:
+//
+//	IdentityProviderOauthProviderOptionsArgs{...}
+type IdentityProviderOauthProviderOptionsInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthProviderOptionsOutput() IdentityProviderOauthProviderOptionsOutput
+	ToIdentityProviderOauthProviderOptionsOutputWithContext(context.Context) IdentityProviderOauthProviderOptionsOutput
+}
+
+type IdentityProviderOauthProviderOptionsArgs struct {
+	// Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+	AutoLinking pulumi.StringPtrInput `pulumi:"autoLinking"`
+	// Automatically create a user pool account when the user logs in for the first time via this identity provider.
+	IsAutoCreation pulumi.BoolPtrInput `pulumi:"isAutoCreation"`
+	// Automatically update user pool account attributes using information returned by the upstream identity provider.
+	IsAutoUpdate pulumi.BoolPtrInput `pulumi:"isAutoUpdate"`
+	// Allow users to create a user pool account when logging in or registering for the first time.
+	IsCreationAllowed pulumi.BoolPtrInput `pulumi:"isCreationAllowed"`
+	// Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+	IsLinkingAllowed pulumi.BoolPtrInput `pulumi:"isLinkingAllowed"`
+	// Show account linking prompt to users.
+	UserLinkingPromptEnabled pulumi.BoolPtrInput `pulumi:"userLinkingPromptEnabled"`
+}
+
+func (IdentityProviderOauthProviderOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthProviderOptions)(nil)).Elem()
+}
+
+func (i IdentityProviderOauthProviderOptionsArgs) ToIdentityProviderOauthProviderOptionsOutput() IdentityProviderOauthProviderOptionsOutput {
+	return i.ToIdentityProviderOauthProviderOptionsOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthProviderOptionsArgs) ToIdentityProviderOauthProviderOptionsOutputWithContext(ctx context.Context) IdentityProviderOauthProviderOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthProviderOptionsOutput)
+}
+
+func (i IdentityProviderOauthProviderOptionsArgs) ToIdentityProviderOauthProviderOptionsPtrOutput() IdentityProviderOauthProviderOptionsPtrOutput {
+	return i.ToIdentityProviderOauthProviderOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i IdentityProviderOauthProviderOptionsArgs) ToIdentityProviderOauthProviderOptionsPtrOutputWithContext(ctx context.Context) IdentityProviderOauthProviderOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthProviderOptionsOutput).ToIdentityProviderOauthProviderOptionsPtrOutputWithContext(ctx)
+}
+
+// IdentityProviderOauthProviderOptionsPtrInput is an input type that accepts IdentityProviderOauthProviderOptionsArgs, IdentityProviderOauthProviderOptionsPtr and IdentityProviderOauthProviderOptionsPtrOutput values.
+// You can construct a concrete instance of `IdentityProviderOauthProviderOptionsPtrInput` via:
+//
+//	        IdentityProviderOauthProviderOptionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IdentityProviderOauthProviderOptionsPtrInput interface {
+	pulumi.Input
+
+	ToIdentityProviderOauthProviderOptionsPtrOutput() IdentityProviderOauthProviderOptionsPtrOutput
+	ToIdentityProviderOauthProviderOptionsPtrOutputWithContext(context.Context) IdentityProviderOauthProviderOptionsPtrOutput
+}
+
+type identityProviderOauthProviderOptionsPtrType IdentityProviderOauthProviderOptionsArgs
+
+func IdentityProviderOauthProviderOptionsPtr(v *IdentityProviderOauthProviderOptionsArgs) IdentityProviderOauthProviderOptionsPtrInput {
+	return (*identityProviderOauthProviderOptionsPtrType)(v)
+}
+
+func (*identityProviderOauthProviderOptionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IdentityProviderOauthProviderOptions)(nil)).Elem()
+}
+
+func (i *identityProviderOauthProviderOptionsPtrType) ToIdentityProviderOauthProviderOptionsPtrOutput() IdentityProviderOauthProviderOptionsPtrOutput {
+	return i.ToIdentityProviderOauthProviderOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i *identityProviderOauthProviderOptionsPtrType) ToIdentityProviderOauthProviderOptionsPtrOutputWithContext(ctx context.Context) IdentityProviderOauthProviderOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IdentityProviderOauthProviderOptionsPtrOutput)
+}
+
+type IdentityProviderOauthProviderOptionsOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthProviderOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IdentityProviderOauthProviderOptions)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthProviderOptionsOutput) ToIdentityProviderOauthProviderOptionsOutput() IdentityProviderOauthProviderOptionsOutput {
+	return o
+}
+
+func (o IdentityProviderOauthProviderOptionsOutput) ToIdentityProviderOauthProviderOptionsOutputWithContext(ctx context.Context) IdentityProviderOauthProviderOptionsOutput {
+	return o
+}
+
+func (o IdentityProviderOauthProviderOptionsOutput) ToIdentityProviderOauthProviderOptionsPtrOutput() IdentityProviderOauthProviderOptionsPtrOutput {
+	return o.ToIdentityProviderOauthProviderOptionsPtrOutputWithContext(context.Background())
+}
+
+func (o IdentityProviderOauthProviderOptionsOutput) ToIdentityProviderOauthProviderOptionsPtrOutputWithContext(ctx context.Context) IdentityProviderOauthProviderOptionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IdentityProviderOauthProviderOptions) *IdentityProviderOauthProviderOptions {
+		return &v
+	}).(IdentityProviderOauthProviderOptionsPtrOutput)
+}
+
+// Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+func (o IdentityProviderOauthProviderOptionsOutput) AutoLinking() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthProviderOptions) *string { return v.AutoLinking }).(pulumi.StringPtrOutput)
+}
+
+// Automatically create a user pool account when the user logs in for the first time via this identity provider.
+func (o IdentityProviderOauthProviderOptionsOutput) IsAutoCreation() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthProviderOptions) *bool { return v.IsAutoCreation }).(pulumi.BoolPtrOutput)
+}
+
+// Automatically update user pool account attributes using information returned by the upstream identity provider.
+func (o IdentityProviderOauthProviderOptionsOutput) IsAutoUpdate() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthProviderOptions) *bool { return v.IsAutoUpdate }).(pulumi.BoolPtrOutput)
+}
+
+// Allow users to create a user pool account when logging in or registering for the first time.
+func (o IdentityProviderOauthProviderOptionsOutput) IsCreationAllowed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthProviderOptions) *bool { return v.IsCreationAllowed }).(pulumi.BoolPtrOutput)
+}
+
+// Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+func (o IdentityProviderOauthProviderOptionsOutput) IsLinkingAllowed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthProviderOptions) *bool { return v.IsLinkingAllowed }).(pulumi.BoolPtrOutput)
+}
+
+// Show account linking prompt to users.
+func (o IdentityProviderOauthProviderOptionsOutput) UserLinkingPromptEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IdentityProviderOauthProviderOptions) *bool { return v.UserLinkingPromptEnabled }).(pulumi.BoolPtrOutput)
+}
+
+type IdentityProviderOauthProviderOptionsPtrOutput struct{ *pulumi.OutputState }
+
+func (IdentityProviderOauthProviderOptionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IdentityProviderOauthProviderOptions)(nil)).Elem()
+}
+
+func (o IdentityProviderOauthProviderOptionsPtrOutput) ToIdentityProviderOauthProviderOptionsPtrOutput() IdentityProviderOauthProviderOptionsPtrOutput {
+	return o
+}
+
+func (o IdentityProviderOauthProviderOptionsPtrOutput) ToIdentityProviderOauthProviderOptionsPtrOutputWithContext(ctx context.Context) IdentityProviderOauthProviderOptionsPtrOutput {
+	return o
+}
+
+func (o IdentityProviderOauthProviderOptionsPtrOutput) Elem() IdentityProviderOauthProviderOptionsOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthProviderOptions) IdentityProviderOauthProviderOptions {
+		if v != nil {
+			return *v
+		}
+		var ret IdentityProviderOauthProviderOptions
+		return ret
+	}).(IdentityProviderOauthProviderOptionsOutput)
+}
+
+// Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+func (o IdentityProviderOauthProviderOptionsPtrOutput) AutoLinking() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthProviderOptions) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AutoLinking
+	}).(pulumi.StringPtrOutput)
+}
+
+// Automatically create a user pool account when the user logs in for the first time via this identity provider.
+func (o IdentityProviderOauthProviderOptionsPtrOutput) IsAutoCreation() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthProviderOptions) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsAutoCreation
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Automatically update user pool account attributes using information returned by the upstream identity provider.
+func (o IdentityProviderOauthProviderOptionsPtrOutput) IsAutoUpdate() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthProviderOptions) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsAutoUpdate
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Allow users to create a user pool account when logging in or registering for the first time.
+func (o IdentityProviderOauthProviderOptionsPtrOutput) IsCreationAllowed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthProviderOptions) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsCreationAllowed
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+func (o IdentityProviderOauthProviderOptionsPtrOutput) IsLinkingAllowed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthProviderOptions) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsLinkingAllowed
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Show account linking prompt to users.
+func (o IdentityProviderOauthProviderOptionsPtrOutput) UserLinkingPromptEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IdentityProviderOauthProviderOptions) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UserLinkingPromptEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
 type Oauth2CredentialProviderConfig struct {
 	// OAuth2 Client ID。
 	ClientId *string `pulumi:"clientId"`
@@ -1690,6 +2770,276 @@ func (o PermissionNamespaceTagArrayOutput) Index(i pulumi.IntInput) PermissionNa
 	}).(PermissionNamespaceTagOutput)
 }
 
+type PolicyDefinition struct {
+	// Conditions for the permission policy
+	Condition *string `pulumi:"condition"`
+	// Additional information about the conditions
+	ConditionInfo *string `pulumi:"conditionInfo"`
+	// Permission operation effect
+	Effect *string `pulumi:"effect"`
+	// Operation type of the permission policy
+	Operation *string `pulumi:"operation"`
+	// Authorization policy subject
+	Principal *string `pulumi:"principal"`
+	// Additional information about the subject
+	PrincipalInfo *string `pulumi:"principalInfo"`
+	// Object of the permission policy
+	Resource *string `pulumi:"resource"`
+	// Additional information about the object
+	ResourceInfo *string `pulumi:"resourceInfo"`
+}
+
+// PolicyDefinitionInput is an input type that accepts PolicyDefinitionArgs and PolicyDefinitionOutput values.
+// You can construct a concrete instance of `PolicyDefinitionInput` via:
+//
+//	PolicyDefinitionArgs{...}
+type PolicyDefinitionInput interface {
+	pulumi.Input
+
+	ToPolicyDefinitionOutput() PolicyDefinitionOutput
+	ToPolicyDefinitionOutputWithContext(context.Context) PolicyDefinitionOutput
+}
+
+type PolicyDefinitionArgs struct {
+	// Conditions for the permission policy
+	Condition pulumi.StringPtrInput `pulumi:"condition"`
+	// Additional information about the conditions
+	ConditionInfo pulumi.StringPtrInput `pulumi:"conditionInfo"`
+	// Permission operation effect
+	Effect pulumi.StringPtrInput `pulumi:"effect"`
+	// Operation type of the permission policy
+	Operation pulumi.StringPtrInput `pulumi:"operation"`
+	// Authorization policy subject
+	Principal pulumi.StringPtrInput `pulumi:"principal"`
+	// Additional information about the subject
+	PrincipalInfo pulumi.StringPtrInput `pulumi:"principalInfo"`
+	// Object of the permission policy
+	Resource pulumi.StringPtrInput `pulumi:"resource"`
+	// Additional information about the object
+	ResourceInfo pulumi.StringPtrInput `pulumi:"resourceInfo"`
+}
+
+func (PolicyDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyDefinition)(nil)).Elem()
+}
+
+func (i PolicyDefinitionArgs) ToPolicyDefinitionOutput() PolicyDefinitionOutput {
+	return i.ToPolicyDefinitionOutputWithContext(context.Background())
+}
+
+func (i PolicyDefinitionArgs) ToPolicyDefinitionOutputWithContext(ctx context.Context) PolicyDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyDefinitionOutput)
+}
+
+func (i PolicyDefinitionArgs) ToPolicyDefinitionPtrOutput() PolicyDefinitionPtrOutput {
+	return i.ToPolicyDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i PolicyDefinitionArgs) ToPolicyDefinitionPtrOutputWithContext(ctx context.Context) PolicyDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyDefinitionOutput).ToPolicyDefinitionPtrOutputWithContext(ctx)
+}
+
+// PolicyDefinitionPtrInput is an input type that accepts PolicyDefinitionArgs, PolicyDefinitionPtr and PolicyDefinitionPtrOutput values.
+// You can construct a concrete instance of `PolicyDefinitionPtrInput` via:
+//
+//	        PolicyDefinitionArgs{...}
+//
+//	or:
+//
+//	        nil
+type PolicyDefinitionPtrInput interface {
+	pulumi.Input
+
+	ToPolicyDefinitionPtrOutput() PolicyDefinitionPtrOutput
+	ToPolicyDefinitionPtrOutputWithContext(context.Context) PolicyDefinitionPtrOutput
+}
+
+type policyDefinitionPtrType PolicyDefinitionArgs
+
+func PolicyDefinitionPtr(v *PolicyDefinitionArgs) PolicyDefinitionPtrInput {
+	return (*policyDefinitionPtrType)(v)
+}
+
+func (*policyDefinitionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PolicyDefinition)(nil)).Elem()
+}
+
+func (i *policyDefinitionPtrType) ToPolicyDefinitionPtrOutput() PolicyDefinitionPtrOutput {
+	return i.ToPolicyDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i *policyDefinitionPtrType) ToPolicyDefinitionPtrOutputWithContext(ctx context.Context) PolicyDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyDefinitionPtrOutput)
+}
+
+type PolicyDefinitionOutput struct{ *pulumi.OutputState }
+
+func (PolicyDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyDefinition)(nil)).Elem()
+}
+
+func (o PolicyDefinitionOutput) ToPolicyDefinitionOutput() PolicyDefinitionOutput {
+	return o
+}
+
+func (o PolicyDefinitionOutput) ToPolicyDefinitionOutputWithContext(ctx context.Context) PolicyDefinitionOutput {
+	return o
+}
+
+func (o PolicyDefinitionOutput) ToPolicyDefinitionPtrOutput() PolicyDefinitionPtrOutput {
+	return o.ToPolicyDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (o PolicyDefinitionOutput) ToPolicyDefinitionPtrOutputWithContext(ctx context.Context) PolicyDefinitionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PolicyDefinition) *PolicyDefinition {
+		return &v
+	}).(PolicyDefinitionPtrOutput)
+}
+
+// Conditions for the permission policy
+func (o PolicyDefinitionOutput) Condition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolicyDefinition) *string { return v.Condition }).(pulumi.StringPtrOutput)
+}
+
+// Additional information about the conditions
+func (o PolicyDefinitionOutput) ConditionInfo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolicyDefinition) *string { return v.ConditionInfo }).(pulumi.StringPtrOutput)
+}
+
+// Permission operation effect
+func (o PolicyDefinitionOutput) Effect() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolicyDefinition) *string { return v.Effect }).(pulumi.StringPtrOutput)
+}
+
+// Operation type of the permission policy
+func (o PolicyDefinitionOutput) Operation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolicyDefinition) *string { return v.Operation }).(pulumi.StringPtrOutput)
+}
+
+// Authorization policy subject
+func (o PolicyDefinitionOutput) Principal() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolicyDefinition) *string { return v.Principal }).(pulumi.StringPtrOutput)
+}
+
+// Additional information about the subject
+func (o PolicyDefinitionOutput) PrincipalInfo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolicyDefinition) *string { return v.PrincipalInfo }).(pulumi.StringPtrOutput)
+}
+
+// Object of the permission policy
+func (o PolicyDefinitionOutput) Resource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolicyDefinition) *string { return v.Resource }).(pulumi.StringPtrOutput)
+}
+
+// Additional information about the object
+func (o PolicyDefinitionOutput) ResourceInfo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolicyDefinition) *string { return v.ResourceInfo }).(pulumi.StringPtrOutput)
+}
+
+type PolicyDefinitionPtrOutput struct{ *pulumi.OutputState }
+
+func (PolicyDefinitionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PolicyDefinition)(nil)).Elem()
+}
+
+func (o PolicyDefinitionPtrOutput) ToPolicyDefinitionPtrOutput() PolicyDefinitionPtrOutput {
+	return o
+}
+
+func (o PolicyDefinitionPtrOutput) ToPolicyDefinitionPtrOutputWithContext(ctx context.Context) PolicyDefinitionPtrOutput {
+	return o
+}
+
+func (o PolicyDefinitionPtrOutput) Elem() PolicyDefinitionOutput {
+	return o.ApplyT(func(v *PolicyDefinition) PolicyDefinition {
+		if v != nil {
+			return *v
+		}
+		var ret PolicyDefinition
+		return ret
+	}).(PolicyDefinitionOutput)
+}
+
+// Conditions for the permission policy
+func (o PolicyDefinitionPtrOutput) Condition() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Condition
+	}).(pulumi.StringPtrOutput)
+}
+
+// Additional information about the conditions
+func (o PolicyDefinitionPtrOutput) ConditionInfo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ConditionInfo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Permission operation effect
+func (o PolicyDefinitionPtrOutput) Effect() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Effect
+	}).(pulumi.StringPtrOutput)
+}
+
+// Operation type of the permission policy
+func (o PolicyDefinitionPtrOutput) Operation() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Operation
+	}).(pulumi.StringPtrOutput)
+}
+
+// Authorization policy subject
+func (o PolicyDefinitionPtrOutput) Principal() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Principal
+	}).(pulumi.StringPtrOutput)
+}
+
+// Additional information about the subject
+func (o PolicyDefinitionPtrOutput) PrincipalInfo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PrincipalInfo
+	}).(pulumi.StringPtrOutput)
+}
+
+// Object of the permission policy
+func (o PolicyDefinitionPtrOutput) Resource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Resource
+	}).(pulumi.StringPtrOutput)
+}
+
+// Additional information about the object
+func (o PolicyDefinitionPtrOutput) ResourceInfo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ResourceInfo
+	}).(pulumi.StringPtrOutput)
+}
+
 type ServiceBackend struct {
 	// Backend service domain name, for example api.example.com
 	BackendDomain string `pulumi:"backendDomain"`
@@ -2813,6 +4163,378 @@ func (o ServiceTagArrayOutput) Index(i pulumi.IntInput) ServiceTagOutput {
 	}).(ServiceTagOutput)
 }
 
+type UserCustomAttribute struct {
+	// Name of the custom attribute | Name of the custom attribute
+	Name *string `pulumi:"name"`
+	// Value of the custom attribute | Value of the custom attribute
+	Value *string `pulumi:"value"`
+}
+
+// UserCustomAttributeInput is an input type that accepts UserCustomAttributeArgs and UserCustomAttributeOutput values.
+// You can construct a concrete instance of `UserCustomAttributeInput` via:
+//
+//	UserCustomAttributeArgs{...}
+type UserCustomAttributeInput interface {
+	pulumi.Input
+
+	ToUserCustomAttributeOutput() UserCustomAttributeOutput
+	ToUserCustomAttributeOutputWithContext(context.Context) UserCustomAttributeOutput
+}
+
+type UserCustomAttributeArgs struct {
+	// Name of the custom attribute | Name of the custom attribute
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Value of the custom attribute | Value of the custom attribute
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (UserCustomAttributeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserCustomAttribute)(nil)).Elem()
+}
+
+func (i UserCustomAttributeArgs) ToUserCustomAttributeOutput() UserCustomAttributeOutput {
+	return i.ToUserCustomAttributeOutputWithContext(context.Background())
+}
+
+func (i UserCustomAttributeArgs) ToUserCustomAttributeOutputWithContext(ctx context.Context) UserCustomAttributeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserCustomAttributeOutput)
+}
+
+// UserCustomAttributeArrayInput is an input type that accepts UserCustomAttributeArray and UserCustomAttributeArrayOutput values.
+// You can construct a concrete instance of `UserCustomAttributeArrayInput` via:
+//
+//	UserCustomAttributeArray{ UserCustomAttributeArgs{...} }
+type UserCustomAttributeArrayInput interface {
+	pulumi.Input
+
+	ToUserCustomAttributeArrayOutput() UserCustomAttributeArrayOutput
+	ToUserCustomAttributeArrayOutputWithContext(context.Context) UserCustomAttributeArrayOutput
+}
+
+type UserCustomAttributeArray []UserCustomAttributeInput
+
+func (UserCustomAttributeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]UserCustomAttribute)(nil)).Elem()
+}
+
+func (i UserCustomAttributeArray) ToUserCustomAttributeArrayOutput() UserCustomAttributeArrayOutput {
+	return i.ToUserCustomAttributeArrayOutputWithContext(context.Background())
+}
+
+func (i UserCustomAttributeArray) ToUserCustomAttributeArrayOutputWithContext(ctx context.Context) UserCustomAttributeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserCustomAttributeArrayOutput)
+}
+
+type UserCustomAttributeOutput struct{ *pulumi.OutputState }
+
+func (UserCustomAttributeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserCustomAttribute)(nil)).Elem()
+}
+
+func (o UserCustomAttributeOutput) ToUserCustomAttributeOutput() UserCustomAttributeOutput {
+	return o
+}
+
+func (o UserCustomAttributeOutput) ToUserCustomAttributeOutputWithContext(ctx context.Context) UserCustomAttributeOutput {
+	return o
+}
+
+// Name of the custom attribute | Name of the custom attribute
+func (o UserCustomAttributeOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserCustomAttribute) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Value of the custom attribute | Value of the custom attribute
+func (o UserCustomAttributeOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserCustomAttribute) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type UserCustomAttributeArrayOutput struct{ *pulumi.OutputState }
+
+func (UserCustomAttributeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]UserCustomAttribute)(nil)).Elem()
+}
+
+func (o UserCustomAttributeArrayOutput) ToUserCustomAttributeArrayOutput() UserCustomAttributeArrayOutput {
+	return o
+}
+
+func (o UserCustomAttributeArrayOutput) ToUserCustomAttributeArrayOutputWithContext(ctx context.Context) UserCustomAttributeArrayOutput {
+	return o
+}
+
+func (o UserCustomAttributeArrayOutput) Index(i pulumi.IntInput) UserCustomAttributeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) UserCustomAttribute {
+		return vs[0].([]UserCustomAttribute)[vs[1].(int)]
+	}).(UserCustomAttributeOutput)
+}
+
+type UserCustomAttributesToUpsert struct {
+	// Custom attribute name | Name of the custom attribute
+	Name *string `pulumi:"name"`
+	// Custom attribute value | Custom attribute value
+	Value *string `pulumi:"value"`
+}
+
+// UserCustomAttributesToUpsertInput is an input type that accepts UserCustomAttributesToUpsertArgs and UserCustomAttributesToUpsertOutput values.
+// You can construct a concrete instance of `UserCustomAttributesToUpsertInput` via:
+//
+//	UserCustomAttributesToUpsertArgs{...}
+type UserCustomAttributesToUpsertInput interface {
+	pulumi.Input
+
+	ToUserCustomAttributesToUpsertOutput() UserCustomAttributesToUpsertOutput
+	ToUserCustomAttributesToUpsertOutputWithContext(context.Context) UserCustomAttributesToUpsertOutput
+}
+
+type UserCustomAttributesToUpsertArgs struct {
+	// Custom attribute name | Name of the custom attribute
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Custom attribute value | Custom attribute value
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (UserCustomAttributesToUpsertArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserCustomAttributesToUpsert)(nil)).Elem()
+}
+
+func (i UserCustomAttributesToUpsertArgs) ToUserCustomAttributesToUpsertOutput() UserCustomAttributesToUpsertOutput {
+	return i.ToUserCustomAttributesToUpsertOutputWithContext(context.Background())
+}
+
+func (i UserCustomAttributesToUpsertArgs) ToUserCustomAttributesToUpsertOutputWithContext(ctx context.Context) UserCustomAttributesToUpsertOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserCustomAttributesToUpsertOutput)
+}
+
+// UserCustomAttributesToUpsertArrayInput is an input type that accepts UserCustomAttributesToUpsertArray and UserCustomAttributesToUpsertArrayOutput values.
+// You can construct a concrete instance of `UserCustomAttributesToUpsertArrayInput` via:
+//
+//	UserCustomAttributesToUpsertArray{ UserCustomAttributesToUpsertArgs{...} }
+type UserCustomAttributesToUpsertArrayInput interface {
+	pulumi.Input
+
+	ToUserCustomAttributesToUpsertArrayOutput() UserCustomAttributesToUpsertArrayOutput
+	ToUserCustomAttributesToUpsertArrayOutputWithContext(context.Context) UserCustomAttributesToUpsertArrayOutput
+}
+
+type UserCustomAttributesToUpsertArray []UserCustomAttributesToUpsertInput
+
+func (UserCustomAttributesToUpsertArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]UserCustomAttributesToUpsert)(nil)).Elem()
+}
+
+func (i UserCustomAttributesToUpsertArray) ToUserCustomAttributesToUpsertArrayOutput() UserCustomAttributesToUpsertArrayOutput {
+	return i.ToUserCustomAttributesToUpsertArrayOutputWithContext(context.Background())
+}
+
+func (i UserCustomAttributesToUpsertArray) ToUserCustomAttributesToUpsertArrayOutputWithContext(ctx context.Context) UserCustomAttributesToUpsertArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserCustomAttributesToUpsertArrayOutput)
+}
+
+type UserCustomAttributesToUpsertOutput struct{ *pulumi.OutputState }
+
+func (UserCustomAttributesToUpsertOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserCustomAttributesToUpsert)(nil)).Elem()
+}
+
+func (o UserCustomAttributesToUpsertOutput) ToUserCustomAttributesToUpsertOutput() UserCustomAttributesToUpsertOutput {
+	return o
+}
+
+func (o UserCustomAttributesToUpsertOutput) ToUserCustomAttributesToUpsertOutputWithContext(ctx context.Context) UserCustomAttributesToUpsertOutput {
+	return o
+}
+
+// Custom attribute name | Name of the custom attribute
+func (o UserCustomAttributesToUpsertOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserCustomAttributesToUpsert) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Custom attribute value | Custom attribute value
+func (o UserCustomAttributesToUpsertOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserCustomAttributesToUpsert) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type UserCustomAttributesToUpsertArrayOutput struct{ *pulumi.OutputState }
+
+func (UserCustomAttributesToUpsertArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]UserCustomAttributesToUpsert)(nil)).Elem()
+}
+
+func (o UserCustomAttributesToUpsertArrayOutput) ToUserCustomAttributesToUpsertArrayOutput() UserCustomAttributesToUpsertArrayOutput {
+	return o
+}
+
+func (o UserCustomAttributesToUpsertArrayOutput) ToUserCustomAttributesToUpsertArrayOutputWithContext(ctx context.Context) UserCustomAttributesToUpsertArrayOutput {
+	return o
+}
+
+func (o UserCustomAttributesToUpsertArrayOutput) Index(i pulumi.IntInput) UserCustomAttributesToUpsertOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) UserCustomAttributesToUpsert {
+		return vs[0].([]UserCustomAttributesToUpsert)[vs[1].(int)]
+	}).(UserCustomAttributesToUpsertOutput)
+}
+
+type UserExternalIdentity struct {
+	// Connection type | Connection type
+	ConnectionType *string `pulumi:"connectionType"`
+	// Unique identifier of the connection | Unique identifier of the connection
+	ConnectionUid *string `pulumi:"connectionUid"`
+	// External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub
+	ExternalProviderUserIdentifier *string `pulumi:"externalProviderUserIdentifier"`
+	// Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information
+	ExternalProviderUserMetadata *string `pulumi:"externalProviderUserMetadata"`
+	// Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)
+	LastLoginAt *string `pulumi:"lastLoginAt"`
+	// Link source   - admin/user | Link source   - admin/user
+	LinkSource *string `pulumi:"linkSource"`
+	// Provider | Provider
+	Provider *string `pulumi:"provider"`
+	// External identity update time | External identity update time
+	UpdatedAt *string `pulumi:"updatedAt"`
+}
+
+// UserExternalIdentityInput is an input type that accepts UserExternalIdentityArgs and UserExternalIdentityOutput values.
+// You can construct a concrete instance of `UserExternalIdentityInput` via:
+//
+//	UserExternalIdentityArgs{...}
+type UserExternalIdentityInput interface {
+	pulumi.Input
+
+	ToUserExternalIdentityOutput() UserExternalIdentityOutput
+	ToUserExternalIdentityOutputWithContext(context.Context) UserExternalIdentityOutput
+}
+
+type UserExternalIdentityArgs struct {
+	// Connection type | Connection type
+	ConnectionType pulumi.StringPtrInput `pulumi:"connectionType"`
+	// Unique identifier of the connection | Unique identifier of the connection
+	ConnectionUid pulumi.StringPtrInput `pulumi:"connectionUid"`
+	// External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub
+	ExternalProviderUserIdentifier pulumi.StringPtrInput `pulumi:"externalProviderUserIdentifier"`
+	// Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information
+	ExternalProviderUserMetadata pulumi.StringPtrInput `pulumi:"externalProviderUserMetadata"`
+	// Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)
+	LastLoginAt pulumi.StringPtrInput `pulumi:"lastLoginAt"`
+	// Link source   - admin/user | Link source   - admin/user
+	LinkSource pulumi.StringPtrInput `pulumi:"linkSource"`
+	// Provider | Provider
+	Provider pulumi.StringPtrInput `pulumi:"provider"`
+	// External identity update time | External identity update time
+	UpdatedAt pulumi.StringPtrInput `pulumi:"updatedAt"`
+}
+
+func (UserExternalIdentityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserExternalIdentity)(nil)).Elem()
+}
+
+func (i UserExternalIdentityArgs) ToUserExternalIdentityOutput() UserExternalIdentityOutput {
+	return i.ToUserExternalIdentityOutputWithContext(context.Background())
+}
+
+func (i UserExternalIdentityArgs) ToUserExternalIdentityOutputWithContext(ctx context.Context) UserExternalIdentityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserExternalIdentityOutput)
+}
+
+// UserExternalIdentityArrayInput is an input type that accepts UserExternalIdentityArray and UserExternalIdentityArrayOutput values.
+// You can construct a concrete instance of `UserExternalIdentityArrayInput` via:
+//
+//	UserExternalIdentityArray{ UserExternalIdentityArgs{...} }
+type UserExternalIdentityArrayInput interface {
+	pulumi.Input
+
+	ToUserExternalIdentityArrayOutput() UserExternalIdentityArrayOutput
+	ToUserExternalIdentityArrayOutputWithContext(context.Context) UserExternalIdentityArrayOutput
+}
+
+type UserExternalIdentityArray []UserExternalIdentityInput
+
+func (UserExternalIdentityArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]UserExternalIdentity)(nil)).Elem()
+}
+
+func (i UserExternalIdentityArray) ToUserExternalIdentityArrayOutput() UserExternalIdentityArrayOutput {
+	return i.ToUserExternalIdentityArrayOutputWithContext(context.Background())
+}
+
+func (i UserExternalIdentityArray) ToUserExternalIdentityArrayOutputWithContext(ctx context.Context) UserExternalIdentityArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserExternalIdentityArrayOutput)
+}
+
+type UserExternalIdentityOutput struct{ *pulumi.OutputState }
+
+func (UserExternalIdentityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserExternalIdentity)(nil)).Elem()
+}
+
+func (o UserExternalIdentityOutput) ToUserExternalIdentityOutput() UserExternalIdentityOutput {
+	return o
+}
+
+func (o UserExternalIdentityOutput) ToUserExternalIdentityOutputWithContext(ctx context.Context) UserExternalIdentityOutput {
+	return o
+}
+
+// Connection type | Connection type
+func (o UserExternalIdentityOutput) ConnectionType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserExternalIdentity) *string { return v.ConnectionType }).(pulumi.StringPtrOutput)
+}
+
+// Unique identifier of the connection | Unique identifier of the connection
+func (o UserExternalIdentityOutput) ConnectionUid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserExternalIdentity) *string { return v.ConnectionUid }).(pulumi.StringPtrOutput)
+}
+
+// External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub
+func (o UserExternalIdentityOutput) ExternalProviderUserIdentifier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserExternalIdentity) *string { return v.ExternalProviderUserIdentifier }).(pulumi.StringPtrOutput)
+}
+
+// Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information
+func (o UserExternalIdentityOutput) ExternalProviderUserMetadata() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserExternalIdentity) *string { return v.ExternalProviderUserMetadata }).(pulumi.StringPtrOutput)
+}
+
+// Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)
+func (o UserExternalIdentityOutput) LastLoginAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserExternalIdentity) *string { return v.LastLoginAt }).(pulumi.StringPtrOutput)
+}
+
+// Link source   - admin/user | Link source   - admin/user
+func (o UserExternalIdentityOutput) LinkSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserExternalIdentity) *string { return v.LinkSource }).(pulumi.StringPtrOutput)
+}
+
+// Provider | Provider
+func (o UserExternalIdentityOutput) Provider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserExternalIdentity) *string { return v.Provider }).(pulumi.StringPtrOutput)
+}
+
+// External identity update time | External identity update time
+func (o UserExternalIdentityOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserExternalIdentity) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+type UserExternalIdentityArrayOutput struct{ *pulumi.OutputState }
+
+func (UserExternalIdentityArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]UserExternalIdentity)(nil)).Elem()
+}
+
+func (o UserExternalIdentityArrayOutput) ToUserExternalIdentityArrayOutput() UserExternalIdentityArrayOutput {
+	return o
+}
+
+func (o UserExternalIdentityArrayOutput) ToUserExternalIdentityArrayOutputWithContext(ctx context.Context) UserExternalIdentityArrayOutput {
+	return o
+}
+
+func (o UserExternalIdentityArrayOutput) Index(i pulumi.IntInput) UserExternalIdentityOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) UserExternalIdentity {
+		return vs[0].([]UserExternalIdentity)[vs[1].(int)]
+	}).(UserExternalIdentityOutput)
+}
+
 type UserPoolBrand struct {
 	// Brand logo URL
 	LogoUri *string `pulumi:"logoUri"`
@@ -2969,6 +4691,356 @@ func (o UserPoolBrandPtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type UserPoolClientIdToken struct {
+	// LifetimeSeconds field.
+	LifetimeSeconds *int `pulumi:"lifetimeSeconds"`
+}
+
+// UserPoolClientIdTokenInput is an input type that accepts UserPoolClientIdTokenArgs and UserPoolClientIdTokenOutput values.
+// You can construct a concrete instance of `UserPoolClientIdTokenInput` via:
+//
+//	UserPoolClientIdTokenArgs{...}
+type UserPoolClientIdTokenInput interface {
+	pulumi.Input
+
+	ToUserPoolClientIdTokenOutput() UserPoolClientIdTokenOutput
+	ToUserPoolClientIdTokenOutputWithContext(context.Context) UserPoolClientIdTokenOutput
+}
+
+type UserPoolClientIdTokenArgs struct {
+	// LifetimeSeconds field.
+	LifetimeSeconds pulumi.IntPtrInput `pulumi:"lifetimeSeconds"`
+}
+
+func (UserPoolClientIdTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolClientIdToken)(nil)).Elem()
+}
+
+func (i UserPoolClientIdTokenArgs) ToUserPoolClientIdTokenOutput() UserPoolClientIdTokenOutput {
+	return i.ToUserPoolClientIdTokenOutputWithContext(context.Background())
+}
+
+func (i UserPoolClientIdTokenArgs) ToUserPoolClientIdTokenOutputWithContext(ctx context.Context) UserPoolClientIdTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolClientIdTokenOutput)
+}
+
+func (i UserPoolClientIdTokenArgs) ToUserPoolClientIdTokenPtrOutput() UserPoolClientIdTokenPtrOutput {
+	return i.ToUserPoolClientIdTokenPtrOutputWithContext(context.Background())
+}
+
+func (i UserPoolClientIdTokenArgs) ToUserPoolClientIdTokenPtrOutputWithContext(ctx context.Context) UserPoolClientIdTokenPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolClientIdTokenOutput).ToUserPoolClientIdTokenPtrOutputWithContext(ctx)
+}
+
+// UserPoolClientIdTokenPtrInput is an input type that accepts UserPoolClientIdTokenArgs, UserPoolClientIdTokenPtr and UserPoolClientIdTokenPtrOutput values.
+// You can construct a concrete instance of `UserPoolClientIdTokenPtrInput` via:
+//
+//	        UserPoolClientIdTokenArgs{...}
+//
+//	or:
+//
+//	        nil
+type UserPoolClientIdTokenPtrInput interface {
+	pulumi.Input
+
+	ToUserPoolClientIdTokenPtrOutput() UserPoolClientIdTokenPtrOutput
+	ToUserPoolClientIdTokenPtrOutputWithContext(context.Context) UserPoolClientIdTokenPtrOutput
+}
+
+type userPoolClientIdTokenPtrType UserPoolClientIdTokenArgs
+
+func UserPoolClientIdTokenPtr(v *UserPoolClientIdTokenArgs) UserPoolClientIdTokenPtrInput {
+	return (*userPoolClientIdTokenPtrType)(v)
+}
+
+func (*userPoolClientIdTokenPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserPoolClientIdToken)(nil)).Elem()
+}
+
+func (i *userPoolClientIdTokenPtrType) ToUserPoolClientIdTokenPtrOutput() UserPoolClientIdTokenPtrOutput {
+	return i.ToUserPoolClientIdTokenPtrOutputWithContext(context.Background())
+}
+
+func (i *userPoolClientIdTokenPtrType) ToUserPoolClientIdTokenPtrOutputWithContext(ctx context.Context) UserPoolClientIdTokenPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolClientIdTokenPtrOutput)
+}
+
+type UserPoolClientIdTokenOutput struct{ *pulumi.OutputState }
+
+func (UserPoolClientIdTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolClientIdToken)(nil)).Elem()
+}
+
+func (o UserPoolClientIdTokenOutput) ToUserPoolClientIdTokenOutput() UserPoolClientIdTokenOutput {
+	return o
+}
+
+func (o UserPoolClientIdTokenOutput) ToUserPoolClientIdTokenOutputWithContext(ctx context.Context) UserPoolClientIdTokenOutput {
+	return o
+}
+
+func (o UserPoolClientIdTokenOutput) ToUserPoolClientIdTokenPtrOutput() UserPoolClientIdTokenPtrOutput {
+	return o.ToUserPoolClientIdTokenPtrOutputWithContext(context.Background())
+}
+
+func (o UserPoolClientIdTokenOutput) ToUserPoolClientIdTokenPtrOutputWithContext(ctx context.Context) UserPoolClientIdTokenPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v UserPoolClientIdToken) *UserPoolClientIdToken {
+		return &v
+	}).(UserPoolClientIdTokenPtrOutput)
+}
+
+// LifetimeSeconds field.
+func (o UserPoolClientIdTokenOutput) LifetimeSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v UserPoolClientIdToken) *int { return v.LifetimeSeconds }).(pulumi.IntPtrOutput)
+}
+
+type UserPoolClientIdTokenPtrOutput struct{ *pulumi.OutputState }
+
+func (UserPoolClientIdTokenPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserPoolClientIdToken)(nil)).Elem()
+}
+
+func (o UserPoolClientIdTokenPtrOutput) ToUserPoolClientIdTokenPtrOutput() UserPoolClientIdTokenPtrOutput {
+	return o
+}
+
+func (o UserPoolClientIdTokenPtrOutput) ToUserPoolClientIdTokenPtrOutputWithContext(ctx context.Context) UserPoolClientIdTokenPtrOutput {
+	return o
+}
+
+func (o UserPoolClientIdTokenPtrOutput) Elem() UserPoolClientIdTokenOutput {
+	return o.ApplyT(func(v *UserPoolClientIdToken) UserPoolClientIdToken {
+		if v != nil {
+			return *v
+		}
+		var ret UserPoolClientIdToken
+		return ret
+	}).(UserPoolClientIdTokenOutput)
+}
+
+// LifetimeSeconds field.
+func (o UserPoolClientIdTokenPtrOutput) LifetimeSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *UserPoolClientIdToken) *int {
+		if v == nil {
+			return nil
+		}
+		return v.LifetimeSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+type UserPoolClientRefreshToken struct {
+	// CombinedLifetimeSeconds
+	CombinedLifetimeSeconds *int `pulumi:"combinedLifetimeSeconds"`
+	// HasCombinedLifetime
+	HasCombinedLifetime *bool `pulumi:"hasCombinedLifetime"`
+	// HasIdleLifetime
+	HasIdleLifetime *bool `pulumi:"hasIdleLifetime"`
+	// IdleLifetimeSeconds field.
+	IdleLifetimeSeconds *int `pulumi:"idleLifetimeSeconds"`
+	// Rotation
+	Rotation *bool `pulumi:"rotation"`
+}
+
+// UserPoolClientRefreshTokenInput is an input type that accepts UserPoolClientRefreshTokenArgs and UserPoolClientRefreshTokenOutput values.
+// You can construct a concrete instance of `UserPoolClientRefreshTokenInput` via:
+//
+//	UserPoolClientRefreshTokenArgs{...}
+type UserPoolClientRefreshTokenInput interface {
+	pulumi.Input
+
+	ToUserPoolClientRefreshTokenOutput() UserPoolClientRefreshTokenOutput
+	ToUserPoolClientRefreshTokenOutputWithContext(context.Context) UserPoolClientRefreshTokenOutput
+}
+
+type UserPoolClientRefreshTokenArgs struct {
+	// CombinedLifetimeSeconds
+	CombinedLifetimeSeconds pulumi.IntPtrInput `pulumi:"combinedLifetimeSeconds"`
+	// HasCombinedLifetime
+	HasCombinedLifetime pulumi.BoolPtrInput `pulumi:"hasCombinedLifetime"`
+	// HasIdleLifetime
+	HasIdleLifetime pulumi.BoolPtrInput `pulumi:"hasIdleLifetime"`
+	// IdleLifetimeSeconds field.
+	IdleLifetimeSeconds pulumi.IntPtrInput `pulumi:"idleLifetimeSeconds"`
+	// Rotation
+	Rotation pulumi.BoolPtrInput `pulumi:"rotation"`
+}
+
+func (UserPoolClientRefreshTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolClientRefreshToken)(nil)).Elem()
+}
+
+func (i UserPoolClientRefreshTokenArgs) ToUserPoolClientRefreshTokenOutput() UserPoolClientRefreshTokenOutput {
+	return i.ToUserPoolClientRefreshTokenOutputWithContext(context.Background())
+}
+
+func (i UserPoolClientRefreshTokenArgs) ToUserPoolClientRefreshTokenOutputWithContext(ctx context.Context) UserPoolClientRefreshTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolClientRefreshTokenOutput)
+}
+
+func (i UserPoolClientRefreshTokenArgs) ToUserPoolClientRefreshTokenPtrOutput() UserPoolClientRefreshTokenPtrOutput {
+	return i.ToUserPoolClientRefreshTokenPtrOutputWithContext(context.Background())
+}
+
+func (i UserPoolClientRefreshTokenArgs) ToUserPoolClientRefreshTokenPtrOutputWithContext(ctx context.Context) UserPoolClientRefreshTokenPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolClientRefreshTokenOutput).ToUserPoolClientRefreshTokenPtrOutputWithContext(ctx)
+}
+
+// UserPoolClientRefreshTokenPtrInput is an input type that accepts UserPoolClientRefreshTokenArgs, UserPoolClientRefreshTokenPtr and UserPoolClientRefreshTokenPtrOutput values.
+// You can construct a concrete instance of `UserPoolClientRefreshTokenPtrInput` via:
+//
+//	        UserPoolClientRefreshTokenArgs{...}
+//
+//	or:
+//
+//	        nil
+type UserPoolClientRefreshTokenPtrInput interface {
+	pulumi.Input
+
+	ToUserPoolClientRefreshTokenPtrOutput() UserPoolClientRefreshTokenPtrOutput
+	ToUserPoolClientRefreshTokenPtrOutputWithContext(context.Context) UserPoolClientRefreshTokenPtrOutput
+}
+
+type userPoolClientRefreshTokenPtrType UserPoolClientRefreshTokenArgs
+
+func UserPoolClientRefreshTokenPtr(v *UserPoolClientRefreshTokenArgs) UserPoolClientRefreshTokenPtrInput {
+	return (*userPoolClientRefreshTokenPtrType)(v)
+}
+
+func (*userPoolClientRefreshTokenPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserPoolClientRefreshToken)(nil)).Elem()
+}
+
+func (i *userPoolClientRefreshTokenPtrType) ToUserPoolClientRefreshTokenPtrOutput() UserPoolClientRefreshTokenPtrOutput {
+	return i.ToUserPoolClientRefreshTokenPtrOutputWithContext(context.Background())
+}
+
+func (i *userPoolClientRefreshTokenPtrType) ToUserPoolClientRefreshTokenPtrOutputWithContext(ctx context.Context) UserPoolClientRefreshTokenPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolClientRefreshTokenPtrOutput)
+}
+
+type UserPoolClientRefreshTokenOutput struct{ *pulumi.OutputState }
+
+func (UserPoolClientRefreshTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolClientRefreshToken)(nil)).Elem()
+}
+
+func (o UserPoolClientRefreshTokenOutput) ToUserPoolClientRefreshTokenOutput() UserPoolClientRefreshTokenOutput {
+	return o
+}
+
+func (o UserPoolClientRefreshTokenOutput) ToUserPoolClientRefreshTokenOutputWithContext(ctx context.Context) UserPoolClientRefreshTokenOutput {
+	return o
+}
+
+func (o UserPoolClientRefreshTokenOutput) ToUserPoolClientRefreshTokenPtrOutput() UserPoolClientRefreshTokenPtrOutput {
+	return o.ToUserPoolClientRefreshTokenPtrOutputWithContext(context.Background())
+}
+
+func (o UserPoolClientRefreshTokenOutput) ToUserPoolClientRefreshTokenPtrOutputWithContext(ctx context.Context) UserPoolClientRefreshTokenPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v UserPoolClientRefreshToken) *UserPoolClientRefreshToken {
+		return &v
+	}).(UserPoolClientRefreshTokenPtrOutput)
+}
+
+// CombinedLifetimeSeconds
+func (o UserPoolClientRefreshTokenOutput) CombinedLifetimeSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v UserPoolClientRefreshToken) *int { return v.CombinedLifetimeSeconds }).(pulumi.IntPtrOutput)
+}
+
+// HasCombinedLifetime
+func (o UserPoolClientRefreshTokenOutput) HasCombinedLifetime() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v UserPoolClientRefreshToken) *bool { return v.HasCombinedLifetime }).(pulumi.BoolPtrOutput)
+}
+
+// HasIdleLifetime
+func (o UserPoolClientRefreshTokenOutput) HasIdleLifetime() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v UserPoolClientRefreshToken) *bool { return v.HasIdleLifetime }).(pulumi.BoolPtrOutput)
+}
+
+// IdleLifetimeSeconds field.
+func (o UserPoolClientRefreshTokenOutput) IdleLifetimeSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v UserPoolClientRefreshToken) *int { return v.IdleLifetimeSeconds }).(pulumi.IntPtrOutput)
+}
+
+// Rotation
+func (o UserPoolClientRefreshTokenOutput) Rotation() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v UserPoolClientRefreshToken) *bool { return v.Rotation }).(pulumi.BoolPtrOutput)
+}
+
+type UserPoolClientRefreshTokenPtrOutput struct{ *pulumi.OutputState }
+
+func (UserPoolClientRefreshTokenPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserPoolClientRefreshToken)(nil)).Elem()
+}
+
+func (o UserPoolClientRefreshTokenPtrOutput) ToUserPoolClientRefreshTokenPtrOutput() UserPoolClientRefreshTokenPtrOutput {
+	return o
+}
+
+func (o UserPoolClientRefreshTokenPtrOutput) ToUserPoolClientRefreshTokenPtrOutputWithContext(ctx context.Context) UserPoolClientRefreshTokenPtrOutput {
+	return o
+}
+
+func (o UserPoolClientRefreshTokenPtrOutput) Elem() UserPoolClientRefreshTokenOutput {
+	return o.ApplyT(func(v *UserPoolClientRefreshToken) UserPoolClientRefreshToken {
+		if v != nil {
+			return *v
+		}
+		var ret UserPoolClientRefreshToken
+		return ret
+	}).(UserPoolClientRefreshTokenOutput)
+}
+
+// CombinedLifetimeSeconds
+func (o UserPoolClientRefreshTokenPtrOutput) CombinedLifetimeSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *UserPoolClientRefreshToken) *int {
+		if v == nil {
+			return nil
+		}
+		return v.CombinedLifetimeSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// HasCombinedLifetime
+func (o UserPoolClientRefreshTokenPtrOutput) HasCombinedLifetime() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *UserPoolClientRefreshToken) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.HasCombinedLifetime
+	}).(pulumi.BoolPtrOutput)
+}
+
+// HasIdleLifetime
+func (o UserPoolClientRefreshTokenPtrOutput) HasIdleLifetime() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *UserPoolClientRefreshToken) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.HasIdleLifetime
+	}).(pulumi.BoolPtrOutput)
+}
+
+// IdleLifetimeSeconds field.
+func (o UserPoolClientRefreshTokenPtrOutput) IdleLifetimeSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *UserPoolClientRefreshToken) *int {
+		if v == nil {
+			return nil
+		}
+		return v.IdleLifetimeSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Rotation
+func (o UserPoolClientRefreshTokenPtrOutput) Rotation() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *UserPoolClientRefreshToken) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Rotation
+	}).(pulumi.BoolPtrOutput)
+}
+
 type UserPoolTag struct {
 	// Tag key
 	Key *string `pulumi:"key"`
@@ -3073,6 +5145,112 @@ func (o UserPoolTagArrayOutput) Index(i pulumi.IntInput) UserPoolTagOutput {
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) UserPoolTag {
 		return vs[0].([]UserPoolTag)[vs[1].(int)]
 	}).(UserPoolTagOutput)
+}
+
+type WorkloadIdentityMetaData struct {
+	// Metadata key.
+	Key *string `pulumi:"key"`
+	// The list of values corresponding to this key.
+	Values []string `pulumi:"values"`
+}
+
+// WorkloadIdentityMetaDataInput is an input type that accepts WorkloadIdentityMetaDataArgs and WorkloadIdentityMetaDataOutput values.
+// You can construct a concrete instance of `WorkloadIdentityMetaDataInput` via:
+//
+//	WorkloadIdentityMetaDataArgs{...}
+type WorkloadIdentityMetaDataInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityMetaDataOutput() WorkloadIdentityMetaDataOutput
+	ToWorkloadIdentityMetaDataOutputWithContext(context.Context) WorkloadIdentityMetaDataOutput
+}
+
+type WorkloadIdentityMetaDataArgs struct {
+	// Metadata key.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// The list of values corresponding to this key.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (WorkloadIdentityMetaDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityMetaData)(nil)).Elem()
+}
+
+func (i WorkloadIdentityMetaDataArgs) ToWorkloadIdentityMetaDataOutput() WorkloadIdentityMetaDataOutput {
+	return i.ToWorkloadIdentityMetaDataOutputWithContext(context.Background())
+}
+
+func (i WorkloadIdentityMetaDataArgs) ToWorkloadIdentityMetaDataOutputWithContext(ctx context.Context) WorkloadIdentityMetaDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityMetaDataOutput)
+}
+
+// WorkloadIdentityMetaDataArrayInput is an input type that accepts WorkloadIdentityMetaDataArray and WorkloadIdentityMetaDataArrayOutput values.
+// You can construct a concrete instance of `WorkloadIdentityMetaDataArrayInput` via:
+//
+//	WorkloadIdentityMetaDataArray{ WorkloadIdentityMetaDataArgs{...} }
+type WorkloadIdentityMetaDataArrayInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityMetaDataArrayOutput() WorkloadIdentityMetaDataArrayOutput
+	ToWorkloadIdentityMetaDataArrayOutputWithContext(context.Context) WorkloadIdentityMetaDataArrayOutput
+}
+
+type WorkloadIdentityMetaDataArray []WorkloadIdentityMetaDataInput
+
+func (WorkloadIdentityMetaDataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadIdentityMetaData)(nil)).Elem()
+}
+
+func (i WorkloadIdentityMetaDataArray) ToWorkloadIdentityMetaDataArrayOutput() WorkloadIdentityMetaDataArrayOutput {
+	return i.ToWorkloadIdentityMetaDataArrayOutputWithContext(context.Background())
+}
+
+func (i WorkloadIdentityMetaDataArray) ToWorkloadIdentityMetaDataArrayOutputWithContext(ctx context.Context) WorkloadIdentityMetaDataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityMetaDataArrayOutput)
+}
+
+type WorkloadIdentityMetaDataOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityMetaDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityMetaData)(nil)).Elem()
+}
+
+func (o WorkloadIdentityMetaDataOutput) ToWorkloadIdentityMetaDataOutput() WorkloadIdentityMetaDataOutput {
+	return o
+}
+
+func (o WorkloadIdentityMetaDataOutput) ToWorkloadIdentityMetaDataOutputWithContext(ctx context.Context) WorkloadIdentityMetaDataOutput {
+	return o
+}
+
+// Metadata key.
+func (o WorkloadIdentityMetaDataOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkloadIdentityMetaData) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// The list of values corresponding to this key.
+func (o WorkloadIdentityMetaDataOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WorkloadIdentityMetaData) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type WorkloadIdentityMetaDataArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityMetaDataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadIdentityMetaData)(nil)).Elem()
+}
+
+func (o WorkloadIdentityMetaDataArrayOutput) ToWorkloadIdentityMetaDataArrayOutput() WorkloadIdentityMetaDataArrayOutput {
+	return o
+}
+
+func (o WorkloadIdentityMetaDataArrayOutput) ToWorkloadIdentityMetaDataArrayOutputWithContext(ctx context.Context) WorkloadIdentityMetaDataArrayOutput {
+	return o
+}
+
+func (o WorkloadIdentityMetaDataArrayOutput) Index(i pulumi.IntInput) WorkloadIdentityMetaDataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkloadIdentityMetaData {
+		return vs[0].([]WorkloadIdentityMetaData)[vs[1].(int)]
+	}).(WorkloadIdentityMetaDataOutput)
 }
 
 type WorkloadPoolTag struct {
@@ -3481,6 +5659,587 @@ func (o GetAuthConfigJwtAuthConfigOutput) AllowedClients() pulumi.StringArrayOut
 // JWT Discovery URL。
 func (o GetAuthConfigJwtAuthConfigOutput) DiscoveryUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAuthConfigJwtAuthConfig) string { return v.DiscoveryUrl }).(pulumi.StringOutput)
+}
+
+type GetIdentityProviderOauthAttributeMapping struct {
+	// Serialized additional mapping configuration, such as fixed value mapping content.
+	AdditionalConfig string `pulumi:"additionalConfig"`
+	// Attribute mapping method, such as ATTRIBUTE*IMPORTER or HARDCODED*VALUE.
+	MappingType string `pulumi:"mappingType"`
+	// Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.
+	SourceAttributeName string `pulumi:"sourceAttributeName"`
+	// Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.
+	TargetAttributeName string `pulumi:"targetAttributeName"`
+}
+
+// GetIdentityProviderOauthAttributeMappingInput is an input type that accepts GetIdentityProviderOauthAttributeMappingArgs and GetIdentityProviderOauthAttributeMappingOutput values.
+// You can construct a concrete instance of `GetIdentityProviderOauthAttributeMappingInput` via:
+//
+//	GetIdentityProviderOauthAttributeMappingArgs{...}
+type GetIdentityProviderOauthAttributeMappingInput interface {
+	pulumi.Input
+
+	ToGetIdentityProviderOauthAttributeMappingOutput() GetIdentityProviderOauthAttributeMappingOutput
+	ToGetIdentityProviderOauthAttributeMappingOutputWithContext(context.Context) GetIdentityProviderOauthAttributeMappingOutput
+}
+
+type GetIdentityProviderOauthAttributeMappingArgs struct {
+	// Serialized additional mapping configuration, such as fixed value mapping content.
+	AdditionalConfig pulumi.StringInput `pulumi:"additionalConfig"`
+	// Attribute mapping method, such as ATTRIBUTE*IMPORTER or HARDCODED*VALUE.
+	MappingType pulumi.StringInput `pulumi:"mappingType"`
+	// Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.
+	SourceAttributeName pulumi.StringInput `pulumi:"sourceAttributeName"`
+	// Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.
+	TargetAttributeName pulumi.StringInput `pulumi:"targetAttributeName"`
+}
+
+func (GetIdentityProviderOauthAttributeMappingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthAttributeMapping)(nil)).Elem()
+}
+
+func (i GetIdentityProviderOauthAttributeMappingArgs) ToGetIdentityProviderOauthAttributeMappingOutput() GetIdentityProviderOauthAttributeMappingOutput {
+	return i.ToGetIdentityProviderOauthAttributeMappingOutputWithContext(context.Background())
+}
+
+func (i GetIdentityProviderOauthAttributeMappingArgs) ToGetIdentityProviderOauthAttributeMappingOutputWithContext(ctx context.Context) GetIdentityProviderOauthAttributeMappingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIdentityProviderOauthAttributeMappingOutput)
+}
+
+// GetIdentityProviderOauthAttributeMappingArrayInput is an input type that accepts GetIdentityProviderOauthAttributeMappingArray and GetIdentityProviderOauthAttributeMappingArrayOutput values.
+// You can construct a concrete instance of `GetIdentityProviderOauthAttributeMappingArrayInput` via:
+//
+//	GetIdentityProviderOauthAttributeMappingArray{ GetIdentityProviderOauthAttributeMappingArgs{...} }
+type GetIdentityProviderOauthAttributeMappingArrayInput interface {
+	pulumi.Input
+
+	ToGetIdentityProviderOauthAttributeMappingArrayOutput() GetIdentityProviderOauthAttributeMappingArrayOutput
+	ToGetIdentityProviderOauthAttributeMappingArrayOutputWithContext(context.Context) GetIdentityProviderOauthAttributeMappingArrayOutput
+}
+
+type GetIdentityProviderOauthAttributeMappingArray []GetIdentityProviderOauthAttributeMappingInput
+
+func (GetIdentityProviderOauthAttributeMappingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetIdentityProviderOauthAttributeMapping)(nil)).Elem()
+}
+
+func (i GetIdentityProviderOauthAttributeMappingArray) ToGetIdentityProviderOauthAttributeMappingArrayOutput() GetIdentityProviderOauthAttributeMappingArrayOutput {
+	return i.ToGetIdentityProviderOauthAttributeMappingArrayOutputWithContext(context.Background())
+}
+
+func (i GetIdentityProviderOauthAttributeMappingArray) ToGetIdentityProviderOauthAttributeMappingArrayOutputWithContext(ctx context.Context) GetIdentityProviderOauthAttributeMappingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIdentityProviderOauthAttributeMappingArrayOutput)
+}
+
+type GetIdentityProviderOauthAttributeMappingOutput struct{ *pulumi.OutputState }
+
+func (GetIdentityProviderOauthAttributeMappingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthAttributeMapping)(nil)).Elem()
+}
+
+func (o GetIdentityProviderOauthAttributeMappingOutput) ToGetIdentityProviderOauthAttributeMappingOutput() GetIdentityProviderOauthAttributeMappingOutput {
+	return o
+}
+
+func (o GetIdentityProviderOauthAttributeMappingOutput) ToGetIdentityProviderOauthAttributeMappingOutputWithContext(ctx context.Context) GetIdentityProviderOauthAttributeMappingOutput {
+	return o
+}
+
+// Serialized additional mapping configuration, such as fixed value mapping content.
+func (o GetIdentityProviderOauthAttributeMappingOutput) AdditionalConfig() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthAttributeMapping) string { return v.AdditionalConfig }).(pulumi.StringOutput)
+}
+
+// Attribute mapping method, such as ATTRIBUTE*IMPORTER or HARDCODED*VALUE.
+func (o GetIdentityProviderOauthAttributeMappingOutput) MappingType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthAttributeMapping) string { return v.MappingType }).(pulumi.StringOutput)
+}
+
+// Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.
+func (o GetIdentityProviderOauthAttributeMappingOutput) SourceAttributeName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthAttributeMapping) string { return v.SourceAttributeName }).(pulumi.StringOutput)
+}
+
+// Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.
+func (o GetIdentityProviderOauthAttributeMappingOutput) TargetAttributeName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthAttributeMapping) string { return v.TargetAttributeName }).(pulumi.StringOutput)
+}
+
+type GetIdentityProviderOauthAttributeMappingArrayOutput struct{ *pulumi.OutputState }
+
+func (GetIdentityProviderOauthAttributeMappingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetIdentityProviderOauthAttributeMapping)(nil)).Elem()
+}
+
+func (o GetIdentityProviderOauthAttributeMappingArrayOutput) ToGetIdentityProviderOauthAttributeMappingArrayOutput() GetIdentityProviderOauthAttributeMappingArrayOutput {
+	return o
+}
+
+func (o GetIdentityProviderOauthAttributeMappingArrayOutput) ToGetIdentityProviderOauthAttributeMappingArrayOutputWithContext(ctx context.Context) GetIdentityProviderOauthAttributeMappingArrayOutput {
+	return o
+}
+
+func (o GetIdentityProviderOauthAttributeMappingArrayOutput) Index(i pulumi.IntInput) GetIdentityProviderOauthAttributeMappingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetIdentityProviderOauthAttributeMapping {
+		return vs[0].([]GetIdentityProviderOauthAttributeMapping)[vs[1].(int)]
+	}).(GetIdentityProviderOauthAttributeMappingOutput)
+}
+
+type GetIdentityProviderOauthClaimsPropagationConfig struct {
+	// Custom claim rules used in CUSTOM mode.
+	ClaimRules []GetIdentityProviderOauthClaimsPropagationConfigClaimRule `pulumi:"claimRules"`
+	// Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+	Mode string `pulumi:"mode"`
+}
+
+// GetIdentityProviderOauthClaimsPropagationConfigInput is an input type that accepts GetIdentityProviderOauthClaimsPropagationConfigArgs and GetIdentityProviderOauthClaimsPropagationConfigOutput values.
+// You can construct a concrete instance of `GetIdentityProviderOauthClaimsPropagationConfigInput` via:
+//
+//	GetIdentityProviderOauthClaimsPropagationConfigArgs{...}
+type GetIdentityProviderOauthClaimsPropagationConfigInput interface {
+	pulumi.Input
+
+	ToGetIdentityProviderOauthClaimsPropagationConfigOutput() GetIdentityProviderOauthClaimsPropagationConfigOutput
+	ToGetIdentityProviderOauthClaimsPropagationConfigOutputWithContext(context.Context) GetIdentityProviderOauthClaimsPropagationConfigOutput
+}
+
+type GetIdentityProviderOauthClaimsPropagationConfigArgs struct {
+	// Custom claim rules used in CUSTOM mode.
+	ClaimRules GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayInput `pulumi:"claimRules"`
+	// Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+	Mode pulumi.StringInput `pulumi:"mode"`
+}
+
+func (GetIdentityProviderOauthClaimsPropagationConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthClaimsPropagationConfig)(nil)).Elem()
+}
+
+func (i GetIdentityProviderOauthClaimsPropagationConfigArgs) ToGetIdentityProviderOauthClaimsPropagationConfigOutput() GetIdentityProviderOauthClaimsPropagationConfigOutput {
+	return i.ToGetIdentityProviderOauthClaimsPropagationConfigOutputWithContext(context.Background())
+}
+
+func (i GetIdentityProviderOauthClaimsPropagationConfigArgs) ToGetIdentityProviderOauthClaimsPropagationConfigOutputWithContext(ctx context.Context) GetIdentityProviderOauthClaimsPropagationConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIdentityProviderOauthClaimsPropagationConfigOutput)
+}
+
+type GetIdentityProviderOauthClaimsPropagationConfigOutput struct{ *pulumi.OutputState }
+
+func (GetIdentityProviderOauthClaimsPropagationConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthClaimsPropagationConfig)(nil)).Elem()
+}
+
+func (o GetIdentityProviderOauthClaimsPropagationConfigOutput) ToGetIdentityProviderOauthClaimsPropagationConfigOutput() GetIdentityProviderOauthClaimsPropagationConfigOutput {
+	return o
+}
+
+func (o GetIdentityProviderOauthClaimsPropagationConfigOutput) ToGetIdentityProviderOauthClaimsPropagationConfigOutputWithContext(ctx context.Context) GetIdentityProviderOauthClaimsPropagationConfigOutput {
+	return o
+}
+
+// Custom claim rules used in CUSTOM mode.
+func (o GetIdentityProviderOauthClaimsPropagationConfigOutput) ClaimRules() GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthClaimsPropagationConfig) []GetIdentityProviderOauthClaimsPropagationConfigClaimRule {
+		return v.ClaimRules
+	}).(GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput)
+}
+
+// Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+func (o GetIdentityProviderOauthClaimsPropagationConfigOutput) Mode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthClaimsPropagationConfig) string { return v.Mode }).(pulumi.StringOutput)
+}
+
+type GetIdentityProviderOauthClaimsPropagationConfigClaimRule struct {
+	// Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.
+	ClaimType string `pulumi:"claimType"`
+	// Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.
+	Required bool `pulumi:"required"`
+	// JSON path for extracting claim fields from upstream data.
+	SourceClaimPath string `pulumi:"sourceClaimPath"`
+	// Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.
+	TargetClaim string `pulumi:"targetClaim"`
+}
+
+// GetIdentityProviderOauthClaimsPropagationConfigClaimRuleInput is an input type that accepts GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArgs and GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput values.
+// You can construct a concrete instance of `GetIdentityProviderOauthClaimsPropagationConfigClaimRuleInput` via:
+//
+//	GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArgs{...}
+type GetIdentityProviderOauthClaimsPropagationConfigClaimRuleInput interface {
+	pulumi.Input
+
+	ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput() GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput
+	ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutputWithContext(context.Context) GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput
+}
+
+type GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArgs struct {
+	// Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.
+	ClaimType pulumi.StringInput `pulumi:"claimType"`
+	// Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.
+	Required pulumi.BoolInput `pulumi:"required"`
+	// JSON path for extracting claim fields from upstream data.
+	SourceClaimPath pulumi.StringInput `pulumi:"sourceClaimPath"`
+	// Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.
+	TargetClaim pulumi.StringInput `pulumi:"targetClaim"`
+}
+
+func (GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthClaimsPropagationConfigClaimRule)(nil)).Elem()
+}
+
+func (i GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArgs) ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput() GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput {
+	return i.ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutputWithContext(context.Background())
+}
+
+func (i GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArgs) ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutputWithContext(ctx context.Context) GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput)
+}
+
+// GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayInput is an input type that accepts GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArray and GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput values.
+// You can construct a concrete instance of `GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayInput` via:
+//
+//	GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArray{ GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArgs{...} }
+type GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput() GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput
+	ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutputWithContext(context.Context) GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput
+}
+
+type GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArray []GetIdentityProviderOauthClaimsPropagationConfigClaimRuleInput
+
+func (GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetIdentityProviderOauthClaimsPropagationConfigClaimRule)(nil)).Elem()
+}
+
+func (i GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArray) ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput() GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput {
+	return i.ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArray) ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutputWithContext(ctx context.Context) GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput)
+}
+
+type GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput struct{ *pulumi.OutputState }
+
+func (GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthClaimsPropagationConfigClaimRule)(nil)).Elem()
+}
+
+func (o GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput() GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput {
+	return o
+}
+
+func (o GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutputWithContext(ctx context.Context) GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput {
+	return o
+}
+
+// Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.
+func (o GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) ClaimType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthClaimsPropagationConfigClaimRule) string { return v.ClaimType }).(pulumi.StringOutput)
+}
+
+// Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.
+func (o GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) Required() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthClaimsPropagationConfigClaimRule) bool { return v.Required }).(pulumi.BoolOutput)
+}
+
+// JSON path for extracting claim fields from upstream data.
+func (o GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) SourceClaimPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthClaimsPropagationConfigClaimRule) string { return v.SourceClaimPath }).(pulumi.StringOutput)
+}
+
+// Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.
+func (o GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput) TargetClaim() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthClaimsPropagationConfigClaimRule) string { return v.TargetClaim }).(pulumi.StringOutput)
+}
+
+type GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetIdentityProviderOauthClaimsPropagationConfigClaimRule)(nil)).Elem()
+}
+
+func (o GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput) ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput() GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput {
+	return o
+}
+
+func (o GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput) ToGetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutputWithContext(ctx context.Context) GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput {
+	return o
+}
+
+func (o GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput) Index(i pulumi.IntInput) GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetIdentityProviderOauthClaimsPropagationConfigClaimRule {
+		return vs[0].([]GetIdentityProviderOauthClaimsPropagationConfigClaimRule)[vs[1].(int)]
+	}).(GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput)
+}
+
+type GetIdentityProviderOauthExtraProviderConfiguration struct {
+	// DingTalk identity provider extended configuration.
+	DingDingExtraProviderConfiguration GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration `pulumi:"dingDingExtraProviderConfiguration"`
+}
+
+// GetIdentityProviderOauthExtraProviderConfigurationInput is an input type that accepts GetIdentityProviderOauthExtraProviderConfigurationArgs and GetIdentityProviderOauthExtraProviderConfigurationOutput values.
+// You can construct a concrete instance of `GetIdentityProviderOauthExtraProviderConfigurationInput` via:
+//
+//	GetIdentityProviderOauthExtraProviderConfigurationArgs{...}
+type GetIdentityProviderOauthExtraProviderConfigurationInput interface {
+	pulumi.Input
+
+	ToGetIdentityProviderOauthExtraProviderConfigurationOutput() GetIdentityProviderOauthExtraProviderConfigurationOutput
+	ToGetIdentityProviderOauthExtraProviderConfigurationOutputWithContext(context.Context) GetIdentityProviderOauthExtraProviderConfigurationOutput
+}
+
+type GetIdentityProviderOauthExtraProviderConfigurationArgs struct {
+	// DingTalk identity provider extended configuration.
+	DingDingExtraProviderConfiguration GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationInput `pulumi:"dingDingExtraProviderConfiguration"`
+}
+
+func (GetIdentityProviderOauthExtraProviderConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthExtraProviderConfiguration)(nil)).Elem()
+}
+
+func (i GetIdentityProviderOauthExtraProviderConfigurationArgs) ToGetIdentityProviderOauthExtraProviderConfigurationOutput() GetIdentityProviderOauthExtraProviderConfigurationOutput {
+	return i.ToGetIdentityProviderOauthExtraProviderConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetIdentityProviderOauthExtraProviderConfigurationArgs) ToGetIdentityProviderOauthExtraProviderConfigurationOutputWithContext(ctx context.Context) GetIdentityProviderOauthExtraProviderConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIdentityProviderOauthExtraProviderConfigurationOutput)
+}
+
+type GetIdentityProviderOauthExtraProviderConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetIdentityProviderOauthExtraProviderConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthExtraProviderConfiguration)(nil)).Elem()
+}
+
+func (o GetIdentityProviderOauthExtraProviderConfigurationOutput) ToGetIdentityProviderOauthExtraProviderConfigurationOutput() GetIdentityProviderOauthExtraProviderConfigurationOutput {
+	return o
+}
+
+func (o GetIdentityProviderOauthExtraProviderConfigurationOutput) ToGetIdentityProviderOauthExtraProviderConfigurationOutputWithContext(ctx context.Context) GetIdentityProviderOauthExtraProviderConfigurationOutput {
+	return o
+}
+
+// DingTalk identity provider extended configuration.
+func (o GetIdentityProviderOauthExtraProviderConfigurationOutput) DingDingExtraProviderConfiguration() GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthExtraProviderConfiguration) GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration {
+		return v.DingDingExtraProviderConfiguration
+	}).(GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput)
+}
+
+type GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration struct {
+	// Application AgentId used to synchronize DingTalk application's visible scope.
+	AgentId string `pulumi:"agentId"`
+}
+
+// GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationInput is an input type that accepts GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs and GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput values.
+// You can construct a concrete instance of `GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationInput` via:
+//
+//	GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs{...}
+type GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationInput interface {
+	pulumi.Input
+
+	ToGetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput() GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput
+	ToGetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutputWithContext(context.Context) GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput
+}
+
+type GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs struct {
+	// Application AgentId used to synchronize DingTalk application's visible scope.
+	AgentId pulumi.StringInput `pulumi:"agentId"`
+}
+
+func (GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration)(nil)).Elem()
+}
+
+func (i GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs) ToGetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput() GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput {
+	return i.ToGetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs) ToGetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutputWithContext(ctx context.Context) GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput)
+}
+
+type GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration)(nil)).Elem()
+}
+
+func (o GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput) ToGetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput() GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput {
+	return o
+}
+
+func (o GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput) ToGetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutputWithContext(ctx context.Context) GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput {
+	return o
+}
+
+// Application AgentId used to synchronize DingTalk application's visible scope.
+func (o GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput) AgentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration) string {
+		return v.AgentId
+	}).(pulumi.StringOutput)
+}
+
+type GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptions struct {
+	// Create a Passvault OAuth2 credential provider for this connection.
+	CreatePassvaultOauth2CredentialProvider bool `pulumi:"createPassvaultOauth2CredentialProvider"`
+	// Workload pool name used when creating the credential provider.
+	WorkloadPoolName string `pulumi:"workloadPoolName"`
+}
+
+// GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsInput is an input type that accepts GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs and GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput values.
+// You can construct a concrete instance of `GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsInput` via:
+//
+//	GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs{...}
+type GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsInput interface {
+	pulumi.Input
+
+	ToGetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput() GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput
+	ToGetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutputWithContext(context.Context) GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput
+}
+
+type GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs struct {
+	// Create a Passvault OAuth2 credential provider for this connection.
+	CreatePassvaultOauth2CredentialProvider pulumi.BoolInput `pulumi:"createPassvaultOauth2CredentialProvider"`
+	// Workload pool name used when creating the credential provider.
+	WorkloadPoolName pulumi.StringInput `pulumi:"workloadPoolName"`
+}
+
+func (GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptions)(nil)).Elem()
+}
+
+func (i GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs) ToGetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput() GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput {
+	return i.ToGetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutputWithContext(context.Background())
+}
+
+func (i GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs) ToGetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutputWithContext(ctx context.Context) GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput)
+}
+
+type GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput struct{ *pulumi.OutputState }
+
+func (GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptions)(nil)).Elem()
+}
+
+func (o GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput) ToGetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput() GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput {
+	return o
+}
+
+func (o GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput) ToGetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutputWithContext(ctx context.Context) GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput {
+	return o
+}
+
+// Create a Passvault OAuth2 credential provider for this connection.
+func (o GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput) CreatePassvaultOauth2CredentialProvider() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptions) bool {
+		return v.CreatePassvaultOauth2CredentialProvider
+	}).(pulumi.BoolOutput)
+}
+
+// Workload pool name used when creating the credential provider.
+func (o GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput) WorkloadPoolName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptions) string {
+		return v.WorkloadPoolName
+	}).(pulumi.StringOutput)
+}
+
+type GetIdentityProviderOauthProviderOptions struct {
+	// Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+	AutoLinking string `pulumi:"autoLinking"`
+	// Automatically create a user pool account when the user logs in for the first time via this identity provider.
+	IsAutoCreation bool `pulumi:"isAutoCreation"`
+	// Automatically update user pool account attributes using information returned by the upstream identity provider.
+	IsAutoUpdate bool `pulumi:"isAutoUpdate"`
+	// Allow users to create a user pool account when logging in or registering for the first time.
+	IsCreationAllowed bool `pulumi:"isCreationAllowed"`
+	// Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+	IsLinkingAllowed bool `pulumi:"isLinkingAllowed"`
+	// Show account linking prompt to users.
+	UserLinkingPromptEnabled bool `pulumi:"userLinkingPromptEnabled"`
+}
+
+// GetIdentityProviderOauthProviderOptionsInput is an input type that accepts GetIdentityProviderOauthProviderOptionsArgs and GetIdentityProviderOauthProviderOptionsOutput values.
+// You can construct a concrete instance of `GetIdentityProviderOauthProviderOptionsInput` via:
+//
+//	GetIdentityProviderOauthProviderOptionsArgs{...}
+type GetIdentityProviderOauthProviderOptionsInput interface {
+	pulumi.Input
+
+	ToGetIdentityProviderOauthProviderOptionsOutput() GetIdentityProviderOauthProviderOptionsOutput
+	ToGetIdentityProviderOauthProviderOptionsOutputWithContext(context.Context) GetIdentityProviderOauthProviderOptionsOutput
+}
+
+type GetIdentityProviderOauthProviderOptionsArgs struct {
+	// Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+	AutoLinking pulumi.StringInput `pulumi:"autoLinking"`
+	// Automatically create a user pool account when the user logs in for the first time via this identity provider.
+	IsAutoCreation pulumi.BoolInput `pulumi:"isAutoCreation"`
+	// Automatically update user pool account attributes using information returned by the upstream identity provider.
+	IsAutoUpdate pulumi.BoolInput `pulumi:"isAutoUpdate"`
+	// Allow users to create a user pool account when logging in or registering for the first time.
+	IsCreationAllowed pulumi.BoolInput `pulumi:"isCreationAllowed"`
+	// Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+	IsLinkingAllowed pulumi.BoolInput `pulumi:"isLinkingAllowed"`
+	// Show account linking prompt to users.
+	UserLinkingPromptEnabled pulumi.BoolInput `pulumi:"userLinkingPromptEnabled"`
+}
+
+func (GetIdentityProviderOauthProviderOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthProviderOptions)(nil)).Elem()
+}
+
+func (i GetIdentityProviderOauthProviderOptionsArgs) ToGetIdentityProviderOauthProviderOptionsOutput() GetIdentityProviderOauthProviderOptionsOutput {
+	return i.ToGetIdentityProviderOauthProviderOptionsOutputWithContext(context.Background())
+}
+
+func (i GetIdentityProviderOauthProviderOptionsArgs) ToGetIdentityProviderOauthProviderOptionsOutputWithContext(ctx context.Context) GetIdentityProviderOauthProviderOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIdentityProviderOauthProviderOptionsOutput)
+}
+
+type GetIdentityProviderOauthProviderOptionsOutput struct{ *pulumi.OutputState }
+
+func (GetIdentityProviderOauthProviderOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetIdentityProviderOauthProviderOptions)(nil)).Elem()
+}
+
+func (o GetIdentityProviderOauthProviderOptionsOutput) ToGetIdentityProviderOauthProviderOptionsOutput() GetIdentityProviderOauthProviderOptionsOutput {
+	return o
+}
+
+func (o GetIdentityProviderOauthProviderOptionsOutput) ToGetIdentityProviderOauthProviderOptionsOutputWithContext(ctx context.Context) GetIdentityProviderOauthProviderOptionsOutput {
+	return o
+}
+
+// Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+func (o GetIdentityProviderOauthProviderOptionsOutput) AutoLinking() pulumi.StringOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthProviderOptions) string { return v.AutoLinking }).(pulumi.StringOutput)
+}
+
+// Automatically create a user pool account when the user logs in for the first time via this identity provider.
+func (o GetIdentityProviderOauthProviderOptionsOutput) IsAutoCreation() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthProviderOptions) bool { return v.IsAutoCreation }).(pulumi.BoolOutput)
+}
+
+// Automatically update user pool account attributes using information returned by the upstream identity provider.
+func (o GetIdentityProviderOauthProviderOptionsOutput) IsAutoUpdate() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthProviderOptions) bool { return v.IsAutoUpdate }).(pulumi.BoolOutput)
+}
+
+// Allow users to create a user pool account when logging in or registering for the first time.
+func (o GetIdentityProviderOauthProviderOptionsOutput) IsCreationAllowed() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthProviderOptions) bool { return v.IsCreationAllowed }).(pulumi.BoolOutput)
+}
+
+// Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+func (o GetIdentityProviderOauthProviderOptionsOutput) IsLinkingAllowed() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthProviderOptions) bool { return v.IsLinkingAllowed }).(pulumi.BoolOutput)
+}
+
+// Show account linking prompt to users.
+func (o GetIdentityProviderOauthProviderOptionsOutput) UserLinkingPromptEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetIdentityProviderOauthProviderOptions) bool { return v.UserLinkingPromptEnabled }).(pulumi.BoolOutput)
 }
 
 type GetOauth2CredentialProviderConfig struct {
@@ -4139,6 +6898,121 @@ func (o GetPermissionNamespaceTagArrayOutput) Index(i pulumi.IntInput) GetPermis
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPermissionNamespaceTag {
 		return vs[0].([]GetPermissionNamespaceTag)[vs[1].(int)]
 	}).(GetPermissionNamespaceTagOutput)
+}
+
+type GetPolicyDefinition struct {
+	// Conditions for the permission policy
+	Condition string `pulumi:"condition"`
+	// Additional information about the conditions
+	ConditionInfo string `pulumi:"conditionInfo"`
+	// Permission operation effect
+	Effect string `pulumi:"effect"`
+	// Operation type of the permission policy
+	Operation string `pulumi:"operation"`
+	// Authorization policy subject
+	Principal string `pulumi:"principal"`
+	// Additional information about the subject
+	PrincipalInfo string `pulumi:"principalInfo"`
+	// Object of the permission policy
+	Resource string `pulumi:"resource"`
+	// Additional information about the object
+	ResourceInfo string `pulumi:"resourceInfo"`
+}
+
+// GetPolicyDefinitionInput is an input type that accepts GetPolicyDefinitionArgs and GetPolicyDefinitionOutput values.
+// You can construct a concrete instance of `GetPolicyDefinitionInput` via:
+//
+//	GetPolicyDefinitionArgs{...}
+type GetPolicyDefinitionInput interface {
+	pulumi.Input
+
+	ToGetPolicyDefinitionOutput() GetPolicyDefinitionOutput
+	ToGetPolicyDefinitionOutputWithContext(context.Context) GetPolicyDefinitionOutput
+}
+
+type GetPolicyDefinitionArgs struct {
+	// Conditions for the permission policy
+	Condition pulumi.StringInput `pulumi:"condition"`
+	// Additional information about the conditions
+	ConditionInfo pulumi.StringInput `pulumi:"conditionInfo"`
+	// Permission operation effect
+	Effect pulumi.StringInput `pulumi:"effect"`
+	// Operation type of the permission policy
+	Operation pulumi.StringInput `pulumi:"operation"`
+	// Authorization policy subject
+	Principal pulumi.StringInput `pulumi:"principal"`
+	// Additional information about the subject
+	PrincipalInfo pulumi.StringInput `pulumi:"principalInfo"`
+	// Object of the permission policy
+	Resource pulumi.StringInput `pulumi:"resource"`
+	// Additional information about the object
+	ResourceInfo pulumi.StringInput `pulumi:"resourceInfo"`
+}
+
+func (GetPolicyDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPolicyDefinition)(nil)).Elem()
+}
+
+func (i GetPolicyDefinitionArgs) ToGetPolicyDefinitionOutput() GetPolicyDefinitionOutput {
+	return i.ToGetPolicyDefinitionOutputWithContext(context.Background())
+}
+
+func (i GetPolicyDefinitionArgs) ToGetPolicyDefinitionOutputWithContext(ctx context.Context) GetPolicyDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPolicyDefinitionOutput)
+}
+
+type GetPolicyDefinitionOutput struct{ *pulumi.OutputState }
+
+func (GetPolicyDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPolicyDefinition)(nil)).Elem()
+}
+
+func (o GetPolicyDefinitionOutput) ToGetPolicyDefinitionOutput() GetPolicyDefinitionOutput {
+	return o
+}
+
+func (o GetPolicyDefinitionOutput) ToGetPolicyDefinitionOutputWithContext(ctx context.Context) GetPolicyDefinitionOutput {
+	return o
+}
+
+// Conditions for the permission policy
+func (o GetPolicyDefinitionOutput) Condition() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyDefinition) string { return v.Condition }).(pulumi.StringOutput)
+}
+
+// Additional information about the conditions
+func (o GetPolicyDefinitionOutput) ConditionInfo() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyDefinition) string { return v.ConditionInfo }).(pulumi.StringOutput)
+}
+
+// Permission operation effect
+func (o GetPolicyDefinitionOutput) Effect() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyDefinition) string { return v.Effect }).(pulumi.StringOutput)
+}
+
+// Operation type of the permission policy
+func (o GetPolicyDefinitionOutput) Operation() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyDefinition) string { return v.Operation }).(pulumi.StringOutput)
+}
+
+// Authorization policy subject
+func (o GetPolicyDefinitionOutput) Principal() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyDefinition) string { return v.Principal }).(pulumi.StringOutput)
+}
+
+// Additional information about the subject
+func (o GetPolicyDefinitionOutput) PrincipalInfo() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyDefinition) string { return v.PrincipalInfo }).(pulumi.StringOutput)
+}
+
+// Object of the permission policy
+func (o GetPolicyDefinitionOutput) Resource() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyDefinition) string { return v.Resource }).(pulumi.StringOutput)
+}
+
+// Additional information about the object
+func (o GetPolicyDefinitionOutput) ResourceInfo() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPolicyDefinition) string { return v.ResourceInfo }).(pulumi.StringOutput)
 }
 
 type GetServiceBackend struct {
@@ -4993,6 +7867,378 @@ func (o GetServiceTagArrayOutput) Index(i pulumi.IntInput) GetServiceTagOutput {
 	}).(GetServiceTagOutput)
 }
 
+type GetUserCustomAttribute struct {
+	// Name of the custom attribute | Name of the custom attribute
+	Name string `pulumi:"name"`
+	// Value of the custom attribute | Value of the custom attribute
+	Value string `pulumi:"value"`
+}
+
+// GetUserCustomAttributeInput is an input type that accepts GetUserCustomAttributeArgs and GetUserCustomAttributeOutput values.
+// You can construct a concrete instance of `GetUserCustomAttributeInput` via:
+//
+//	GetUserCustomAttributeArgs{...}
+type GetUserCustomAttributeInput interface {
+	pulumi.Input
+
+	ToGetUserCustomAttributeOutput() GetUserCustomAttributeOutput
+	ToGetUserCustomAttributeOutputWithContext(context.Context) GetUserCustomAttributeOutput
+}
+
+type GetUserCustomAttributeArgs struct {
+	// Name of the custom attribute | Name of the custom attribute
+	Name pulumi.StringInput `pulumi:"name"`
+	// Value of the custom attribute | Value of the custom attribute
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetUserCustomAttributeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetUserCustomAttribute)(nil)).Elem()
+}
+
+func (i GetUserCustomAttributeArgs) ToGetUserCustomAttributeOutput() GetUserCustomAttributeOutput {
+	return i.ToGetUserCustomAttributeOutputWithContext(context.Background())
+}
+
+func (i GetUserCustomAttributeArgs) ToGetUserCustomAttributeOutputWithContext(ctx context.Context) GetUserCustomAttributeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetUserCustomAttributeOutput)
+}
+
+// GetUserCustomAttributeArrayInput is an input type that accepts GetUserCustomAttributeArray and GetUserCustomAttributeArrayOutput values.
+// You can construct a concrete instance of `GetUserCustomAttributeArrayInput` via:
+//
+//	GetUserCustomAttributeArray{ GetUserCustomAttributeArgs{...} }
+type GetUserCustomAttributeArrayInput interface {
+	pulumi.Input
+
+	ToGetUserCustomAttributeArrayOutput() GetUserCustomAttributeArrayOutput
+	ToGetUserCustomAttributeArrayOutputWithContext(context.Context) GetUserCustomAttributeArrayOutput
+}
+
+type GetUserCustomAttributeArray []GetUserCustomAttributeInput
+
+func (GetUserCustomAttributeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetUserCustomAttribute)(nil)).Elem()
+}
+
+func (i GetUserCustomAttributeArray) ToGetUserCustomAttributeArrayOutput() GetUserCustomAttributeArrayOutput {
+	return i.ToGetUserCustomAttributeArrayOutputWithContext(context.Background())
+}
+
+func (i GetUserCustomAttributeArray) ToGetUserCustomAttributeArrayOutputWithContext(ctx context.Context) GetUserCustomAttributeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetUserCustomAttributeArrayOutput)
+}
+
+type GetUserCustomAttributeOutput struct{ *pulumi.OutputState }
+
+func (GetUserCustomAttributeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetUserCustomAttribute)(nil)).Elem()
+}
+
+func (o GetUserCustomAttributeOutput) ToGetUserCustomAttributeOutput() GetUserCustomAttributeOutput {
+	return o
+}
+
+func (o GetUserCustomAttributeOutput) ToGetUserCustomAttributeOutputWithContext(ctx context.Context) GetUserCustomAttributeOutput {
+	return o
+}
+
+// Name of the custom attribute | Name of the custom attribute
+func (o GetUserCustomAttributeOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetUserCustomAttribute) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Value of the custom attribute | Value of the custom attribute
+func (o GetUserCustomAttributeOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetUserCustomAttribute) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetUserCustomAttributeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetUserCustomAttributeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetUserCustomAttribute)(nil)).Elem()
+}
+
+func (o GetUserCustomAttributeArrayOutput) ToGetUserCustomAttributeArrayOutput() GetUserCustomAttributeArrayOutput {
+	return o
+}
+
+func (o GetUserCustomAttributeArrayOutput) ToGetUserCustomAttributeArrayOutputWithContext(ctx context.Context) GetUserCustomAttributeArrayOutput {
+	return o
+}
+
+func (o GetUserCustomAttributeArrayOutput) Index(i pulumi.IntInput) GetUserCustomAttributeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetUserCustomAttribute {
+		return vs[0].([]GetUserCustomAttribute)[vs[1].(int)]
+	}).(GetUserCustomAttributeOutput)
+}
+
+type GetUserCustomAttributesToUpsert struct {
+	// Custom attribute name | Name of the custom attribute
+	Name string `pulumi:"name"`
+	// Custom attribute value | Custom attribute value
+	Value string `pulumi:"value"`
+}
+
+// GetUserCustomAttributesToUpsertInput is an input type that accepts GetUserCustomAttributesToUpsertArgs and GetUserCustomAttributesToUpsertOutput values.
+// You can construct a concrete instance of `GetUserCustomAttributesToUpsertInput` via:
+//
+//	GetUserCustomAttributesToUpsertArgs{...}
+type GetUserCustomAttributesToUpsertInput interface {
+	pulumi.Input
+
+	ToGetUserCustomAttributesToUpsertOutput() GetUserCustomAttributesToUpsertOutput
+	ToGetUserCustomAttributesToUpsertOutputWithContext(context.Context) GetUserCustomAttributesToUpsertOutput
+}
+
+type GetUserCustomAttributesToUpsertArgs struct {
+	// Custom attribute name | Name of the custom attribute
+	Name pulumi.StringInput `pulumi:"name"`
+	// Custom attribute value | Custom attribute value
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetUserCustomAttributesToUpsertArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetUserCustomAttributesToUpsert)(nil)).Elem()
+}
+
+func (i GetUserCustomAttributesToUpsertArgs) ToGetUserCustomAttributesToUpsertOutput() GetUserCustomAttributesToUpsertOutput {
+	return i.ToGetUserCustomAttributesToUpsertOutputWithContext(context.Background())
+}
+
+func (i GetUserCustomAttributesToUpsertArgs) ToGetUserCustomAttributesToUpsertOutputWithContext(ctx context.Context) GetUserCustomAttributesToUpsertOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetUserCustomAttributesToUpsertOutput)
+}
+
+// GetUserCustomAttributesToUpsertArrayInput is an input type that accepts GetUserCustomAttributesToUpsertArray and GetUserCustomAttributesToUpsertArrayOutput values.
+// You can construct a concrete instance of `GetUserCustomAttributesToUpsertArrayInput` via:
+//
+//	GetUserCustomAttributesToUpsertArray{ GetUserCustomAttributesToUpsertArgs{...} }
+type GetUserCustomAttributesToUpsertArrayInput interface {
+	pulumi.Input
+
+	ToGetUserCustomAttributesToUpsertArrayOutput() GetUserCustomAttributesToUpsertArrayOutput
+	ToGetUserCustomAttributesToUpsertArrayOutputWithContext(context.Context) GetUserCustomAttributesToUpsertArrayOutput
+}
+
+type GetUserCustomAttributesToUpsertArray []GetUserCustomAttributesToUpsertInput
+
+func (GetUserCustomAttributesToUpsertArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetUserCustomAttributesToUpsert)(nil)).Elem()
+}
+
+func (i GetUserCustomAttributesToUpsertArray) ToGetUserCustomAttributesToUpsertArrayOutput() GetUserCustomAttributesToUpsertArrayOutput {
+	return i.ToGetUserCustomAttributesToUpsertArrayOutputWithContext(context.Background())
+}
+
+func (i GetUserCustomAttributesToUpsertArray) ToGetUserCustomAttributesToUpsertArrayOutputWithContext(ctx context.Context) GetUserCustomAttributesToUpsertArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetUserCustomAttributesToUpsertArrayOutput)
+}
+
+type GetUserCustomAttributesToUpsertOutput struct{ *pulumi.OutputState }
+
+func (GetUserCustomAttributesToUpsertOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetUserCustomAttributesToUpsert)(nil)).Elem()
+}
+
+func (o GetUserCustomAttributesToUpsertOutput) ToGetUserCustomAttributesToUpsertOutput() GetUserCustomAttributesToUpsertOutput {
+	return o
+}
+
+func (o GetUserCustomAttributesToUpsertOutput) ToGetUserCustomAttributesToUpsertOutputWithContext(ctx context.Context) GetUserCustomAttributesToUpsertOutput {
+	return o
+}
+
+// Custom attribute name | Name of the custom attribute
+func (o GetUserCustomAttributesToUpsertOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetUserCustomAttributesToUpsert) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Custom attribute value | Custom attribute value
+func (o GetUserCustomAttributesToUpsertOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetUserCustomAttributesToUpsert) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetUserCustomAttributesToUpsertArrayOutput struct{ *pulumi.OutputState }
+
+func (GetUserCustomAttributesToUpsertArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetUserCustomAttributesToUpsert)(nil)).Elem()
+}
+
+func (o GetUserCustomAttributesToUpsertArrayOutput) ToGetUserCustomAttributesToUpsertArrayOutput() GetUserCustomAttributesToUpsertArrayOutput {
+	return o
+}
+
+func (o GetUserCustomAttributesToUpsertArrayOutput) ToGetUserCustomAttributesToUpsertArrayOutputWithContext(ctx context.Context) GetUserCustomAttributesToUpsertArrayOutput {
+	return o
+}
+
+func (o GetUserCustomAttributesToUpsertArrayOutput) Index(i pulumi.IntInput) GetUserCustomAttributesToUpsertOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetUserCustomAttributesToUpsert {
+		return vs[0].([]GetUserCustomAttributesToUpsert)[vs[1].(int)]
+	}).(GetUserCustomAttributesToUpsertOutput)
+}
+
+type GetUserExternalIdentity struct {
+	// Connection type | Connection type
+	ConnectionType string `pulumi:"connectionType"`
+	// Unique identifier of the connection | Unique identifier of the connection
+	ConnectionUid string `pulumi:"connectionUid"`
+	// External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub
+	ExternalProviderUserIdentifier string `pulumi:"externalProviderUserIdentifier"`
+	// Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information
+	ExternalProviderUserMetadata string `pulumi:"externalProviderUserMetadata"`
+	// Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)
+	LastLoginAt string `pulumi:"lastLoginAt"`
+	// Link source   - admin/user | Link source   - admin/user
+	LinkSource string `pulumi:"linkSource"`
+	// Provider | Provider
+	Provider string `pulumi:"provider"`
+	// External identity update time | External identity update time
+	UpdatedAt string `pulumi:"updatedAt"`
+}
+
+// GetUserExternalIdentityInput is an input type that accepts GetUserExternalIdentityArgs and GetUserExternalIdentityOutput values.
+// You can construct a concrete instance of `GetUserExternalIdentityInput` via:
+//
+//	GetUserExternalIdentityArgs{...}
+type GetUserExternalIdentityInput interface {
+	pulumi.Input
+
+	ToGetUserExternalIdentityOutput() GetUserExternalIdentityOutput
+	ToGetUserExternalIdentityOutputWithContext(context.Context) GetUserExternalIdentityOutput
+}
+
+type GetUserExternalIdentityArgs struct {
+	// Connection type | Connection type
+	ConnectionType pulumi.StringInput `pulumi:"connectionType"`
+	// Unique identifier of the connection | Unique identifier of the connection
+	ConnectionUid pulumi.StringInput `pulumi:"connectionUid"`
+	// External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub
+	ExternalProviderUserIdentifier pulumi.StringInput `pulumi:"externalProviderUserIdentifier"`
+	// Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information
+	ExternalProviderUserMetadata pulumi.StringInput `pulumi:"externalProviderUserMetadata"`
+	// Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)
+	LastLoginAt pulumi.StringInput `pulumi:"lastLoginAt"`
+	// Link source   - admin/user | Link source   - admin/user
+	LinkSource pulumi.StringInput `pulumi:"linkSource"`
+	// Provider | Provider
+	Provider pulumi.StringInput `pulumi:"provider"`
+	// External identity update time | External identity update time
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
+}
+
+func (GetUserExternalIdentityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetUserExternalIdentity)(nil)).Elem()
+}
+
+func (i GetUserExternalIdentityArgs) ToGetUserExternalIdentityOutput() GetUserExternalIdentityOutput {
+	return i.ToGetUserExternalIdentityOutputWithContext(context.Background())
+}
+
+func (i GetUserExternalIdentityArgs) ToGetUserExternalIdentityOutputWithContext(ctx context.Context) GetUserExternalIdentityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetUserExternalIdentityOutput)
+}
+
+// GetUserExternalIdentityArrayInput is an input type that accepts GetUserExternalIdentityArray and GetUserExternalIdentityArrayOutput values.
+// You can construct a concrete instance of `GetUserExternalIdentityArrayInput` via:
+//
+//	GetUserExternalIdentityArray{ GetUserExternalIdentityArgs{...} }
+type GetUserExternalIdentityArrayInput interface {
+	pulumi.Input
+
+	ToGetUserExternalIdentityArrayOutput() GetUserExternalIdentityArrayOutput
+	ToGetUserExternalIdentityArrayOutputWithContext(context.Context) GetUserExternalIdentityArrayOutput
+}
+
+type GetUserExternalIdentityArray []GetUserExternalIdentityInput
+
+func (GetUserExternalIdentityArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetUserExternalIdentity)(nil)).Elem()
+}
+
+func (i GetUserExternalIdentityArray) ToGetUserExternalIdentityArrayOutput() GetUserExternalIdentityArrayOutput {
+	return i.ToGetUserExternalIdentityArrayOutputWithContext(context.Background())
+}
+
+func (i GetUserExternalIdentityArray) ToGetUserExternalIdentityArrayOutputWithContext(ctx context.Context) GetUserExternalIdentityArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetUserExternalIdentityArrayOutput)
+}
+
+type GetUserExternalIdentityOutput struct{ *pulumi.OutputState }
+
+func (GetUserExternalIdentityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetUserExternalIdentity)(nil)).Elem()
+}
+
+func (o GetUserExternalIdentityOutput) ToGetUserExternalIdentityOutput() GetUserExternalIdentityOutput {
+	return o
+}
+
+func (o GetUserExternalIdentityOutput) ToGetUserExternalIdentityOutputWithContext(ctx context.Context) GetUserExternalIdentityOutput {
+	return o
+}
+
+// Connection type | Connection type
+func (o GetUserExternalIdentityOutput) ConnectionType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetUserExternalIdentity) string { return v.ConnectionType }).(pulumi.StringOutput)
+}
+
+// Unique identifier of the connection | Unique identifier of the connection
+func (o GetUserExternalIdentityOutput) ConnectionUid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetUserExternalIdentity) string { return v.ConnectionUid }).(pulumi.StringOutput)
+}
+
+// External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub
+func (o GetUserExternalIdentityOutput) ExternalProviderUserIdentifier() pulumi.StringOutput {
+	return o.ApplyT(func(v GetUserExternalIdentity) string { return v.ExternalProviderUserIdentifier }).(pulumi.StringOutput)
+}
+
+// Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information
+func (o GetUserExternalIdentityOutput) ExternalProviderUserMetadata() pulumi.StringOutput {
+	return o.ApplyT(func(v GetUserExternalIdentity) string { return v.ExternalProviderUserMetadata }).(pulumi.StringOutput)
+}
+
+// Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)
+func (o GetUserExternalIdentityOutput) LastLoginAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetUserExternalIdentity) string { return v.LastLoginAt }).(pulumi.StringOutput)
+}
+
+// Link source   - admin/user | Link source   - admin/user
+func (o GetUserExternalIdentityOutput) LinkSource() pulumi.StringOutput {
+	return o.ApplyT(func(v GetUserExternalIdentity) string { return v.LinkSource }).(pulumi.StringOutput)
+}
+
+// Provider | Provider
+func (o GetUserExternalIdentityOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetUserExternalIdentity) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+// External identity update time | External identity update time
+func (o GetUserExternalIdentityOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetUserExternalIdentity) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+type GetUserExternalIdentityArrayOutput struct{ *pulumi.OutputState }
+
+func (GetUserExternalIdentityArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetUserExternalIdentity)(nil)).Elem()
+}
+
+func (o GetUserExternalIdentityArrayOutput) ToGetUserExternalIdentityArrayOutput() GetUserExternalIdentityArrayOutput {
+	return o
+}
+
+func (o GetUserExternalIdentityArrayOutput) ToGetUserExternalIdentityArrayOutputWithContext(ctx context.Context) GetUserExternalIdentityArrayOutput {
+	return o
+}
+
+func (o GetUserExternalIdentityArrayOutput) Index(i pulumi.IntInput) GetUserExternalIdentityOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetUserExternalIdentity {
+		return vs[0].([]GetUserExternalIdentity)[vs[1].(int)]
+	}).(GetUserExternalIdentityOutput)
+}
+
 type GetUserPoolBrand struct {
 	// Brand logo URL
 	LogoUri string `pulumi:"logoUri"`
@@ -5052,6 +8298,146 @@ func (o GetUserPoolBrandOutput) LogoUri() pulumi.StringOutput {
 // Brand name
 func (o GetUserPoolBrandOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserPoolBrand) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetUserPoolClientIdToken struct {
+	// LifetimeSeconds field.
+	LifetimeSeconds int `pulumi:"lifetimeSeconds"`
+}
+
+// GetUserPoolClientIdTokenInput is an input type that accepts GetUserPoolClientIdTokenArgs and GetUserPoolClientIdTokenOutput values.
+// You can construct a concrete instance of `GetUserPoolClientIdTokenInput` via:
+//
+//	GetUserPoolClientIdTokenArgs{...}
+type GetUserPoolClientIdTokenInput interface {
+	pulumi.Input
+
+	ToGetUserPoolClientIdTokenOutput() GetUserPoolClientIdTokenOutput
+	ToGetUserPoolClientIdTokenOutputWithContext(context.Context) GetUserPoolClientIdTokenOutput
+}
+
+type GetUserPoolClientIdTokenArgs struct {
+	// LifetimeSeconds field.
+	LifetimeSeconds pulumi.IntInput `pulumi:"lifetimeSeconds"`
+}
+
+func (GetUserPoolClientIdTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetUserPoolClientIdToken)(nil)).Elem()
+}
+
+func (i GetUserPoolClientIdTokenArgs) ToGetUserPoolClientIdTokenOutput() GetUserPoolClientIdTokenOutput {
+	return i.ToGetUserPoolClientIdTokenOutputWithContext(context.Background())
+}
+
+func (i GetUserPoolClientIdTokenArgs) ToGetUserPoolClientIdTokenOutputWithContext(ctx context.Context) GetUserPoolClientIdTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetUserPoolClientIdTokenOutput)
+}
+
+type GetUserPoolClientIdTokenOutput struct{ *pulumi.OutputState }
+
+func (GetUserPoolClientIdTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetUserPoolClientIdToken)(nil)).Elem()
+}
+
+func (o GetUserPoolClientIdTokenOutput) ToGetUserPoolClientIdTokenOutput() GetUserPoolClientIdTokenOutput {
+	return o
+}
+
+func (o GetUserPoolClientIdTokenOutput) ToGetUserPoolClientIdTokenOutputWithContext(ctx context.Context) GetUserPoolClientIdTokenOutput {
+	return o
+}
+
+// LifetimeSeconds field.
+func (o GetUserPoolClientIdTokenOutput) LifetimeSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetUserPoolClientIdToken) int { return v.LifetimeSeconds }).(pulumi.IntOutput)
+}
+
+type GetUserPoolClientRefreshToken struct {
+	// CombinedLifetimeSeconds
+	CombinedLifetimeSeconds int `pulumi:"combinedLifetimeSeconds"`
+	// HasCombinedLifetime
+	HasCombinedLifetime bool `pulumi:"hasCombinedLifetime"`
+	// HasIdleLifetime
+	HasIdleLifetime bool `pulumi:"hasIdleLifetime"`
+	// IdleLifetimeSeconds field.
+	IdleLifetimeSeconds int `pulumi:"idleLifetimeSeconds"`
+	// Rotation
+	Rotation bool `pulumi:"rotation"`
+}
+
+// GetUserPoolClientRefreshTokenInput is an input type that accepts GetUserPoolClientRefreshTokenArgs and GetUserPoolClientRefreshTokenOutput values.
+// You can construct a concrete instance of `GetUserPoolClientRefreshTokenInput` via:
+//
+//	GetUserPoolClientRefreshTokenArgs{...}
+type GetUserPoolClientRefreshTokenInput interface {
+	pulumi.Input
+
+	ToGetUserPoolClientRefreshTokenOutput() GetUserPoolClientRefreshTokenOutput
+	ToGetUserPoolClientRefreshTokenOutputWithContext(context.Context) GetUserPoolClientRefreshTokenOutput
+}
+
+type GetUserPoolClientRefreshTokenArgs struct {
+	// CombinedLifetimeSeconds
+	CombinedLifetimeSeconds pulumi.IntInput `pulumi:"combinedLifetimeSeconds"`
+	// HasCombinedLifetime
+	HasCombinedLifetime pulumi.BoolInput `pulumi:"hasCombinedLifetime"`
+	// HasIdleLifetime
+	HasIdleLifetime pulumi.BoolInput `pulumi:"hasIdleLifetime"`
+	// IdleLifetimeSeconds field.
+	IdleLifetimeSeconds pulumi.IntInput `pulumi:"idleLifetimeSeconds"`
+	// Rotation
+	Rotation pulumi.BoolInput `pulumi:"rotation"`
+}
+
+func (GetUserPoolClientRefreshTokenArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetUserPoolClientRefreshToken)(nil)).Elem()
+}
+
+func (i GetUserPoolClientRefreshTokenArgs) ToGetUserPoolClientRefreshTokenOutput() GetUserPoolClientRefreshTokenOutput {
+	return i.ToGetUserPoolClientRefreshTokenOutputWithContext(context.Background())
+}
+
+func (i GetUserPoolClientRefreshTokenArgs) ToGetUserPoolClientRefreshTokenOutputWithContext(ctx context.Context) GetUserPoolClientRefreshTokenOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetUserPoolClientRefreshTokenOutput)
+}
+
+type GetUserPoolClientRefreshTokenOutput struct{ *pulumi.OutputState }
+
+func (GetUserPoolClientRefreshTokenOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetUserPoolClientRefreshToken)(nil)).Elem()
+}
+
+func (o GetUserPoolClientRefreshTokenOutput) ToGetUserPoolClientRefreshTokenOutput() GetUserPoolClientRefreshTokenOutput {
+	return o
+}
+
+func (o GetUserPoolClientRefreshTokenOutput) ToGetUserPoolClientRefreshTokenOutputWithContext(ctx context.Context) GetUserPoolClientRefreshTokenOutput {
+	return o
+}
+
+// CombinedLifetimeSeconds
+func (o GetUserPoolClientRefreshTokenOutput) CombinedLifetimeSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetUserPoolClientRefreshToken) int { return v.CombinedLifetimeSeconds }).(pulumi.IntOutput)
+}
+
+// HasCombinedLifetime
+func (o GetUserPoolClientRefreshTokenOutput) HasCombinedLifetime() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetUserPoolClientRefreshToken) bool { return v.HasCombinedLifetime }).(pulumi.BoolOutput)
+}
+
+// HasIdleLifetime
+func (o GetUserPoolClientRefreshTokenOutput) HasIdleLifetime() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetUserPoolClientRefreshToken) bool { return v.HasIdleLifetime }).(pulumi.BoolOutput)
+}
+
+// IdleLifetimeSeconds field.
+func (o GetUserPoolClientRefreshTokenOutput) IdleLifetimeSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetUserPoolClientRefreshToken) int { return v.IdleLifetimeSeconds }).(pulumi.IntOutput)
+}
+
+// Rotation
+func (o GetUserPoolClientRefreshTokenOutput) Rotation() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetUserPoolClientRefreshToken) bool { return v.Rotation }).(pulumi.BoolOutput)
 }
 
 type GetUserPoolTag struct {
@@ -5158,6 +8544,112 @@ func (o GetUserPoolTagArrayOutput) Index(i pulumi.IntInput) GetUserPoolTagOutput
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetUserPoolTag {
 		return vs[0].([]GetUserPoolTag)[vs[1].(int)]
 	}).(GetUserPoolTagOutput)
+}
+
+type GetWorkloadIdentityMetaData struct {
+	// Metadata key.
+	Key string `pulumi:"key"`
+	// The list of values corresponding to this key.
+	Values []string `pulumi:"values"`
+}
+
+// GetWorkloadIdentityMetaDataInput is an input type that accepts GetWorkloadIdentityMetaDataArgs and GetWorkloadIdentityMetaDataOutput values.
+// You can construct a concrete instance of `GetWorkloadIdentityMetaDataInput` via:
+//
+//	GetWorkloadIdentityMetaDataArgs{...}
+type GetWorkloadIdentityMetaDataInput interface {
+	pulumi.Input
+
+	ToGetWorkloadIdentityMetaDataOutput() GetWorkloadIdentityMetaDataOutput
+	ToGetWorkloadIdentityMetaDataOutputWithContext(context.Context) GetWorkloadIdentityMetaDataOutput
+}
+
+type GetWorkloadIdentityMetaDataArgs struct {
+	// Metadata key.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The list of values corresponding to this key.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetWorkloadIdentityMetaDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkloadIdentityMetaData)(nil)).Elem()
+}
+
+func (i GetWorkloadIdentityMetaDataArgs) ToGetWorkloadIdentityMetaDataOutput() GetWorkloadIdentityMetaDataOutput {
+	return i.ToGetWorkloadIdentityMetaDataOutputWithContext(context.Background())
+}
+
+func (i GetWorkloadIdentityMetaDataArgs) ToGetWorkloadIdentityMetaDataOutputWithContext(ctx context.Context) GetWorkloadIdentityMetaDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkloadIdentityMetaDataOutput)
+}
+
+// GetWorkloadIdentityMetaDataArrayInput is an input type that accepts GetWorkloadIdentityMetaDataArray and GetWorkloadIdentityMetaDataArrayOutput values.
+// You can construct a concrete instance of `GetWorkloadIdentityMetaDataArrayInput` via:
+//
+//	GetWorkloadIdentityMetaDataArray{ GetWorkloadIdentityMetaDataArgs{...} }
+type GetWorkloadIdentityMetaDataArrayInput interface {
+	pulumi.Input
+
+	ToGetWorkloadIdentityMetaDataArrayOutput() GetWorkloadIdentityMetaDataArrayOutput
+	ToGetWorkloadIdentityMetaDataArrayOutputWithContext(context.Context) GetWorkloadIdentityMetaDataArrayOutput
+}
+
+type GetWorkloadIdentityMetaDataArray []GetWorkloadIdentityMetaDataInput
+
+func (GetWorkloadIdentityMetaDataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkloadIdentityMetaData)(nil)).Elem()
+}
+
+func (i GetWorkloadIdentityMetaDataArray) ToGetWorkloadIdentityMetaDataArrayOutput() GetWorkloadIdentityMetaDataArrayOutput {
+	return i.ToGetWorkloadIdentityMetaDataArrayOutputWithContext(context.Background())
+}
+
+func (i GetWorkloadIdentityMetaDataArray) ToGetWorkloadIdentityMetaDataArrayOutputWithContext(ctx context.Context) GetWorkloadIdentityMetaDataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkloadIdentityMetaDataArrayOutput)
+}
+
+type GetWorkloadIdentityMetaDataOutput struct{ *pulumi.OutputState }
+
+func (GetWorkloadIdentityMetaDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkloadIdentityMetaData)(nil)).Elem()
+}
+
+func (o GetWorkloadIdentityMetaDataOutput) ToGetWorkloadIdentityMetaDataOutput() GetWorkloadIdentityMetaDataOutput {
+	return o
+}
+
+func (o GetWorkloadIdentityMetaDataOutput) ToGetWorkloadIdentityMetaDataOutputWithContext(ctx context.Context) GetWorkloadIdentityMetaDataOutput {
+	return o
+}
+
+// Metadata key.
+func (o GetWorkloadIdentityMetaDataOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v GetWorkloadIdentityMetaData) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The list of values corresponding to this key.
+func (o GetWorkloadIdentityMetaDataOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWorkloadIdentityMetaData) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetWorkloadIdentityMetaDataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetWorkloadIdentityMetaDataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetWorkloadIdentityMetaData)(nil)).Elem()
+}
+
+func (o GetWorkloadIdentityMetaDataArrayOutput) ToGetWorkloadIdentityMetaDataArrayOutput() GetWorkloadIdentityMetaDataArrayOutput {
+	return o
+}
+
+func (o GetWorkloadIdentityMetaDataArrayOutput) ToGetWorkloadIdentityMetaDataArrayOutputWithContext(ctx context.Context) GetWorkloadIdentityMetaDataArrayOutput {
+	return o
+}
+
+func (o GetWorkloadIdentityMetaDataArrayOutput) Index(i pulumi.IntInput) GetWorkloadIdentityMetaDataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkloadIdentityMetaData {
+		return vs[0].([]GetWorkloadIdentityMetaData)[vs[1].(int)]
+	}).(GetWorkloadIdentityMetaDataOutput)
 }
 
 type GetWorkloadPoolTag struct {
@@ -5273,6 +8765,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AuthConfigApiKeyAuthConfigApiKeyMetadataArrayInput)(nil)).Elem(), AuthConfigApiKeyAuthConfigApiKeyMetadataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AuthConfigJwtAuthConfigInput)(nil)).Elem(), AuthConfigJwtAuthConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AuthConfigJwtAuthConfigPtrInput)(nil)).Elem(), AuthConfigJwtAuthConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthAttributeMappingInput)(nil)).Elem(), IdentityProviderOauthAttributeMappingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthAttributeMappingArrayInput)(nil)).Elem(), IdentityProviderOauthAttributeMappingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthClaimsPropagationConfigInput)(nil)).Elem(), IdentityProviderOauthClaimsPropagationConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthClaimsPropagationConfigPtrInput)(nil)).Elem(), IdentityProviderOauthClaimsPropagationConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthClaimsPropagationConfigClaimRuleInput)(nil)).Elem(), IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayInput)(nil)).Elem(), IdentityProviderOauthClaimsPropagationConfigClaimRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthExtraProviderConfigurationInput)(nil)).Elem(), IdentityProviderOauthExtraProviderConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthExtraProviderConfigurationPtrInput)(nil)).Elem(), IdentityProviderOauthExtraProviderConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationInput)(nil)).Elem(), IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrInput)(nil)).Elem(), IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsInput)(nil)).Elem(), IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrInput)(nil)).Elem(), IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthProviderOptionsInput)(nil)).Elem(), IdentityProviderOauthProviderOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IdentityProviderOauthProviderOptionsPtrInput)(nil)).Elem(), IdentityProviderOauthProviderOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*Oauth2CredentialProviderConfigInput)(nil)).Elem(), Oauth2CredentialProviderConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*Oauth2CredentialProviderConfigPtrInput)(nil)).Elem(), Oauth2CredentialProviderConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*Oauth2CredentialProviderConfigCustomParametersInput)(nil)).Elem(), Oauth2CredentialProviderConfigCustomParametersArgs{})
@@ -5287,6 +8793,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*Oauth2CredentialProviderConfigSecretStoragePtrInput)(nil)).Elem(), Oauth2CredentialProviderConfigSecretStorageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PermissionNamespaceTagInput)(nil)).Elem(), PermissionNamespaceTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PermissionNamespaceTagArrayInput)(nil)).Elem(), PermissionNamespaceTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyDefinitionInput)(nil)).Elem(), PolicyDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyDefinitionPtrInput)(nil)).Elem(), PolicyDefinitionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceBackendInput)(nil)).Elem(), ServiceBackendArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceBackendPtrInput)(nil)).Elem(), ServiceBackendArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceRouteInput)(nil)).Elem(), ServiceRouteArgs{})
@@ -5301,10 +8809,22 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceRouteApiSpecResponseFilterAttributeArrayInput)(nil)).Elem(), ServiceRouteApiSpecResponseFilterAttributeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceTagInput)(nil)).Elem(), ServiceTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceTagArrayInput)(nil)).Elem(), ServiceTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserCustomAttributeInput)(nil)).Elem(), UserCustomAttributeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserCustomAttributeArrayInput)(nil)).Elem(), UserCustomAttributeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserCustomAttributesToUpsertInput)(nil)).Elem(), UserCustomAttributesToUpsertArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserCustomAttributesToUpsertArrayInput)(nil)).Elem(), UserCustomAttributesToUpsertArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserExternalIdentityInput)(nil)).Elem(), UserExternalIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserExternalIdentityArrayInput)(nil)).Elem(), UserExternalIdentityArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolBrandInput)(nil)).Elem(), UserPoolBrandArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolBrandPtrInput)(nil)).Elem(), UserPoolBrandArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolClientIdTokenInput)(nil)).Elem(), UserPoolClientIdTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolClientIdTokenPtrInput)(nil)).Elem(), UserPoolClientIdTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolClientRefreshTokenInput)(nil)).Elem(), UserPoolClientRefreshTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolClientRefreshTokenPtrInput)(nil)).Elem(), UserPoolClientRefreshTokenArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolTagInput)(nil)).Elem(), UserPoolTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolTagArrayInput)(nil)).Elem(), UserPoolTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityMetaDataInput)(nil)).Elem(), WorkloadIdentityMetaDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityMetaDataArrayInput)(nil)).Elem(), WorkloadIdentityMetaDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPoolTagInput)(nil)).Elem(), WorkloadPoolTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadPoolTagArrayInput)(nil)).Elem(), WorkloadPoolTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAuthConfigApiKeyAuthConfigInput)(nil)).Elem(), GetAuthConfigApiKeyAuthConfigArgs{})
@@ -5312,6 +8832,15 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAuthConfigApiKeyAuthConfigApiKeyMetadataInput)(nil)).Elem(), GetAuthConfigApiKeyAuthConfigApiKeyMetadataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAuthConfigApiKeyAuthConfigApiKeyMetadataArrayInput)(nil)).Elem(), GetAuthConfigApiKeyAuthConfigApiKeyMetadataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAuthConfigJwtAuthConfigInput)(nil)).Elem(), GetAuthConfigJwtAuthConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIdentityProviderOauthAttributeMappingInput)(nil)).Elem(), GetIdentityProviderOauthAttributeMappingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIdentityProviderOauthAttributeMappingArrayInput)(nil)).Elem(), GetIdentityProviderOauthAttributeMappingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIdentityProviderOauthClaimsPropagationConfigInput)(nil)).Elem(), GetIdentityProviderOauthClaimsPropagationConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIdentityProviderOauthClaimsPropagationConfigClaimRuleInput)(nil)).Elem(), GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayInput)(nil)).Elem(), GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIdentityProviderOauthExtraProviderConfigurationInput)(nil)).Elem(), GetIdentityProviderOauthExtraProviderConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationInput)(nil)).Elem(), GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsInput)(nil)).Elem(), GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIdentityProviderOauthProviderOptionsInput)(nil)).Elem(), GetIdentityProviderOauthProviderOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOauth2CredentialProviderConfigInput)(nil)).Elem(), GetOauth2CredentialProviderConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOauth2CredentialProviderConfigCustomParametersInput)(nil)).Elem(), GetOauth2CredentialProviderConfigCustomParametersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOauth2CredentialProviderConfigCustomParametersEntryInput)(nil)).Elem(), GetOauth2CredentialProviderConfigCustomParametersEntryArgs{})
@@ -5321,6 +8850,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOauth2CredentialProviderConfigSecretStorageInput)(nil)).Elem(), GetOauth2CredentialProviderConfigSecretStorageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPermissionNamespaceTagInput)(nil)).Elem(), GetPermissionNamespaceTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPermissionNamespaceTagArrayInput)(nil)).Elem(), GetPermissionNamespaceTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPolicyDefinitionInput)(nil)).Elem(), GetPolicyDefinitionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceBackendInput)(nil)).Elem(), GetServiceBackendArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceRouteInput)(nil)).Elem(), GetServiceRouteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceRouteArrayInput)(nil)).Elem(), GetServiceRouteArray{})
@@ -5333,9 +8863,19 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceRouteApiSpecResponseFilterAttributeArrayInput)(nil)).Elem(), GetServiceRouteApiSpecResponseFilterAttributeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceTagInput)(nil)).Elem(), GetServiceTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceTagArrayInput)(nil)).Elem(), GetServiceTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetUserCustomAttributeInput)(nil)).Elem(), GetUserCustomAttributeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetUserCustomAttributeArrayInput)(nil)).Elem(), GetUserCustomAttributeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetUserCustomAttributesToUpsertInput)(nil)).Elem(), GetUserCustomAttributesToUpsertArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetUserCustomAttributesToUpsertArrayInput)(nil)).Elem(), GetUserCustomAttributesToUpsertArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetUserExternalIdentityInput)(nil)).Elem(), GetUserExternalIdentityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetUserExternalIdentityArrayInput)(nil)).Elem(), GetUserExternalIdentityArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUserPoolBrandInput)(nil)).Elem(), GetUserPoolBrandArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetUserPoolClientIdTokenInput)(nil)).Elem(), GetUserPoolClientIdTokenArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetUserPoolClientRefreshTokenInput)(nil)).Elem(), GetUserPoolClientRefreshTokenArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUserPoolTagInput)(nil)).Elem(), GetUserPoolTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUserPoolTagArrayInput)(nil)).Elem(), GetUserPoolTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkloadIdentityMetaDataInput)(nil)).Elem(), GetWorkloadIdentityMetaDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkloadIdentityMetaDataArrayInput)(nil)).Elem(), GetWorkloadIdentityMetaDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkloadPoolTagInput)(nil)).Elem(), GetWorkloadPoolTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkloadPoolTagArrayInput)(nil)).Elem(), GetWorkloadPoolTagArray{})
 	pulumi.RegisterOutputType(AuthConfigApiKeyAuthConfigOutput{})
@@ -5344,6 +8884,20 @@ func init() {
 	pulumi.RegisterOutputType(AuthConfigApiKeyAuthConfigApiKeyMetadataArrayOutput{})
 	pulumi.RegisterOutputType(AuthConfigJwtAuthConfigOutput{})
 	pulumi.RegisterOutputType(AuthConfigJwtAuthConfigPtrOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthAttributeMappingOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthAttributeMappingArrayOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthClaimsPropagationConfigOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthClaimsPropagationConfigPtrOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthClaimsPropagationConfigClaimRuleOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthExtraProviderConfigurationOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthExtraProviderConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsPtrOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthProviderOptionsOutput{})
+	pulumi.RegisterOutputType(IdentityProviderOauthProviderOptionsPtrOutput{})
 	pulumi.RegisterOutputType(Oauth2CredentialProviderConfigOutput{})
 	pulumi.RegisterOutputType(Oauth2CredentialProviderConfigPtrOutput{})
 	pulumi.RegisterOutputType(Oauth2CredentialProviderConfigCustomParametersOutput{})
@@ -5358,6 +8912,8 @@ func init() {
 	pulumi.RegisterOutputType(Oauth2CredentialProviderConfigSecretStoragePtrOutput{})
 	pulumi.RegisterOutputType(PermissionNamespaceTagOutput{})
 	pulumi.RegisterOutputType(PermissionNamespaceTagArrayOutput{})
+	pulumi.RegisterOutputType(PolicyDefinitionOutput{})
+	pulumi.RegisterOutputType(PolicyDefinitionPtrOutput{})
 	pulumi.RegisterOutputType(ServiceBackendOutput{})
 	pulumi.RegisterOutputType(ServiceBackendPtrOutput{})
 	pulumi.RegisterOutputType(ServiceRouteOutput{})
@@ -5372,10 +8928,22 @@ func init() {
 	pulumi.RegisterOutputType(ServiceRouteApiSpecResponseFilterAttributeArrayOutput{})
 	pulumi.RegisterOutputType(ServiceTagOutput{})
 	pulumi.RegisterOutputType(ServiceTagArrayOutput{})
+	pulumi.RegisterOutputType(UserCustomAttributeOutput{})
+	pulumi.RegisterOutputType(UserCustomAttributeArrayOutput{})
+	pulumi.RegisterOutputType(UserCustomAttributesToUpsertOutput{})
+	pulumi.RegisterOutputType(UserCustomAttributesToUpsertArrayOutput{})
+	pulumi.RegisterOutputType(UserExternalIdentityOutput{})
+	pulumi.RegisterOutputType(UserExternalIdentityArrayOutput{})
 	pulumi.RegisterOutputType(UserPoolBrandOutput{})
 	pulumi.RegisterOutputType(UserPoolBrandPtrOutput{})
+	pulumi.RegisterOutputType(UserPoolClientIdTokenOutput{})
+	pulumi.RegisterOutputType(UserPoolClientIdTokenPtrOutput{})
+	pulumi.RegisterOutputType(UserPoolClientRefreshTokenOutput{})
+	pulumi.RegisterOutputType(UserPoolClientRefreshTokenPtrOutput{})
 	pulumi.RegisterOutputType(UserPoolTagOutput{})
 	pulumi.RegisterOutputType(UserPoolTagArrayOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityMetaDataOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityMetaDataArrayOutput{})
 	pulumi.RegisterOutputType(WorkloadPoolTagOutput{})
 	pulumi.RegisterOutputType(WorkloadPoolTagArrayOutput{})
 	pulumi.RegisterOutputType(GetAuthConfigApiKeyAuthConfigOutput{})
@@ -5383,6 +8951,15 @@ func init() {
 	pulumi.RegisterOutputType(GetAuthConfigApiKeyAuthConfigApiKeyMetadataOutput{})
 	pulumi.RegisterOutputType(GetAuthConfigApiKeyAuthConfigApiKeyMetadataArrayOutput{})
 	pulumi.RegisterOutputType(GetAuthConfigJwtAuthConfigOutput{})
+	pulumi.RegisterOutputType(GetIdentityProviderOauthAttributeMappingOutput{})
+	pulumi.RegisterOutputType(GetIdentityProviderOauthAttributeMappingArrayOutput{})
+	pulumi.RegisterOutputType(GetIdentityProviderOauthClaimsPropagationConfigOutput{})
+	pulumi.RegisterOutputType(GetIdentityProviderOauthClaimsPropagationConfigClaimRuleOutput{})
+	pulumi.RegisterOutputType(GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetIdentityProviderOauthExtraProviderConfigurationOutput{})
+	pulumi.RegisterOutputType(GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationOutput{})
+	pulumi.RegisterOutputType(GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsOutput{})
+	pulumi.RegisterOutputType(GetIdentityProviderOauthProviderOptionsOutput{})
 	pulumi.RegisterOutputType(GetOauth2CredentialProviderConfigOutput{})
 	pulumi.RegisterOutputType(GetOauth2CredentialProviderConfigCustomParametersOutput{})
 	pulumi.RegisterOutputType(GetOauth2CredentialProviderConfigCustomParametersEntryOutput{})
@@ -5392,6 +8969,7 @@ func init() {
 	pulumi.RegisterOutputType(GetOauth2CredentialProviderConfigSecretStorageOutput{})
 	pulumi.RegisterOutputType(GetPermissionNamespaceTagOutput{})
 	pulumi.RegisterOutputType(GetPermissionNamespaceTagArrayOutput{})
+	pulumi.RegisterOutputType(GetPolicyDefinitionOutput{})
 	pulumi.RegisterOutputType(GetServiceBackendOutput{})
 	pulumi.RegisterOutputType(GetServiceRouteOutput{})
 	pulumi.RegisterOutputType(GetServiceRouteArrayOutput{})
@@ -5404,9 +8982,19 @@ func init() {
 	pulumi.RegisterOutputType(GetServiceRouteApiSpecResponseFilterAttributeArrayOutput{})
 	pulumi.RegisterOutputType(GetServiceTagOutput{})
 	pulumi.RegisterOutputType(GetServiceTagArrayOutput{})
+	pulumi.RegisterOutputType(GetUserCustomAttributeOutput{})
+	pulumi.RegisterOutputType(GetUserCustomAttributeArrayOutput{})
+	pulumi.RegisterOutputType(GetUserCustomAttributesToUpsertOutput{})
+	pulumi.RegisterOutputType(GetUserCustomAttributesToUpsertArrayOutput{})
+	pulumi.RegisterOutputType(GetUserExternalIdentityOutput{})
+	pulumi.RegisterOutputType(GetUserExternalIdentityArrayOutput{})
 	pulumi.RegisterOutputType(GetUserPoolBrandOutput{})
+	pulumi.RegisterOutputType(GetUserPoolClientIdTokenOutput{})
+	pulumi.RegisterOutputType(GetUserPoolClientRefreshTokenOutput{})
 	pulumi.RegisterOutputType(GetUserPoolTagOutput{})
 	pulumi.RegisterOutputType(GetUserPoolTagArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkloadIdentityMetaDataOutput{})
+	pulumi.RegisterOutputType(GetWorkloadIdentityMetaDataArrayOutput{})
 	pulumi.RegisterOutputType(GetWorkloadPoolTagOutput{})
 	pulumi.RegisterOutputType(GetWorkloadPoolTagArrayOutput{})
 }

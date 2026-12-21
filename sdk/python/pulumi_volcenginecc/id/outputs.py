@@ -19,6 +19,13 @@ __all__ = [
     'AuthConfigApiKeyAuthConfig',
     'AuthConfigApiKeyAuthConfigApiKeyMetadata',
     'AuthConfigJwtAuthConfig',
+    'IdentityProviderOauthAttributeMapping',
+    'IdentityProviderOauthClaimsPropagationConfig',
+    'IdentityProviderOauthClaimsPropagationConfigClaimRule',
+    'IdentityProviderOauthExtraProviderConfiguration',
+    'IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration',
+    'IdentityProviderOauthPassvaultOauth2CredentialProviderOptions',
+    'IdentityProviderOauthProviderOptions',
     'Oauth2CredentialProviderConfig',
     'Oauth2CredentialProviderConfigCustomParameters',
     'Oauth2CredentialProviderConfigCustomParametersEntry',
@@ -26,6 +33,7 @@ __all__ = [
     'Oauth2CredentialProviderConfigOauth2DiscoveryAuthorizationServerMetadata',
     'Oauth2CredentialProviderConfigSecretStorage',
     'PermissionNamespaceTag',
+    'PolicyDefinition',
     'ServiceBackend',
     'ServiceRoute',
     'ServiceRouteApiSpec',
@@ -33,12 +41,25 @@ __all__ = [
     'ServiceRouteApiSpecResponseFilter',
     'ServiceRouteApiSpecResponseFilterAttribute',
     'ServiceTag',
+    'UserCustomAttribute',
+    'UserCustomAttributesToUpsert',
+    'UserExternalIdentity',
     'UserPoolBrand',
+    'UserPoolClientIdToken',
+    'UserPoolClientRefreshToken',
     'UserPoolTag',
+    'WorkloadIdentityMetaData',
     'WorkloadPoolTag',
     'GetAuthConfigApiKeyAuthConfigResult',
     'GetAuthConfigApiKeyAuthConfigApiKeyMetadataResult',
     'GetAuthConfigJwtAuthConfigResult',
+    'GetIdentityProviderOauthAttributeMappingResult',
+    'GetIdentityProviderOauthClaimsPropagationConfigResult',
+    'GetIdentityProviderOauthClaimsPropagationConfigClaimRuleResult',
+    'GetIdentityProviderOauthExtraProviderConfigurationResult',
+    'GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationResult',
+    'GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsResult',
+    'GetIdentityProviderOauthProviderOptionsResult',
     'GetOauth2CredentialProviderConfigResult',
     'GetOauth2CredentialProviderConfigCustomParametersResult',
     'GetOauth2CredentialProviderConfigCustomParametersEntryResult',
@@ -46,6 +67,7 @@ __all__ = [
     'GetOauth2CredentialProviderConfigOauth2DiscoveryAuthorizationServerMetadataResult',
     'GetOauth2CredentialProviderConfigSecretStorageResult',
     'GetPermissionNamespaceTagResult',
+    'GetPolicyDefinitionResult',
     'GetServiceBackendResult',
     'GetServiceRouteResult',
     'GetServiceRouteApiSpecResult',
@@ -53,8 +75,14 @@ __all__ = [
     'GetServiceRouteApiSpecResponseFilterResult',
     'GetServiceRouteApiSpecResponseFilterAttributeResult',
     'GetServiceTagResult',
+    'GetUserCustomAttributeResult',
+    'GetUserCustomAttributesToUpsertResult',
+    'GetUserExternalIdentityResult',
     'GetUserPoolBrandResult',
+    'GetUserPoolClientIdTokenResult',
+    'GetUserPoolClientRefreshTokenResult',
     'GetUserPoolTagResult',
+    'GetWorkloadIdentityMetaDataResult',
     'GetWorkloadPoolTagResult',
 ]
 
@@ -248,6 +276,438 @@ class AuthConfigJwtAuthConfig(dict):
         JWT Discovery URL。
         """
         return pulumi.get(self, "discovery_url")
+
+
+@pulumi.output_type
+class IdentityProviderOauthAttributeMapping(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalConfig":
+            suggest = "additional_config"
+        elif key == "mappingType":
+            suggest = "mapping_type"
+        elif key == "sourceAttributeName":
+            suggest = "source_attribute_name"
+        elif key == "targetAttributeName":
+            suggest = "target_attribute_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IdentityProviderOauthAttributeMapping. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IdentityProviderOauthAttributeMapping.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IdentityProviderOauthAttributeMapping.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_config: Optional[_builtins.str] = None,
+                 mapping_type: Optional[_builtins.str] = None,
+                 source_attribute_name: Optional[_builtins.str] = None,
+                 target_attribute_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str additional_config: Serialized additional mapping configuration, such as fixed value mapping content.
+        :param _builtins.str mapping_type: Attribute mapping method, such as ATTRIBUTE*IMPORTER or HARDCODED*VALUE.
+        :param _builtins.str source_attribute_name: Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.
+        :param _builtins.str target_attribute_name: Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.
+        """
+        if additional_config is not None:
+            pulumi.set(__self__, "additional_config", additional_config)
+        if mapping_type is not None:
+            pulumi.set(__self__, "mapping_type", mapping_type)
+        if source_attribute_name is not None:
+            pulumi.set(__self__, "source_attribute_name", source_attribute_name)
+        if target_attribute_name is not None:
+            pulumi.set(__self__, "target_attribute_name", target_attribute_name)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalConfig")
+    def additional_config(self) -> Optional[_builtins.str]:
+        """
+        Serialized additional mapping configuration, such as fixed value mapping content.
+        """
+        return pulumi.get(self, "additional_config")
+
+    @_builtins.property
+    @pulumi.getter(name="mappingType")
+    def mapping_type(self) -> Optional[_builtins.str]:
+        """
+        Attribute mapping method, such as ATTRIBUTE*IMPORTER or HARDCODED*VALUE.
+        """
+        return pulumi.get(self, "mapping_type")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceAttributeName")
+    def source_attribute_name(self) -> Optional[_builtins.str]:
+        """
+        Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.
+        """
+        return pulumi.get(self, "source_attribute_name")
+
+    @_builtins.property
+    @pulumi.getter(name="targetAttributeName")
+    def target_attribute_name(self) -> Optional[_builtins.str]:
+        """
+        Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.
+        """
+        return pulumi.get(self, "target_attribute_name")
+
+
+@pulumi.output_type
+class IdentityProviderOauthClaimsPropagationConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "claimRules":
+            suggest = "claim_rules"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IdentityProviderOauthClaimsPropagationConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IdentityProviderOauthClaimsPropagationConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IdentityProviderOauthClaimsPropagationConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 claim_rules: Optional[Sequence['outputs.IdentityProviderOauthClaimsPropagationConfigClaimRule']] = None,
+                 mode: Optional[_builtins.str] = None):
+        """
+        :param Sequence['IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs'] claim_rules: Custom claim rules used in CUSTOM mode.
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param _builtins.str mode: Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+        """
+        if claim_rules is not None:
+            pulumi.set(__self__, "claim_rules", claim_rules)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter(name="claimRules")
+    def claim_rules(self) -> Optional[Sequence['outputs.IdentityProviderOauthClaimsPropagationConfigClaimRule']]:
+        """
+        Custom claim rules used in CUSTOM mode.
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "claim_rules")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> Optional[_builtins.str]:
+        """
+        Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+        """
+        return pulumi.get(self, "mode")
+
+
+@pulumi.output_type
+class IdentityProviderOauthClaimsPropagationConfigClaimRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "claimType":
+            suggest = "claim_type"
+        elif key == "sourceClaimPath":
+            suggest = "source_claim_path"
+        elif key == "targetClaim":
+            suggest = "target_claim"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IdentityProviderOauthClaimsPropagationConfigClaimRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IdentityProviderOauthClaimsPropagationConfigClaimRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IdentityProviderOauthClaimsPropagationConfigClaimRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 claim_type: Optional[_builtins.str] = None,
+                 required: Optional[_builtins.bool] = None,
+                 source_claim_path: Optional[_builtins.str] = None,
+                 target_claim: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str claim_type: Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.
+        :param _builtins.bool required: Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.
+        :param _builtins.str source_claim_path: JSON path for extracting claim fields from upstream data.
+        :param _builtins.str target_claim: Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.
+        """
+        if claim_type is not None:
+            pulumi.set(__self__, "claim_type", claim_type)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+        if source_claim_path is not None:
+            pulumi.set(__self__, "source_claim_path", source_claim_path)
+        if target_claim is not None:
+            pulumi.set(__self__, "target_claim", target_claim)
+
+    @_builtins.property
+    @pulumi.getter(name="claimType")
+    def claim_type(self) -> Optional[_builtins.str]:
+        """
+        Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.
+        """
+        return pulumi.get(self, "claim_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> Optional[_builtins.bool]:
+        """
+        Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.
+        """
+        return pulumi.get(self, "required")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceClaimPath")
+    def source_claim_path(self) -> Optional[_builtins.str]:
+        """
+        JSON path for extracting claim fields from upstream data.
+        """
+        return pulumi.get(self, "source_claim_path")
+
+    @_builtins.property
+    @pulumi.getter(name="targetClaim")
+    def target_claim(self) -> Optional[_builtins.str]:
+        """
+        Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.
+        """
+        return pulumi.get(self, "target_claim")
+
+
+@pulumi.output_type
+class IdentityProviderOauthExtraProviderConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dingDingExtraProviderConfiguration":
+            suggest = "ding_ding_extra_provider_configuration"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IdentityProviderOauthExtraProviderConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IdentityProviderOauthExtraProviderConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IdentityProviderOauthExtraProviderConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 ding_ding_extra_provider_configuration: Optional['outputs.IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration'] = None):
+        """
+        :param 'IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs' ding_ding_extra_provider_configuration: DingTalk identity provider extended configuration.
+        """
+        if ding_ding_extra_provider_configuration is not None:
+            pulumi.set(__self__, "ding_ding_extra_provider_configuration", ding_ding_extra_provider_configuration)
+
+    @_builtins.property
+    @pulumi.getter(name="dingDingExtraProviderConfiguration")
+    def ding_ding_extra_provider_configuration(self) -> Optional['outputs.IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration']:
+        """
+        DingTalk identity provider extended configuration.
+        """
+        return pulumi.get(self, "ding_ding_extra_provider_configuration")
+
+
+@pulumi.output_type
+class IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "agentId":
+            suggest = "agent_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 agent_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str agent_id: Application AgentId used to synchronize DingTalk application's visible scope.
+        """
+        if agent_id is not None:
+            pulumi.set(__self__, "agent_id", agent_id)
+
+    @_builtins.property
+    @pulumi.getter(name="agentId")
+    def agent_id(self) -> Optional[_builtins.str]:
+        """
+        Application AgentId used to synchronize DingTalk application's visible scope.
+        """
+        return pulumi.get(self, "agent_id")
+
+
+@pulumi.output_type
+class IdentityProviderOauthPassvaultOauth2CredentialProviderOptions(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "createPassvaultOauth2CredentialProvider":
+            suggest = "create_passvault_oauth2_credential_provider"
+        elif key == "workloadPoolName":
+            suggest = "workload_pool_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IdentityProviderOauthPassvaultOauth2CredentialProviderOptions. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IdentityProviderOauthPassvaultOauth2CredentialProviderOptions.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IdentityProviderOauthPassvaultOauth2CredentialProviderOptions.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 create_passvault_oauth2_credential_provider: Optional[_builtins.bool] = None,
+                 workload_pool_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool create_passvault_oauth2_credential_provider: Create a Passvault OAuth2 credential provider for this connection.
+        :param _builtins.str workload_pool_name: Workload pool name used when creating the credential provider.
+        """
+        if create_passvault_oauth2_credential_provider is not None:
+            pulumi.set(__self__, "create_passvault_oauth2_credential_provider", create_passvault_oauth2_credential_provider)
+        if workload_pool_name is not None:
+            pulumi.set(__self__, "workload_pool_name", workload_pool_name)
+
+    @_builtins.property
+    @pulumi.getter(name="createPassvaultOauth2CredentialProvider")
+    def create_passvault_oauth2_credential_provider(self) -> Optional[_builtins.bool]:
+        """
+        Create a Passvault OAuth2 credential provider for this connection.
+        """
+        return pulumi.get(self, "create_passvault_oauth2_credential_provider")
+
+    @_builtins.property
+    @pulumi.getter(name="workloadPoolName")
+    def workload_pool_name(self) -> Optional[_builtins.str]:
+        """
+        Workload pool name used when creating the credential provider.
+        """
+        return pulumi.get(self, "workload_pool_name")
+
+
+@pulumi.output_type
+class IdentityProviderOauthProviderOptions(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "autoLinking":
+            suggest = "auto_linking"
+        elif key == "isAutoCreation":
+            suggest = "is_auto_creation"
+        elif key == "isAutoUpdate":
+            suggest = "is_auto_update"
+        elif key == "isCreationAllowed":
+            suggest = "is_creation_allowed"
+        elif key == "isLinkingAllowed":
+            suggest = "is_linking_allowed"
+        elif key == "userLinkingPromptEnabled":
+            suggest = "user_linking_prompt_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IdentityProviderOauthProviderOptions. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IdentityProviderOauthProviderOptions.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IdentityProviderOauthProviderOptions.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auto_linking: Optional[_builtins.str] = None,
+                 is_auto_creation: Optional[_builtins.bool] = None,
+                 is_auto_update: Optional[_builtins.bool] = None,
+                 is_creation_allowed: Optional[_builtins.bool] = None,
+                 is_linking_allowed: Optional[_builtins.bool] = None,
+                 user_linking_prompt_enabled: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str auto_linking: Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+        :param _builtins.bool is_auto_creation: Automatically create a user pool account when the user logs in for the first time via this identity provider.
+        :param _builtins.bool is_auto_update: Automatically update user pool account attributes using information returned by the upstream identity provider.
+        :param _builtins.bool is_creation_allowed: Allow users to create a user pool account when logging in or registering for the first time.
+        :param _builtins.bool is_linking_allowed: Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+        :param _builtins.bool user_linking_prompt_enabled: Show account linking prompt to users.
+        """
+        if auto_linking is not None:
+            pulumi.set(__self__, "auto_linking", auto_linking)
+        if is_auto_creation is not None:
+            pulumi.set(__self__, "is_auto_creation", is_auto_creation)
+        if is_auto_update is not None:
+            pulumi.set(__self__, "is_auto_update", is_auto_update)
+        if is_creation_allowed is not None:
+            pulumi.set(__self__, "is_creation_allowed", is_creation_allowed)
+        if is_linking_allowed is not None:
+            pulumi.set(__self__, "is_linking_allowed", is_linking_allowed)
+        if user_linking_prompt_enabled is not None:
+            pulumi.set(__self__, "user_linking_prompt_enabled", user_linking_prompt_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="autoLinking")
+    def auto_linking(self) -> Optional[_builtins.str]:
+        """
+        Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+        """
+        return pulumi.get(self, "auto_linking")
+
+    @_builtins.property
+    @pulumi.getter(name="isAutoCreation")
+    def is_auto_creation(self) -> Optional[_builtins.bool]:
+        """
+        Automatically create a user pool account when the user logs in for the first time via this identity provider.
+        """
+        return pulumi.get(self, "is_auto_creation")
+
+    @_builtins.property
+    @pulumi.getter(name="isAutoUpdate")
+    def is_auto_update(self) -> Optional[_builtins.bool]:
+        """
+        Automatically update user pool account attributes using information returned by the upstream identity provider.
+        """
+        return pulumi.get(self, "is_auto_update")
+
+    @_builtins.property
+    @pulumi.getter(name="isCreationAllowed")
+    def is_creation_allowed(self) -> Optional[_builtins.bool]:
+        """
+        Allow users to create a user pool account when logging in or registering for the first time.
+        """
+        return pulumi.get(self, "is_creation_allowed")
+
+    @_builtins.property
+    @pulumi.getter(name="isLinkingAllowed")
+    def is_linking_allowed(self) -> Optional[_builtins.bool]:
+        """
+        Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+        """
+        return pulumi.get(self, "is_linking_allowed")
+
+    @_builtins.property
+    @pulumi.getter(name="userLinkingPromptEnabled")
+    def user_linking_prompt_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Show account linking prompt to users.
+        """
+        return pulumi.get(self, "user_linking_prompt_enabled")
 
 
 @pulumi.output_type
@@ -719,6 +1179,130 @@ class PermissionNamespaceTag(dict):
         Tag Value
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class PolicyDefinition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "conditionInfo":
+            suggest = "condition_info"
+        elif key == "principalInfo":
+            suggest = "principal_info"
+        elif key == "resourceInfo":
+            suggest = "resource_info"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PolicyDefinition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PolicyDefinition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PolicyDefinition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 condition: Optional[_builtins.str] = None,
+                 condition_info: Optional[_builtins.str] = None,
+                 effect: Optional[_builtins.str] = None,
+                 operation: Optional[_builtins.str] = None,
+                 principal: Optional[_builtins.str] = None,
+                 principal_info: Optional[_builtins.str] = None,
+                 resource: Optional[_builtins.str] = None,
+                 resource_info: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str condition: Conditions for the permission policy
+        :param _builtins.str condition_info: Additional information about the conditions
+        :param _builtins.str effect: Permission operation effect
+        :param _builtins.str operation: Operation type of the permission policy
+        :param _builtins.str principal: Authorization policy subject
+        :param _builtins.str principal_info: Additional information about the subject
+        :param _builtins.str resource: Object of the permission policy
+        :param _builtins.str resource_info: Additional information about the object
+        """
+        if condition is not None:
+            pulumi.set(__self__, "condition", condition)
+        if condition_info is not None:
+            pulumi.set(__self__, "condition_info", condition_info)
+        if effect is not None:
+            pulumi.set(__self__, "effect", effect)
+        if operation is not None:
+            pulumi.set(__self__, "operation", operation)
+        if principal is not None:
+            pulumi.set(__self__, "principal", principal)
+        if principal_info is not None:
+            pulumi.set(__self__, "principal_info", principal_info)
+        if resource is not None:
+            pulumi.set(__self__, "resource", resource)
+        if resource_info is not None:
+            pulumi.set(__self__, "resource_info", resource_info)
+
+    @_builtins.property
+    @pulumi.getter
+    def condition(self) -> Optional[_builtins.str]:
+        """
+        Conditions for the permission policy
+        """
+        return pulumi.get(self, "condition")
+
+    @_builtins.property
+    @pulumi.getter(name="conditionInfo")
+    def condition_info(self) -> Optional[_builtins.str]:
+        """
+        Additional information about the conditions
+        """
+        return pulumi.get(self, "condition_info")
+
+    @_builtins.property
+    @pulumi.getter
+    def effect(self) -> Optional[_builtins.str]:
+        """
+        Permission operation effect
+        """
+        return pulumi.get(self, "effect")
+
+    @_builtins.property
+    @pulumi.getter
+    def operation(self) -> Optional[_builtins.str]:
+        """
+        Operation type of the permission policy
+        """
+        return pulumi.get(self, "operation")
+
+    @_builtins.property
+    @pulumi.getter
+    def principal(self) -> Optional[_builtins.str]:
+        """
+        Authorization policy subject
+        """
+        return pulumi.get(self, "principal")
+
+    @_builtins.property
+    @pulumi.getter(name="principalInfo")
+    def principal_info(self) -> Optional[_builtins.str]:
+        """
+        Additional information about the subject
+        """
+        return pulumi.get(self, "principal_info")
+
+    @_builtins.property
+    @pulumi.getter
+    def resource(self) -> Optional[_builtins.str]:
+        """
+        Object of the permission policy
+        """
+        return pulumi.get(self, "resource")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceInfo")
+    def resource_info(self) -> Optional[_builtins.str]:
+        """
+        Additional information about the object
+        """
+        return pulumi.get(self, "resource_info")
 
 
 @pulumi.output_type
@@ -1326,6 +1910,200 @@ class ServiceTag(dict):
 
 
 @pulumi.output_type
+class UserCustomAttribute(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Name of the custom attribute | Name of the custom attribute
+        :param _builtins.str value: Value of the custom attribute | Value of the custom attribute
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the custom attribute | Name of the custom attribute
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Value of the custom attribute | Value of the custom attribute
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class UserCustomAttributesToUpsert(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Custom attribute name | Name of the custom attribute
+        :param _builtins.str value: Custom attribute value | Custom attribute value
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Custom attribute name | Name of the custom attribute
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Custom attribute value | Custom attribute value
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class UserExternalIdentity(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectionType":
+            suggest = "connection_type"
+        elif key == "connectionUid":
+            suggest = "connection_uid"
+        elif key == "externalProviderUserIdentifier":
+            suggest = "external_provider_user_identifier"
+        elif key == "externalProviderUserMetadata":
+            suggest = "external_provider_user_metadata"
+        elif key == "lastLoginAt":
+            suggest = "last_login_at"
+        elif key == "linkSource":
+            suggest = "link_source"
+        elif key == "updatedAt":
+            suggest = "updated_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in UserExternalIdentity. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        UserExternalIdentity.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        UserExternalIdentity.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connection_type: Optional[_builtins.str] = None,
+                 connection_uid: Optional[_builtins.str] = None,
+                 external_provider_user_identifier: Optional[_builtins.str] = None,
+                 external_provider_user_metadata: Optional[_builtins.str] = None,
+                 last_login_at: Optional[_builtins.str] = None,
+                 link_source: Optional[_builtins.str] = None,
+                 provider: Optional[_builtins.str] = None,
+                 updated_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str connection_type: Connection type | Connection type
+        :param _builtins.str connection_uid: Unique identifier of the connection | Unique identifier of the connection
+        :param _builtins.str external_provider_user_identifier: External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub
+        :param _builtins.str external_provider_user_metadata: Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information
+        :param _builtins.str last_login_at: Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)
+        :param _builtins.str link_source: Link source   - admin/user | Link source   - admin/user
+        :param _builtins.str provider: Provider | Provider
+        :param _builtins.str updated_at: External identity update time | External identity update time
+        """
+        if connection_type is not None:
+            pulumi.set(__self__, "connection_type", connection_type)
+        if connection_uid is not None:
+            pulumi.set(__self__, "connection_uid", connection_uid)
+        if external_provider_user_identifier is not None:
+            pulumi.set(__self__, "external_provider_user_identifier", external_provider_user_identifier)
+        if external_provider_user_metadata is not None:
+            pulumi.set(__self__, "external_provider_user_metadata", external_provider_user_metadata)
+        if last_login_at is not None:
+            pulumi.set(__self__, "last_login_at", last_login_at)
+        if link_source is not None:
+            pulumi.set(__self__, "link_source", link_source)
+        if provider is not None:
+            pulumi.set(__self__, "provider", provider)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionType")
+    def connection_type(self) -> Optional[_builtins.str]:
+        """
+        Connection type | Connection type
+        """
+        return pulumi.get(self, "connection_type")
+
+    @_builtins.property
+    @pulumi.getter(name="connectionUid")
+    def connection_uid(self) -> Optional[_builtins.str]:
+        """
+        Unique identifier of the connection | Unique identifier of the connection
+        """
+        return pulumi.get(self, "connection_uid")
+
+    @_builtins.property
+    @pulumi.getter(name="externalProviderUserIdentifier")
+    def external_provider_user_identifier(self) -> Optional[_builtins.str]:
+        """
+        External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub
+        """
+        return pulumi.get(self, "external_provider_user_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="externalProviderUserMetadata")
+    def external_provider_user_metadata(self) -> Optional[_builtins.str]:
+        """
+        Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information
+        """
+        return pulumi.get(self, "external_provider_user_metadata")
+
+    @_builtins.property
+    @pulumi.getter(name="lastLoginAt")
+    def last_login_at(self) -> Optional[_builtins.str]:
+        """
+        Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)
+        """
+        return pulumi.get(self, "last_login_at")
+
+    @_builtins.property
+    @pulumi.getter(name="linkSource")
+    def link_source(self) -> Optional[_builtins.str]:
+        """
+        Link source   - admin/user | Link source   - admin/user
+        """
+        return pulumi.get(self, "link_source")
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> Optional[_builtins.str]:
+        """
+        Provider | Provider
+        """
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> Optional[_builtins.str]:
+        """
+        External identity update time | External identity update time
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
 class UserPoolBrand(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -1374,6 +2152,132 @@ class UserPoolBrand(dict):
 
 
 @pulumi.output_type
+class UserPoolClientIdToken(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lifetimeSeconds":
+            suggest = "lifetime_seconds"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in UserPoolClientIdToken. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        UserPoolClientIdToken.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        UserPoolClientIdToken.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 lifetime_seconds: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int lifetime_seconds: LifetimeSeconds field.
+        """
+        if lifetime_seconds is not None:
+            pulumi.set(__self__, "lifetime_seconds", lifetime_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="lifetimeSeconds")
+    def lifetime_seconds(self) -> Optional[_builtins.int]:
+        """
+        LifetimeSeconds field.
+        """
+        return pulumi.get(self, "lifetime_seconds")
+
+
+@pulumi.output_type
+class UserPoolClientRefreshToken(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "combinedLifetimeSeconds":
+            suggest = "combined_lifetime_seconds"
+        elif key == "hasCombinedLifetime":
+            suggest = "has_combined_lifetime"
+        elif key == "hasIdleLifetime":
+            suggest = "has_idle_lifetime"
+        elif key == "idleLifetimeSeconds":
+            suggest = "idle_lifetime_seconds"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in UserPoolClientRefreshToken. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        UserPoolClientRefreshToken.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        UserPoolClientRefreshToken.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 combined_lifetime_seconds: Optional[_builtins.int] = None,
+                 has_combined_lifetime: Optional[_builtins.bool] = None,
+                 has_idle_lifetime: Optional[_builtins.bool] = None,
+                 idle_lifetime_seconds: Optional[_builtins.int] = None,
+                 rotation: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.int combined_lifetime_seconds: CombinedLifetimeSeconds
+        :param _builtins.bool has_combined_lifetime: HasCombinedLifetime
+        :param _builtins.bool has_idle_lifetime: HasIdleLifetime
+        :param _builtins.int idle_lifetime_seconds: IdleLifetimeSeconds field.
+        :param _builtins.bool rotation: Rotation
+        """
+        if combined_lifetime_seconds is not None:
+            pulumi.set(__self__, "combined_lifetime_seconds", combined_lifetime_seconds)
+        if has_combined_lifetime is not None:
+            pulumi.set(__self__, "has_combined_lifetime", has_combined_lifetime)
+        if has_idle_lifetime is not None:
+            pulumi.set(__self__, "has_idle_lifetime", has_idle_lifetime)
+        if idle_lifetime_seconds is not None:
+            pulumi.set(__self__, "idle_lifetime_seconds", idle_lifetime_seconds)
+        if rotation is not None:
+            pulumi.set(__self__, "rotation", rotation)
+
+    @_builtins.property
+    @pulumi.getter(name="combinedLifetimeSeconds")
+    def combined_lifetime_seconds(self) -> Optional[_builtins.int]:
+        """
+        CombinedLifetimeSeconds
+        """
+        return pulumi.get(self, "combined_lifetime_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="hasCombinedLifetime")
+    def has_combined_lifetime(self) -> Optional[_builtins.bool]:
+        """
+        HasCombinedLifetime
+        """
+        return pulumi.get(self, "has_combined_lifetime")
+
+    @_builtins.property
+    @pulumi.getter(name="hasIdleLifetime")
+    def has_idle_lifetime(self) -> Optional[_builtins.bool]:
+        """
+        HasIdleLifetime
+        """
+        return pulumi.get(self, "has_idle_lifetime")
+
+    @_builtins.property
+    @pulumi.getter(name="idleLifetimeSeconds")
+    def idle_lifetime_seconds(self) -> Optional[_builtins.int]:
+        """
+        IdleLifetimeSeconds field.
+        """
+        return pulumi.get(self, "idle_lifetime_seconds")
+
+    @_builtins.property
+    @pulumi.getter
+    def rotation(self) -> Optional[_builtins.bool]:
+        """
+        Rotation
+        """
+        return pulumi.get(self, "rotation")
+
+
+@pulumi.output_type
 class UserPoolTag(dict):
     def __init__(__self__, *,
                  key: Optional[_builtins.str] = None,
@@ -1402,6 +2306,37 @@ class UserPoolTag(dict):
         Tag value
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class WorkloadIdentityMetaData(dict):
+    def __init__(__self__, *,
+                 key: Optional[_builtins.str] = None,
+                 values: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str key: Metadata key.
+        :param Sequence[_builtins.str] values: The list of values corresponding to this key.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if values is not None:
+            pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> Optional[_builtins.str]:
+        """
+        Metadata key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The list of values corresponding to this key.
+        """
+        return pulumi.get(self, "values")
 
 
 @pulumi.output_type
@@ -1553,6 +2488,275 @@ class GetAuthConfigJwtAuthConfigResult(dict):
         JWT Discovery URL。
         """
         return pulumi.get(self, "discovery_url")
+
+
+@pulumi.output_type
+class GetIdentityProviderOauthAttributeMappingResult(dict):
+    def __init__(__self__, *,
+                 additional_config: _builtins.str,
+                 mapping_type: _builtins.str,
+                 source_attribute_name: _builtins.str,
+                 target_attribute_name: _builtins.str):
+        """
+        :param _builtins.str additional_config: Serialized additional mapping configuration, such as fixed value mapping content.
+        :param _builtins.str mapping_type: Attribute mapping method, such as ATTRIBUTE*IMPORTER or HARDCODED*VALUE.
+        :param _builtins.str source_attribute_name: Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.
+        :param _builtins.str target_attribute_name: Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.
+        """
+        pulumi.set(__self__, "additional_config", additional_config)
+        pulumi.set(__self__, "mapping_type", mapping_type)
+        pulumi.set(__self__, "source_attribute_name", source_attribute_name)
+        pulumi.set(__self__, "target_attribute_name", target_attribute_name)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalConfig")
+    def additional_config(self) -> _builtins.str:
+        """
+        Serialized additional mapping configuration, such as fixed value mapping content.
+        """
+        return pulumi.get(self, "additional_config")
+
+    @_builtins.property
+    @pulumi.getter(name="mappingType")
+    def mapping_type(self) -> _builtins.str:
+        """
+        Attribute mapping method, such as ATTRIBUTE*IMPORTER or HARDCODED*VALUE.
+        """
+        return pulumi.get(self, "mapping_type")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceAttributeName")
+    def source_attribute_name(self) -> _builtins.str:
+        """
+        Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.
+        """
+        return pulumi.get(self, "source_attribute_name")
+
+    @_builtins.property
+    @pulumi.getter(name="targetAttributeName")
+    def target_attribute_name(self) -> _builtins.str:
+        """
+        Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.
+        """
+        return pulumi.get(self, "target_attribute_name")
+
+
+@pulumi.output_type
+class GetIdentityProviderOauthClaimsPropagationConfigResult(dict):
+    def __init__(__self__, *,
+                 claim_rules: Sequence['outputs.GetIdentityProviderOauthClaimsPropagationConfigClaimRuleResult'],
+                 mode: _builtins.str):
+        """
+        :param Sequence['GetIdentityProviderOauthClaimsPropagationConfigClaimRuleArgs'] claim_rules: Custom claim rules used in CUSTOM mode.
+        :param _builtins.str mode: Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+        """
+        pulumi.set(__self__, "claim_rules", claim_rules)
+        pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter(name="claimRules")
+    def claim_rules(self) -> Sequence['outputs.GetIdentityProviderOauthClaimsPropagationConfigClaimRuleResult']:
+        """
+        Custom claim rules used in CUSTOM mode.
+        """
+        return pulumi.get(self, "claim_rules")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> _builtins.str:
+        """
+        Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+        """
+        return pulumi.get(self, "mode")
+
+
+@pulumi.output_type
+class GetIdentityProviderOauthClaimsPropagationConfigClaimRuleResult(dict):
+    def __init__(__self__, *,
+                 claim_type: _builtins.str,
+                 required: _builtins.bool,
+                 source_claim_path: _builtins.str,
+                 target_claim: _builtins.str):
+        """
+        :param _builtins.str claim_type: Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.
+        :param _builtins.bool required: Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.
+        :param _builtins.str source_claim_path: JSON path for extracting claim fields from upstream data.
+        :param _builtins.str target_claim: Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.
+        """
+        pulumi.set(__self__, "claim_type", claim_type)
+        pulumi.set(__self__, "required", required)
+        pulumi.set(__self__, "source_claim_path", source_claim_path)
+        pulumi.set(__self__, "target_claim", target_claim)
+
+    @_builtins.property
+    @pulumi.getter(name="claimType")
+    def claim_type(self) -> _builtins.str:
+        """
+        Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.
+        """
+        return pulumi.get(self, "claim_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> _builtins.bool:
+        """
+        Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.
+        """
+        return pulumi.get(self, "required")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceClaimPath")
+    def source_claim_path(self) -> _builtins.str:
+        """
+        JSON path for extracting claim fields from upstream data.
+        """
+        return pulumi.get(self, "source_claim_path")
+
+    @_builtins.property
+    @pulumi.getter(name="targetClaim")
+    def target_claim(self) -> _builtins.str:
+        """
+        Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.
+        """
+        return pulumi.get(self, "target_claim")
+
+
+@pulumi.output_type
+class GetIdentityProviderOauthExtraProviderConfigurationResult(dict):
+    def __init__(__self__, *,
+                 ding_ding_extra_provider_configuration: 'outputs.GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationResult'):
+        """
+        :param 'GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs' ding_ding_extra_provider_configuration: DingTalk identity provider extended configuration.
+        """
+        pulumi.set(__self__, "ding_ding_extra_provider_configuration", ding_ding_extra_provider_configuration)
+
+    @_builtins.property
+    @pulumi.getter(name="dingDingExtraProviderConfiguration")
+    def ding_ding_extra_provider_configuration(self) -> 'outputs.GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationResult':
+        """
+        DingTalk identity provider extended configuration.
+        """
+        return pulumi.get(self, "ding_ding_extra_provider_configuration")
+
+
+@pulumi.output_type
+class GetIdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationResult(dict):
+    def __init__(__self__, *,
+                 agent_id: _builtins.str):
+        """
+        :param _builtins.str agent_id: Application AgentId used to synchronize DingTalk application's visible scope.
+        """
+        pulumi.set(__self__, "agent_id", agent_id)
+
+    @_builtins.property
+    @pulumi.getter(name="agentId")
+    def agent_id(self) -> _builtins.str:
+        """
+        Application AgentId used to synchronize DingTalk application's visible scope.
+        """
+        return pulumi.get(self, "agent_id")
+
+
+@pulumi.output_type
+class GetIdentityProviderOauthPassvaultOauth2CredentialProviderOptionsResult(dict):
+    def __init__(__self__, *,
+                 create_passvault_oauth2_credential_provider: _builtins.bool,
+                 workload_pool_name: _builtins.str):
+        """
+        :param _builtins.bool create_passvault_oauth2_credential_provider: Create a Passvault OAuth2 credential provider for this connection.
+        :param _builtins.str workload_pool_name: Workload pool name used when creating the credential provider.
+        """
+        pulumi.set(__self__, "create_passvault_oauth2_credential_provider", create_passvault_oauth2_credential_provider)
+        pulumi.set(__self__, "workload_pool_name", workload_pool_name)
+
+    @_builtins.property
+    @pulumi.getter(name="createPassvaultOauth2CredentialProvider")
+    def create_passvault_oauth2_credential_provider(self) -> _builtins.bool:
+        """
+        Create a Passvault OAuth2 credential provider for this connection.
+        """
+        return pulumi.get(self, "create_passvault_oauth2_credential_provider")
+
+    @_builtins.property
+    @pulumi.getter(name="workloadPoolName")
+    def workload_pool_name(self) -> _builtins.str:
+        """
+        Workload pool name used when creating the credential provider.
+        """
+        return pulumi.get(self, "workload_pool_name")
+
+
+@pulumi.output_type
+class GetIdentityProviderOauthProviderOptionsResult(dict):
+    def __init__(__self__, *,
+                 auto_linking: _builtins.str,
+                 is_auto_creation: _builtins.bool,
+                 is_auto_update: _builtins.bool,
+                 is_creation_allowed: _builtins.bool,
+                 is_linking_allowed: _builtins.bool,
+                 user_linking_prompt_enabled: _builtins.bool):
+        """
+        :param _builtins.str auto_linking: Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+        :param _builtins.bool is_auto_creation: Automatically create a user pool account when the user logs in for the first time via this identity provider.
+        :param _builtins.bool is_auto_update: Automatically update user pool account attributes using information returned by the upstream identity provider.
+        :param _builtins.bool is_creation_allowed: Allow users to create a user pool account when logging in or registering for the first time.
+        :param _builtins.bool is_linking_allowed: Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+        :param _builtins.bool user_linking_prompt_enabled: Show account linking prompt to users.
+        """
+        pulumi.set(__self__, "auto_linking", auto_linking)
+        pulumi.set(__self__, "is_auto_creation", is_auto_creation)
+        pulumi.set(__self__, "is_auto_update", is_auto_update)
+        pulumi.set(__self__, "is_creation_allowed", is_creation_allowed)
+        pulumi.set(__self__, "is_linking_allowed", is_linking_allowed)
+        pulumi.set(__self__, "user_linking_prompt_enabled", user_linking_prompt_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="autoLinking")
+    def auto_linking(self) -> _builtins.str:
+        """
+        Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+        """
+        return pulumi.get(self, "auto_linking")
+
+    @_builtins.property
+    @pulumi.getter(name="isAutoCreation")
+    def is_auto_creation(self) -> _builtins.bool:
+        """
+        Automatically create a user pool account when the user logs in for the first time via this identity provider.
+        """
+        return pulumi.get(self, "is_auto_creation")
+
+    @_builtins.property
+    @pulumi.getter(name="isAutoUpdate")
+    def is_auto_update(self) -> _builtins.bool:
+        """
+        Automatically update user pool account attributes using information returned by the upstream identity provider.
+        """
+        return pulumi.get(self, "is_auto_update")
+
+    @_builtins.property
+    @pulumi.getter(name="isCreationAllowed")
+    def is_creation_allowed(self) -> _builtins.bool:
+        """
+        Allow users to create a user pool account when logging in or registering for the first time.
+        """
+        return pulumi.get(self, "is_creation_allowed")
+
+    @_builtins.property
+    @pulumi.getter(name="isLinkingAllowed")
+    def is_linking_allowed(self) -> _builtins.bool:
+        """
+        Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+        """
+        return pulumi.get(self, "is_linking_allowed")
+
+    @_builtins.property
+    @pulumi.getter(name="userLinkingPromptEnabled")
+    def user_linking_prompt_enabled(self) -> _builtins.bool:
+        """
+        Show account linking prompt to users.
+        """
+        return pulumi.get(self, "user_linking_prompt_enabled")
 
 
 @pulumi.output_type
@@ -1899,6 +3103,101 @@ class GetPermissionNamespaceTagResult(dict):
         Tag Value
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetPolicyDefinitionResult(dict):
+    def __init__(__self__, *,
+                 condition: _builtins.str,
+                 condition_info: _builtins.str,
+                 effect: _builtins.str,
+                 operation: _builtins.str,
+                 principal: _builtins.str,
+                 principal_info: _builtins.str,
+                 resource: _builtins.str,
+                 resource_info: _builtins.str):
+        """
+        :param _builtins.str condition: Conditions for the permission policy
+        :param _builtins.str condition_info: Additional information about the conditions
+        :param _builtins.str effect: Permission operation effect
+        :param _builtins.str operation: Operation type of the permission policy
+        :param _builtins.str principal: Authorization policy subject
+        :param _builtins.str principal_info: Additional information about the subject
+        :param _builtins.str resource: Object of the permission policy
+        :param _builtins.str resource_info: Additional information about the object
+        """
+        pulumi.set(__self__, "condition", condition)
+        pulumi.set(__self__, "condition_info", condition_info)
+        pulumi.set(__self__, "effect", effect)
+        pulumi.set(__self__, "operation", operation)
+        pulumi.set(__self__, "principal", principal)
+        pulumi.set(__self__, "principal_info", principal_info)
+        pulumi.set(__self__, "resource", resource)
+        pulumi.set(__self__, "resource_info", resource_info)
+
+    @_builtins.property
+    @pulumi.getter
+    def condition(self) -> _builtins.str:
+        """
+        Conditions for the permission policy
+        """
+        return pulumi.get(self, "condition")
+
+    @_builtins.property
+    @pulumi.getter(name="conditionInfo")
+    def condition_info(self) -> _builtins.str:
+        """
+        Additional information about the conditions
+        """
+        return pulumi.get(self, "condition_info")
+
+    @_builtins.property
+    @pulumi.getter
+    def effect(self) -> _builtins.str:
+        """
+        Permission operation effect
+        """
+        return pulumi.get(self, "effect")
+
+    @_builtins.property
+    @pulumi.getter
+    def operation(self) -> _builtins.str:
+        """
+        Operation type of the permission policy
+        """
+        return pulumi.get(self, "operation")
+
+    @_builtins.property
+    @pulumi.getter
+    def principal(self) -> _builtins.str:
+        """
+        Authorization policy subject
+        """
+        return pulumi.get(self, "principal")
+
+    @_builtins.property
+    @pulumi.getter(name="principalInfo")
+    def principal_info(self) -> _builtins.str:
+        """
+        Additional information about the subject
+        """
+        return pulumi.get(self, "principal_info")
+
+    @_builtins.property
+    @pulumi.getter
+    def resource(self) -> _builtins.str:
+        """
+        Object of the permission policy
+        """
+        return pulumi.get(self, "resource")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceInfo")
+    def resource_info(self) -> _builtins.str:
+        """
+        Additional information about the object
+        """
+        return pulumi.get(self, "resource_info")
 
 
 @pulumi.output_type
@@ -2347,6 +3646,159 @@ class GetServiceTagResult(dict):
 
 
 @pulumi.output_type
+class GetUserCustomAttributeResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str name: Name of the custom attribute | Name of the custom attribute
+        :param _builtins.str value: Value of the custom attribute | Value of the custom attribute
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the custom attribute | Name of the custom attribute
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value of the custom attribute | Value of the custom attribute
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetUserCustomAttributesToUpsertResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str name: Custom attribute name | Name of the custom attribute
+        :param _builtins.str value: Custom attribute value | Custom attribute value
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Custom attribute name | Name of the custom attribute
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Custom attribute value | Custom attribute value
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetUserExternalIdentityResult(dict):
+    def __init__(__self__, *,
+                 connection_type: _builtins.str,
+                 connection_uid: _builtins.str,
+                 external_provider_user_identifier: _builtins.str,
+                 external_provider_user_metadata: _builtins.str,
+                 last_login_at: _builtins.str,
+                 link_source: _builtins.str,
+                 provider: _builtins.str,
+                 updated_at: _builtins.str):
+        """
+        :param _builtins.str connection_type: Connection type | Connection type
+        :param _builtins.str connection_uid: Unique identifier of the connection | Unique identifier of the connection
+        :param _builtins.str external_provider_user_identifier: External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub
+        :param _builtins.str external_provider_user_metadata: Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information
+        :param _builtins.str last_login_at: Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)
+        :param _builtins.str link_source: Link source   - admin/user | Link source   - admin/user
+        :param _builtins.str provider: Provider | Provider
+        :param _builtins.str updated_at: External identity update time | External identity update time
+        """
+        pulumi.set(__self__, "connection_type", connection_type)
+        pulumi.set(__self__, "connection_uid", connection_uid)
+        pulumi.set(__self__, "external_provider_user_identifier", external_provider_user_identifier)
+        pulumi.set(__self__, "external_provider_user_metadata", external_provider_user_metadata)
+        pulumi.set(__self__, "last_login_at", last_login_at)
+        pulumi.set(__self__, "link_source", link_source)
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionType")
+    def connection_type(self) -> _builtins.str:
+        """
+        Connection type | Connection type
+        """
+        return pulumi.get(self, "connection_type")
+
+    @_builtins.property
+    @pulumi.getter(name="connectionUid")
+    def connection_uid(self) -> _builtins.str:
+        """
+        Unique identifier of the connection | Unique identifier of the connection
+        """
+        return pulumi.get(self, "connection_uid")
+
+    @_builtins.property
+    @pulumi.getter(name="externalProviderUserIdentifier")
+    def external_provider_user_identifier(self) -> _builtins.str:
+        """
+        External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub
+        """
+        return pulumi.get(self, "external_provider_user_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="externalProviderUserMetadata")
+    def external_provider_user_metadata(self) -> _builtins.str:
+        """
+        Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information
+        """
+        return pulumi.get(self, "external_provider_user_metadata")
+
+    @_builtins.property
+    @pulumi.getter(name="lastLoginAt")
+    def last_login_at(self) -> _builtins.str:
+        """
+        Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)
+        """
+        return pulumi.get(self, "last_login_at")
+
+    @_builtins.property
+    @pulumi.getter(name="linkSource")
+    def link_source(self) -> _builtins.str:
+        """
+        Link source   - admin/user | Link source   - admin/user
+        """
+        return pulumi.get(self, "link_source")
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        """
+        Provider | Provider
+        """
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        External identity update time | External identity update time
+        """
+        return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
 class GetUserPoolBrandResult(dict):
     def __init__(__self__, *,
                  logo_uri: _builtins.str,
@@ -2376,6 +3828,86 @@ class GetUserPoolBrandResult(dict):
 
 
 @pulumi.output_type
+class GetUserPoolClientIdTokenResult(dict):
+    def __init__(__self__, *,
+                 lifetime_seconds: _builtins.int):
+        """
+        :param _builtins.int lifetime_seconds: LifetimeSeconds field.
+        """
+        pulumi.set(__self__, "lifetime_seconds", lifetime_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="lifetimeSeconds")
+    def lifetime_seconds(self) -> _builtins.int:
+        """
+        LifetimeSeconds field.
+        """
+        return pulumi.get(self, "lifetime_seconds")
+
+
+@pulumi.output_type
+class GetUserPoolClientRefreshTokenResult(dict):
+    def __init__(__self__, *,
+                 combined_lifetime_seconds: _builtins.int,
+                 has_combined_lifetime: _builtins.bool,
+                 has_idle_lifetime: _builtins.bool,
+                 idle_lifetime_seconds: _builtins.int,
+                 rotation: _builtins.bool):
+        """
+        :param _builtins.int combined_lifetime_seconds: CombinedLifetimeSeconds
+        :param _builtins.bool has_combined_lifetime: HasCombinedLifetime
+        :param _builtins.bool has_idle_lifetime: HasIdleLifetime
+        :param _builtins.int idle_lifetime_seconds: IdleLifetimeSeconds field.
+        :param _builtins.bool rotation: Rotation
+        """
+        pulumi.set(__self__, "combined_lifetime_seconds", combined_lifetime_seconds)
+        pulumi.set(__self__, "has_combined_lifetime", has_combined_lifetime)
+        pulumi.set(__self__, "has_idle_lifetime", has_idle_lifetime)
+        pulumi.set(__self__, "idle_lifetime_seconds", idle_lifetime_seconds)
+        pulumi.set(__self__, "rotation", rotation)
+
+    @_builtins.property
+    @pulumi.getter(name="combinedLifetimeSeconds")
+    def combined_lifetime_seconds(self) -> _builtins.int:
+        """
+        CombinedLifetimeSeconds
+        """
+        return pulumi.get(self, "combined_lifetime_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="hasCombinedLifetime")
+    def has_combined_lifetime(self) -> _builtins.bool:
+        """
+        HasCombinedLifetime
+        """
+        return pulumi.get(self, "has_combined_lifetime")
+
+    @_builtins.property
+    @pulumi.getter(name="hasIdleLifetime")
+    def has_idle_lifetime(self) -> _builtins.bool:
+        """
+        HasIdleLifetime
+        """
+        return pulumi.get(self, "has_idle_lifetime")
+
+    @_builtins.property
+    @pulumi.getter(name="idleLifetimeSeconds")
+    def idle_lifetime_seconds(self) -> _builtins.int:
+        """
+        IdleLifetimeSeconds field.
+        """
+        return pulumi.get(self, "idle_lifetime_seconds")
+
+    @_builtins.property
+    @pulumi.getter
+    def rotation(self) -> _builtins.bool:
+        """
+        Rotation
+        """
+        return pulumi.get(self, "rotation")
+
+
+@pulumi.output_type
 class GetUserPoolTagResult(dict):
     def __init__(__self__, *,
                  key: _builtins.str,
@@ -2402,6 +3934,35 @@ class GetUserPoolTagResult(dict):
         Tag value
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetWorkloadIdentityMetaDataResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str key: Metadata key.
+        :param Sequence[_builtins.str] values: The list of values corresponding to this key.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Metadata key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        The list of values corresponding to this key.
+        """
+        return pulumi.get(self, "values")
 
 
 @pulumi.output_type

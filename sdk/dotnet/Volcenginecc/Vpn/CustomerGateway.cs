@@ -25,12 +25,8 @@ namespace Volcengine.Pulumi.Volcenginecc.Vpn
     /// {
     ///     var vpncustomergatewayDemo = new Volcenginecc.Vpn.CustomerGateway("vpncustomergatewayDemo", new()
     ///     {
+    ///         IpAddress = "192.0.2.10",
     ///         Asn = 64513,
-    ///         CustomerGatewayName = "ccapi-test",
-    ///         Description = "testdesc",
-    ///         IpAddress = "115.***.151.5",
-    ///         IpVersion = "ipv4",
-    ///         ProjectName = "default",
     ///     });
     /// 
     /// });

@@ -33,6 +33,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &KeyScanJob{}
 	case "volcenginecc:redis/parameterGroup:ParameterGroup":
 		r = &ParameterGroup{}
+	case "volcenginecc:redis/ssl:Ssl":
+		r = &Ssl{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -74,6 +76,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"volcenginecc",
 		"redis/parameterGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"volcenginecc",
+		"redis/ssl",
 		&module{version},
 	)
 }

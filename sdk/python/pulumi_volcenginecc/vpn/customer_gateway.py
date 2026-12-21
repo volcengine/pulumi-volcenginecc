@@ -383,12 +383,8 @@ class CustomerGateway(pulumi.CustomResource):
         import pulumi_volcenginecc as volcenginecc
 
         vpncustomergateway_demo = volcenginecc.vpn.CustomerGateway("vpncustomergatewayDemo",
-            asn=64513,
-            customer_gateway_name="ccapi-test",
-            description="testdesc",
-            ip_address="115.***.151.5",
-            ip_version="ipv4",
-            project_name="default")
+            ip_address="192.0.2.10",
+            asn=64513)
         ```
 
         ## Import
@@ -425,12 +421,8 @@ class CustomerGateway(pulumi.CustomResource):
         import pulumi_volcenginecc as volcenginecc
 
         vpncustomergateway_demo = volcenginecc.vpn.CustomerGateway("vpncustomergatewayDemo",
-            asn=64513,
-            customer_gateway_name="ccapi-test",
-            description="testdesc",
-            ip_address="115.***.151.5",
-            ip_version="ipv4",
-            project_name="default")
+            ip_address="192.0.2.10",
+            asn=64513)
         ```
 
         ## Import

@@ -16,40 +16,15 @@ import * as utilities from "../utilities";
  * import * as volcenginecc from "@volcengine/pulumi-volcenginecc";
  *
  * const vpnVpnConnectionDemo = new volcenginecc.vpn.VpnConnection("VpnVpnConnectionDemo", {
- *     vpnConnectionName: "terraform-test",
- *     description: "IPsec-test",
- *     vpnGatewayId: "vgw-3nqn2s36hu1a89xxxxxxx",
- *     projectName: "default",
- *     logEnabled: true,
- *     localSubnets: ["0.0.0.0/2"],
- *     remoteSubnets: ["0.0.0.0/2"],
- *     customerGatewayId: "cgw-vzzoltnuu41s865ykxxxxxx",
- *     negotiateInstantly: false,
- *     ikeConfig: {
- *         psk: "88888888",
- *         version: "ikev1",
- *         mode: "aggressive",
- *         auth_alg: "sha1",
- *         enc_alg: "aes",
- *         dh_group: "group2",
- *         lifetime: 86400,
- *         local_id: "0.0.0.0",
- *         remote_id: "0.0.0.0",
- *     },
- *     ipsecConfig: {
- *         auth_alg: "sha1",
- *         dh_group: "group2",
- *         enc_alg: "aes",
- *         lifetime: 86400,
- *     },
+ *     vpnGatewayId: "vgw-example",
+ *     customerGatewayId: "cgw-example",
+ *     localSubnets: ["0.0.0.0/0"],
+ *     remoteSubnets: ["0.0.0.0/0"],
  *     bgpInfo: {
  *         enable_bgp: true,
- *         tunnel_cidr: "169.xxx.30.40/30",
- *         local_bgp_ip: "169.xxx.30.41",
+ *         tunnel_cidr: "169.254.100.0/30",
+ *         local_bgp_ip: "169.254.100.1",
  *     },
- *     attachType: "VpnGateway",
- *     natTraversal: true,
- *     dpdAction: "restart",
  * });
  * ```
  *

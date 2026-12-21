@@ -16,12 +16,8 @@ import * as utilities from "../utilities";
  * import * as volcenginecc from "@volcengine/pulumi-volcenginecc";
  *
  * const vpncustomergatewayDemo = new volcenginecc.vpn.CustomerGateway("vpncustomergatewayDemo", {
+ *     ipAddress: "192.0.2.10",
  *     asn: 64513,
- *     customerGatewayName: "ccapi-test",
- *     description: "testdesc",
- *     ipAddress: "115.***.151.5",
- *     ipVersion: "ipv4",
- *     projectName: "default",
  * });
  * ```
  *

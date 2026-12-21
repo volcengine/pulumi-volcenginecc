@@ -38,7 +38,6 @@ import javax.annotation.Nullable;
  * import com.volcengine.volcenginecc.certificateservice.ChildCertInstance;
  * import com.volcengine.volcenginecc.certificateservice.ChildCertInstanceArgs;
  * import com.pulumi.volcenginecc.certificateservice.inputs.ChildCertInstanceImportCertificateInfoArgs;
- * import com.pulumi.volcenginecc.certificateservice.inputs.ChildCertInstanceTagArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -53,23 +52,15 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var primaryCertificateserviceChildcertinstanceCase3 = new ChildCertInstance("primaryCertificateserviceChildcertinstanceCase3", ChildCertInstanceArgs.builder()
- *             .tag("dx-cert-2")
- *             .projectName("default")
- *             .repeatable(true)
- *             .noVerifyAndFixChain(false)
  *             .importCertificateInfo(ChildCertInstanceImportCertificateInfoArgs.builder()
  *                 .certificate_chain("""
  * -----BEGIN CERTIFICATE-----
- * MIID0EXAMPLECERTIFICATECONTENT
+ * DEMO_CERTIFICATE_CHAIN
  * -----END CERTIFICATE-----                """)
  *                 .private_key("""
- * -----BEGIN RSA PRIVATE KEY-----
- * MIIEoEXAMPLEPRIVATEKEYCONTENT
- * -----END RSA PRIVATE KEY-----                """)
- *                 .build())
- *             .tags(ChildCertInstanceTagArgs.builder()
- *                 .key("aaa")
- *                 .value("111")
+ * -----BEGIN PRIVATE KEY-----
+ * DEMO_PRIVATE_KEY
+ * -----END PRIVATE KEY-----                """)
  *                 .build())
  *             .build());
  * 

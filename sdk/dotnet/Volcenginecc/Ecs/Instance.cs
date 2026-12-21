@@ -25,67 +25,25 @@ namespace Volcengine.Pulumi.Volcenginecc.Ecs
     /// {
     ///     var ecsInstanceDemo = new Volcenginecc.Ecs.Instance("EcsInstanceDemo", new()
     ///     {
-    ///         Password = "**********",
-    ///         InstanceChargeType = "PostPaid",
     ///         InstanceName = "EcsInstanceDemo",
-    ///         SpotStrategy = "NoSpot",
-    ///         Hostname = "EcsInstanceDemo",
-    ///         Description = "EcsInstanceDemo Description",
-    ///         ProjectName = "default",
     ///         InstanceType = "ecs.g4i.large",
-    ///         DeletionProtection = false,
     ///         ZoneId = "cn-beijing-a",
-    ///         DeploymentSetId = "dps-ydzccfzqjoaa98kxxxxx",
-    ///         DeploymentSetGroupNumber = 1,
     ///         Image = new Volcenginecc.Ecs.Inputs.InstanceImageArgs
     ///         {
-    ///             Image_id = "image-aagd56zrw2jtdroxxxxx",
-    ///         },
-    ///         VpcId = "vpc-rrco37ovjq4gv0x58zxxxxx",
-    ///         EipAddress = new Volcenginecc.Ecs.Inputs.InstanceEipAddressArgs
-    ///         {
-    ///             Charge_type = "PayByTraffic",
-    ///             Bandwidth_mbps = 5,
-    ///             Isp = "BGP",
-    ///             Release_with_instance = false,
-    ///             Bandwidth_package_id = "",
+    ///             Image_id = "image-example",
     ///         },
     ///         PrimaryNetworkInterface = new Volcenginecc.Ecs.Inputs.InstancePrimaryNetworkInterfaceArgs
     ///         {
+    ///             Subnet_id = "subnet-example",
     ///             Security_group_ids = new[]
     ///             {
-    ///                 "sg-1v9zvjkmx14w51j8e73xxxxx",
+    ///                 "sg-example",
     ///             },
-    ///             Subnet_id = "subnet-rrwqhg3qzxfkv0x57gxxxxx",
-    ///             Ipv_6_address_count = 1,
-    ///         },
-    ///         SecondaryNetworkInterfaces = new[]
-    ///         {
-    ///             new Volcenginecc.Ecs.Inputs.InstanceSecondaryNetworkInterfaceArgs
-    ///             {
-    ///                 Security_group_ids = new[]
-    ///                 {
-    ///                     "sg-1v9zvjkmx14w51j8e73xxxxx",
-    ///                 },
-    ///                 Subnet_id = "subnet-rrwqhg3qzxfkv0x57gxxxxx",
-    ///             },
-    ///         },
-    ///         Placement = new Volcenginecc.Ecs.Inputs.InstancePlacementArgs
-    ///         {
-    ///             Affinity = "Default",
-    ///             Dedicated_host_cluster_id = "",
-    ///             Tenancy = "Default",
-    ///             Dedicated_host_id = "",
     ///         },
     ///         SystemVolume = new Volcenginecc.Ecs.Inputs.InstanceSystemVolumeArgs
     ///         {
-    ///             Size = 50,
-    ///             Delete_with_instance = true,
     ///             Volume_type = "ESSD_FlexPL",
-    ///         },
-    ///         CpuOptions = new Volcenginecc.Ecs.Inputs.InstanceCpuOptionsArgs
-    ///         {
-    ///             Topology_type = "DiscreteCoreToHTMapping",
+    ///             Size = 40,
     ///         },
     ///     });
     /// 

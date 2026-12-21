@@ -25,26 +25,14 @@ namespace Volcengine.Pulumi.Volcenginecc.Certificateservice
     /// {
     ///     var primaryCertificateserviceChildcertinstanceCase3 = new Volcenginecc.Certificateservice.ChildCertInstance("primary_certificateservice_childcertinstance_case_3", new()
     ///     {
-    ///         Tag = "dx-cert-2",
-    ///         ProjectName = "default",
-    ///         Repeatable = true,
-    ///         NoVerifyAndFixChain = false,
     ///         ImportCertificateInfo = new Volcenginecc.Certificateservice.Inputs.ChildCertInstanceImportCertificateInfoArgs
     ///         {
     ///             Certificate_chain = @"-----BEGIN CERTIFICATE-----
-    /// MIID0EXAMPLECERTIFICATECONTENT
+    /// DEMO_CERTIFICATE_CHAIN
     /// -----END CERTIFICATE-----",
-    ///             Private_key = @"-----BEGIN RSA PRIVATE KEY-----
-    /// MIIEoEXAMPLEPRIVATEKEYCONTENT
-    /// -----END RSA PRIVATE KEY-----",
-    ///         },
-    ///         Tags = new[]
-    ///         {
-    ///             new Volcenginecc.Certificateservice.Inputs.ChildCertInstanceTagArgs
-    ///             {
-    ///                 Key = "aaa",
-    ///                 Value = "111",
-    ///             },
+    ///             Private_key = @"-----BEGIN PRIVATE KEY-----
+    /// DEMO_PRIVATE_KEY
+    /// -----END PRIVATE KEY-----",
     ///         },
     ///     });
     /// 

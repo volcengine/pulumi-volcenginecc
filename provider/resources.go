@@ -59,9 +59,23 @@ func Provider() tfbridge.ProviderInfo {
 		// for use in Pulumi programs
 		PluginDownloadURL: "github://api.github.com/volcengine",
 		MetadataInfo:      tfbridge.NewProviderMetadata(metadata),
-		Resources:         map[string]*tfbridge.ResourceInfo{},
-		GitHubHost:        "github.com",
-		GitHubOrg:         "volcengine",
+		Resources: map[string]*tfbridge.ResourceInfo{
+			"volcenginecc_agentkit_agent": {
+				Fields: map[string]*info.Schema{
+					"versions": {
+						Elem: &info.Schema{
+							Elem: &info.Schema{
+								Fields: map[string]*info.Schema{
+									"agent_version": {CSharpName: "AgentVersionValue"},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		GitHubHost: "github.com",
+		GitHubOrg:  "volcengine",
 		Config: map[string]*tfbridge.SchemaInfo{
 			"region": {
 				Default: &tfbridge.DefaultInfo{

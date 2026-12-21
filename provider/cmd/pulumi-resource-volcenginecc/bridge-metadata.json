@@ -1,6 +1,929 @@
 {
     "auto-aliasing": {
         "resources": {
+            "volcenginecc_agentkit_agent": {
+                "current": "volcenginecc:agentkit/agent:Agent",
+                "fields": {
+                    "knowledge_contexts": {
+                        "maxItemsOne": false
+                    },
+                    "mcp_servers": {
+                        "maxItemsOne": false
+                    },
+                    "skills": {
+                        "maxItemsOne": false
+                    },
+                    "tools": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "input_schema": {
+                                    "fields": {
+                                        "required": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "versions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "knowledge_contexts": {
+                                    "maxItemsOne": false
+                                },
+                                "mcp_servers": {
+                                    "maxItemsOne": false
+                                },
+                                "skills": {
+                                    "maxItemsOne": false
+                                },
+                                "tools": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "input_schema": {
+                                                "fields": {
+                                                    "required": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_api_key": {
+                "current": "volcenginecc:agentkit/apiKey:ApiKey"
+            },
+            "volcenginecc_agentkit_e2b_api_key": {
+                "current": "volcenginecc:agentkit/e2bApiKey:E2bApiKey"
+            },
+            "volcenginecc_agentkit_environment": {
+                "current": "volcenginecc:agentkit/environment:Environment",
+                "fields": {
+                    "config": {
+                        "fields": {
+                            "agent_kit": {
+                                "fields": {
+                                    "networking": {
+                                        "fields": {
+                                            "vpc_configuration": {
+                                                "fields": {
+                                                    "security_group_ids": {
+                                                        "maxItemsOne": false
+                                                    },
+                                                    "subnet_ids": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "networking": {
+                                "fields": {
+                                    "vpc_configuration": {
+                                        "fields": {
+                                            "security_group_ids": {
+                                                "maxItemsOne": false
+                                            },
+                                            "subnet_ids": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "packages": {
+                                "fields": {
+                                    "apt": {
+                                        "maxItemsOne": false
+                                    },
+                                    "cargo": {
+                                        "maxItemsOne": false
+                                    },
+                                    "gem": {
+                                        "maxItemsOne": false
+                                    },
+                                    "go": {
+                                        "maxItemsOne": false
+                                    },
+                                    "npm": {
+                                        "maxItemsOne": false
+                                    },
+                                    "pip": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            },
+                            "storage": {
+                                "fields": {
+                                    "efs_mount_configs": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_gateway": {
+                "current": "volcenginecc:agentkit/gateway:Gateway",
+                "fields": {
+                    "domains": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "private": {
+                                    "fields": {
+                                        "http": {
+                                            "maxItemsOne": false
+                                        },
+                                        "https": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "public": {
+                                    "fields": {
+                                        "http": {
+                                            "maxItemsOne": false
+                                        },
+                                        "https": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "gateway_types": {
+                        "maxItemsOne": false
+                    },
+                    "network_egress_bindings": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "subnets": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "space_subnet_ids": {
+                        "maxItemsOne": false
+                    },
+                    "space_subnets": {
+                        "maxItemsOne": false
+                    },
+                    "subnet_ids": {
+                        "maxItemsOne": false
+                    },
+                    "subnets": {
+                        "maxItemsOne": false
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "zone_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_gateway_consumer": {
+                "current": "volcenginecc:agentkit/gatewayConsumer:GatewayConsumer",
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_gateway_consumer_api_key": {
+                "current": "volcenginecc:agentkit/gatewayConsumerApiKey:GatewayConsumerApiKey"
+            },
+            "volcenginecc_agentkit_gateway_plugin_binding": {
+                "current": "volcenginecc:agentkit/gatewayPluginBinding:GatewayPluginBinding"
+            },
+            "volcenginecc_agentkit_knowledge_base": {
+                "current": "volcenginecc:agentkit/knowledgeBase:KnowledgeBase",
+                "fields": {
+                    "associated_runtimes": {
+                        "maxItemsOne": false
+                    },
+                    "connection_infos": {
+                        "maxItemsOne": false
+                    },
+                    "vpc_config": {
+                        "fields": {
+                            "subnet_ids": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_mcp_service": {
+                "current": "volcenginecc:agentkit/mcpService:McpService",
+                "fields": {
+                    "associated_mcp_toolsets": {
+                        "maxItemsOne": false
+                    },
+                    "backend_configuration": {
+                        "fields": {
+                            "custom_mcp_configuration": {
+                                "fields": {
+                                    "private_package": {
+                                        "fields": {
+                                            "envs": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    },
+                                    "zip_package": {
+                                        "fields": {
+                                            "envs": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "ecs_configuration": {
+                                "fields": {
+                                    "instances": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "inbound_authorizer_configuration": {
+                        "fields": {
+                            "authorizer": {
+                                "fields": {
+                                    "custom_jwt_authorizer": {
+                                        "fields": {
+                                            "allowed_clients": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    },
+                                    "key_auth": {
+                                        "fields": {
+                                            "api_keys": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "network_configuration": {
+                        "fields": {
+                            "vpc_configuration": {
+                                "fields": {
+                                    "security_group_ids": {
+                                        "maxItemsOne": false
+                                    },
+                                    "subnet_ids": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "network_configurations": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "vpc_configuration": {
+                                    "fields": {
+                                        "subnet_ids": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "outbound_authorizer_configuration": {
+                        "fields": {
+                            "authorizer": {
+                                "fields": {
+                                    "custom_jwt_authorizer": {
+                                        "fields": {
+                                            "allowed_clients": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    },
+                                    "key_auth": {
+                                        "fields": {
+                                            "api_keys": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_mcp_toolset": {
+                "current": "volcenginecc:agentkit/mcpToolset:McpToolset",
+                "fields": {
+                    "associated_runtimes": {
+                        "maxItemsOne": false
+                    },
+                    "authorizer_configuration": {
+                        "fields": {
+                            "authorizer": {
+                                "fields": {
+                                    "custom_jwt_authorizer": {
+                                        "fields": {
+                                            "allowed_clients": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    },
+                                    "key_auth": {
+                                        "fields": {
+                                            "api_keys": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "authorizer_configuration_list": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "authorizer": {
+                                    "fields": {
+                                        "custom_jwt_authorizer": {
+                                            "fields": {
+                                                "allowed_clients": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        },
+                                        "key_auth": {
+                                            "fields": {
+                                                "api_keys": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "mcp_service_tools": {
+                        "maxItemsOne": false
+                    },
+                    "mcp_services": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "mcp_tools": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "tags": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "network_configuration": {
+                        "fields": {
+                            "vpc_configuration": {
+                                "fields": {
+                                    "security_group_ids": {
+                                        "maxItemsOne": false
+                                    },
+                                    "subnet_ids": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "network_configurations": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "vpc_configuration": {
+                                    "fields": {
+                                        "security_group_ids": {
+                                            "maxItemsOne": false
+                                        },
+                                        "subnet_ids": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_memory_collection": {
+                "current": "volcenginecc:agentkit/memoryCollection:MemoryCollection",
+                "fields": {
+                    "associated_runtimes": {
+                        "maxItemsOne": false
+                    },
+                    "connection_infos": {
+                        "maxItemsOne": false
+                    },
+                    "long_term_configuration": {
+                        "fields": {
+                            "strategies": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "vpc_config": {
+                        "fields": {
+                            "subnet_ids": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_memory_store": {
+                "current": "volcenginecc:agentkit/memoryStore:MemoryStore"
+            },
+            "volcenginecc_agentkit_model_gateway": {
+                "current": "volcenginecc:agentkit/modelGateway:ModelGateway",
+                "fields": {
+                    "consumer": {
+                        "fields": {
+                            "rate_limit_config": {
+                                "fields": {
+                                    "rules": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            },
+                            "usage_limit_config": {
+                                "fields": {
+                                    "rules": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "provider_routes": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "custom_route_config": {
+                                    "fields": {
+                                        "routes": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "fallback_provider_models": {
+                                    "maxItemsOne": false
+                                },
+                                "protocols": {
+                                    "maxItemsOne": false
+                                },
+                                "provider_models": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "providers": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "credentials": {
+                                    "fields": {
+                                        "api_keys": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "custom_route_config": {
+                                    "fields": {
+                                        "routes": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "protocols": {
+                                    "maxItemsOne": false
+                                },
+                                "provider_models": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "metadata": {
+                                                "fields": {
+                                                    "apis": {
+                                                        "maxItemsOne": false
+                                                    },
+                                                    "input_modalities": {
+                                                        "maxItemsOne": false
+                                                    },
+                                                    "output_modalities": {
+                                                        "maxItemsOne": false
+                                                    },
+                                                    "peak_off_peak_credit": {
+                                                        "fields": {
+                                                            "peak_rules": {
+                                                                "maxItemsOne": false,
+                                                                "elem": {
+                                                                    "fields": {
+                                                                        "weekdays": {
+                                                                            "maxItemsOne": false
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "reasoning_effort": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
+                                            },
+                                            "rate_limit_config": {
+                                                "fields": {
+                                                    "rules": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_model_gateway_consumer_config": {
+                "current": "volcenginecc:agentkit/modelGatewayConsumerConfig:ModelGatewayConsumerConfig",
+                "fields": {
+                    "authz_config": {
+                        "fields": {
+                            "allowed_model_gateway_models": {
+                                "maxItemsOne": false
+                            },
+                            "provider_authz_configs": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "allowed_provider_models": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "rate_limit_config": {
+                        "fields": {
+                            "rules": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "usage_limit_config": {
+                        "fields": {
+                            "rules": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_model_gateway_provider": {
+                "current": "volcenginecc:agentkit/modelGatewayProvider:ModelGatewayProvider",
+                "fields": {
+                    "base_urls": {
+                        "maxItemsOne": false
+                    },
+                    "credentials": {
+                        "fields": {
+                            "api_keys": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "custom_route_config": {
+                        "fields": {
+                            "routes": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "fallback_provider_models": {
+                        "maxItemsOne": false
+                    },
+                    "protocols": {
+                        "maxItemsOne": false
+                    },
+                    "provider_models": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "metadata": {
+                                    "fields": {
+                                        "apis": {
+                                            "maxItemsOne": false
+                                        },
+                                        "input_modalities": {
+                                            "maxItemsOne": false
+                                        },
+                                        "output_modalities": {
+                                            "maxItemsOne": false
+                                        },
+                                        "peak_off_peak_credit": {
+                                            "fields": {
+                                                "peak_rules": {
+                                                    "maxItemsOne": false,
+                                                    "elem": {
+                                                        "fields": {
+                                                            "weekdays": {
+                                                                "maxItemsOne": false
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "reasoning_effort": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "rate_limit_config": {
+                                    "fields": {
+                                        "rules": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_runtime": {
+                "current": "volcenginecc:agentkit/runtime:Runtime",
+                "fields": {
+                    "authorizer_configuration": {
+                        "fields": {
+                            "custom_jwt_authorizer": {
+                                "fields": {
+                                    "allowed_clients": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "envs": {
+                        "maxItemsOne": false
+                    },
+                    "envs_read": {
+                        "maxItemsOne": false
+                    },
+                    "network_configuration": {
+                        "fields": {
+                            "vpc_configuration": {
+                                "fields": {
+                                    "subnet_ids": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "network_configurations": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "vpc_configuration": {
+                                    "fields": {
+                                        "security_group_ids": {
+                                            "maxItemsOne": false
+                                        },
+                                        "subnet_ids": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "runtime_instances": {
+                        "fields": {
+                            "instance_items": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "runtime_release_records": {
+                        "fields": {
+                            "items": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "runtime_version": {
+                        "fields": {
+                            "authorizer_configuration": {
+                                "fields": {
+                                    "custom_jwt_authorizer": {
+                                        "fields": {
+                                            "allowed_clients": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "envs": {
+                                "maxItemsOne": false
+                            },
+                            "linked_resources": {
+                                "maxItemsOne": false
+                            },
+                            "tags": {
+                                "maxItemsOne": false
+                            },
+                            "tos_mount_config": {
+                                "fields": {
+                                    "mount_points": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "tos_mount_config": {
+                        "fields": {
+                            "mount_points": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_session": {
+                "current": "volcenginecc:agentkit/session:Session",
+                "fields": {
+                    "efs_mount_configs": {
+                        "maxItemsOne": false
+                    },
+                    "envs": {
+                        "maxItemsOne": false
+                    },
+                    "metadata": {
+                        "maxItemsOne": false
+                    },
+                    "tos_mount_points": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_session_store": {
+                "current": "volcenginecc:agentkit/sessionStore:SessionStore",
+                "fields": {
+                    "associated_agents": {
+                        "maxItemsOne": false
+                    },
+                    "vpc_config": {
+                        "fields": {
+                            "subnet_ids": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_tool": {
+                "current": "volcenginecc:agentkit/tool:Tool",
+                "fields": {
+                    "associated_runtimes": {
+                        "maxItemsOne": false
+                    },
+                    "authorizer_configuration": {
+                        "fields": {
+                            "custom_jwt_authorizer": {
+                                "fields": {
+                                    "allowed_clients": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "envs": {
+                        "maxItemsOne": false
+                    },
+                    "network_configuration": {
+                        "fields": {
+                            "vpc_configuration": {
+                                "fields": {
+                                    "security_group_ids": {
+                                        "maxItemsOne": false
+                                    },
+                                    "subnet_ids": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "network_configurations": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "vpc_configuration": {
+                                    "fields": {
+                                        "security_group_ids": {
+                                            "maxItemsOne": false
+                                        },
+                                        "subnet_ids": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "tos_mount_config": {
+                        "fields": {
+                            "mount_points": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_workspace": {
+                "current": "volcenginecc:agentkit/workspace:Workspace"
+            },
+            "volcenginecc_agentkit_workspace_member": {
+                "current": "volcenginecc:agentkit/workspaceMember:WorkspaceMember",
+                "fields": {
+                    "effective_roles": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "volcenginecc_alb_acl": {
                 "current": "volcenginecc:alb/acl:Acl",
                 "fields": {
@@ -1688,6 +2611,59 @@
                     }
                 }
             },
+            "volcenginecc_cp_pipeline": {
+                "current": "volcenginecc:cp/pipeline:Pipeline",
+                "fields": {
+                    "caches": {
+                        "maxItemsOne": false
+                    },
+                    "notification": {
+                        "fields": {
+                            "email": {
+                                "fields": {
+                                    "targets": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            },
+                            "events": {
+                                "maxItemsOne": false
+                            },
+                            "sms": {
+                                "fields": {
+                                    "targets": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "parameters": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "option_values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "resources": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_cp_workspace": {
+                "current": "volcenginecc:cp/workspace:Workspace",
+                "fields": {
+                    "visible_user_groups": {
+                        "maxItemsOne": false
+                    },
+                    "visible_users": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "volcenginecc_cr_endpoint_acl_policy": {
                 "current": "volcenginecc:cr/endpointAclPolicy:EndpointAclPolicy"
             },
@@ -2729,6 +3705,24 @@
                     }
                 }
             },
+            "volcenginecc_id_identity_provider_oauth": {
+                "current": "volcenginecc:id/identityProviderOauth:IdentityProviderOauth",
+                "fields": {
+                    "attribute_mappings": {
+                        "maxItemsOne": false
+                    },
+                    "claims_propagation_config": {
+                        "fields": {
+                            "claim_rules": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "scopes_list": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "volcenginecc_id_oauth2_credential_provider": {
                 "current": "volcenginecc:id/oauth2CredentialProvider:Oauth2CredentialProvider",
                 "fields": {
@@ -2773,6 +3767,9 @@
                     }
                 }
             },
+            "volcenginecc_id_policy": {
+                "current": "volcenginecc:id/policy:Policy"
+            },
             "volcenginecc_id_service": {
                 "current": "volcenginecc:id/service:Service",
                 "fields": {
@@ -2805,6 +3802,26 @@
                     }
                 }
             },
+            "volcenginecc_id_user": {
+                "current": "volcenginecc:id/user:User",
+                "fields": {
+                    "custom_attributes": {
+                        "maxItemsOne": false
+                    },
+                    "custom_attributes_to_upsert": {
+                        "maxItemsOne": false
+                    },
+                    "department_uids": {
+                        "maxItemsOne": false
+                    },
+                    "external_identities": {
+                        "maxItemsOne": false
+                    },
+                    "group_uids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "volcenginecc_id_user_pool": {
                 "current": "volcenginecc:id/userPool:UserPool",
                 "fields": {
@@ -2816,6 +3833,41 @@
                     },
                     "tags": {
                         "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_id_user_pool_client": {
+                "current": "volcenginecc:id/userPoolClient:UserPoolClient",
+                "fields": {
+                    "allowed_callback_urls": {
+                        "maxItemsOne": false
+                    },
+                    "allowed_cors": {
+                        "maxItemsOne": false
+                    },
+                    "allowed_logout_urls": {
+                        "maxItemsOne": false
+                    },
+                    "allowed_web_origins": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_id_workload_identity": {
+                "current": "volcenginecc:id/workloadIdentity:WorkloadIdentity",
+                "fields": {
+                    "allowed_resource_oauth_2_return_urls": {
+                        "maxItemsOne": false
+                    },
+                    "meta_data": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -3665,6 +4717,9 @@
                         "maxItemsOne": false
                     }
                 }
+            },
+            "volcenginecc_redis_ssl": {
+                "current": "volcenginecc:redis/ssl:Ssl"
             },
             "volcenginecc_resourceshare_resource_share": {
                 "current": "volcenginecc:resourceshare/resourceShare:ResourceShare",
@@ -5695,6 +6750,1172 @@
             }
         },
         "datasources": {
+            "volcenginecc_agentkit_agent": {
+                "current": "volcenginecc:agentkit/getAgent:getAgent",
+                "fields": {
+                    "knowledge_contexts": {
+                        "maxItemsOne": false
+                    },
+                    "mcp_servers": {
+                        "maxItemsOne": false
+                    },
+                    "skills": {
+                        "maxItemsOne": false
+                    },
+                    "tools": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "input_schema": {
+                                    "fields": {
+                                        "required": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "versions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "knowledge_contexts": {
+                                    "maxItemsOne": false
+                                },
+                                "mcp_servers": {
+                                    "maxItemsOne": false
+                                },
+                                "skills": {
+                                    "maxItemsOne": false
+                                },
+                                "tools": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "input_schema": {
+                                                "fields": {
+                                                    "required": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_agents": {
+                "current": "volcenginecc:agentkit/getAgents:getAgents",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_api_key": {
+                "current": "volcenginecc:agentkit/getApiKey:getApiKey"
+            },
+            "volcenginecc_agentkit_api_keys": {
+                "current": "volcenginecc:agentkit/getApiKeys:getApiKeys",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_e2b_api_key": {
+                "current": "volcenginecc:agentkit/getE2bApiKey:getE2bApiKey"
+            },
+            "volcenginecc_agentkit_e2b_api_keys": {
+                "current": "volcenginecc:agentkit/getE2bApiKeys:getE2bApiKeys",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_environment": {
+                "current": "volcenginecc:agentkit/getEnvironment:getEnvironment",
+                "fields": {
+                    "config": {
+                        "fields": {
+                            "agent_kit": {
+                                "fields": {
+                                    "networking": {
+                                        "fields": {
+                                            "vpc_configuration": {
+                                                "fields": {
+                                                    "security_group_ids": {
+                                                        "maxItemsOne": false
+                                                    },
+                                                    "subnet_ids": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "networking": {
+                                "fields": {
+                                    "vpc_configuration": {
+                                        "fields": {
+                                            "security_group_ids": {
+                                                "maxItemsOne": false
+                                            },
+                                            "subnet_ids": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "packages": {
+                                "fields": {
+                                    "apt": {
+                                        "maxItemsOne": false
+                                    },
+                                    "cargo": {
+                                        "maxItemsOne": false
+                                    },
+                                    "gem": {
+                                        "maxItemsOne": false
+                                    },
+                                    "go": {
+                                        "maxItemsOne": false
+                                    },
+                                    "npm": {
+                                        "maxItemsOne": false
+                                    },
+                                    "pip": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            },
+                            "storage": {
+                                "fields": {
+                                    "efs_mount_configs": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_environments": {
+                "current": "volcenginecc:agentkit/getEnvironments:getEnvironments",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_gateway": {
+                "current": "volcenginecc:agentkit/getGateway:getGateway",
+                "fields": {
+                    "domains": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "private": {
+                                    "fields": {
+                                        "http": {
+                                            "maxItemsOne": false
+                                        },
+                                        "https": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "public": {
+                                    "fields": {
+                                        "http": {
+                                            "maxItemsOne": false
+                                        },
+                                        "https": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "gateway_types": {
+                        "maxItemsOne": false
+                    },
+                    "network_egress_bindings": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "subnets": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "space_subnet_ids": {
+                        "maxItemsOne": false
+                    },
+                    "space_subnets": {
+                        "maxItemsOne": false
+                    },
+                    "subnet_ids": {
+                        "maxItemsOne": false
+                    },
+                    "subnets": {
+                        "maxItemsOne": false
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "zone_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_gateway_consumer": {
+                "current": "volcenginecc:agentkit/getGatewayConsumer:getGatewayConsumer",
+                "fields": {
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_gateway_consumer_api_key": {
+                "current": "volcenginecc:agentkit/getGatewayConsumerApiKey:getGatewayConsumerApiKey"
+            },
+            "volcenginecc_agentkit_gateway_consumer_api_keys": {
+                "current": "volcenginecc:agentkit/getGatewayConsumerApiKeys:getGatewayConsumerApiKeys",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_gateway_consumers": {
+                "current": "volcenginecc:agentkit/getGatewayConsumers:getGatewayConsumers",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_gateway_plugin_binding": {
+                "current": "volcenginecc:agentkit/getGatewayPluginBinding:getGatewayPluginBinding"
+            },
+            "volcenginecc_agentkit_gateway_plugin_bindings": {
+                "current": "volcenginecc:agentkit/getGatewayPluginBindings:getGatewayPluginBindings",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_gateways": {
+                "current": "volcenginecc:agentkit/getGateways:getGateways",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_knowledge_base": {
+                "current": "volcenginecc:agentkit/getKnowledgeBase:getKnowledgeBase",
+                "fields": {
+                    "associated_runtimes": {
+                        "maxItemsOne": false
+                    },
+                    "connection_infos": {
+                        "maxItemsOne": false
+                    },
+                    "vpc_config": {
+                        "fields": {
+                            "subnet_ids": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_knowledge_bases": {
+                "current": "volcenginecc:agentkit/getKnowledgeBases:getKnowledgeBases",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_mcp_service": {
+                "current": "volcenginecc:agentkit/getMcpService:getMcpService",
+                "fields": {
+                    "associated_mcp_toolsets": {
+                        "maxItemsOne": false
+                    },
+                    "backend_configuration": {
+                        "fields": {
+                            "custom_mcp_configuration": {
+                                "fields": {
+                                    "private_package": {
+                                        "fields": {
+                                            "envs": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    },
+                                    "zip_package": {
+                                        "fields": {
+                                            "envs": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "ecs_configuration": {
+                                "fields": {
+                                    "instances": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "inbound_authorizer_configuration": {
+                        "fields": {
+                            "authorizer": {
+                                "fields": {
+                                    "custom_jwt_authorizer": {
+                                        "fields": {
+                                            "allowed_clients": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    },
+                                    "key_auth": {
+                                        "fields": {
+                                            "api_keys": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "network_configuration": {
+                        "fields": {
+                            "vpc_configuration": {
+                                "fields": {
+                                    "security_group_ids": {
+                                        "maxItemsOne": false
+                                    },
+                                    "subnet_ids": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "network_configurations": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "vpc_configuration": {
+                                    "fields": {
+                                        "subnet_ids": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "outbound_authorizer_configuration": {
+                        "fields": {
+                            "authorizer": {
+                                "fields": {
+                                    "custom_jwt_authorizer": {
+                                        "fields": {
+                                            "allowed_clients": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    },
+                                    "key_auth": {
+                                        "fields": {
+                                            "api_keys": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_mcp_services": {
+                "current": "volcenginecc:agentkit/getMcpServices:getMcpServices",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_mcp_toolset": {
+                "current": "volcenginecc:agentkit/getMcpToolset:getMcpToolset",
+                "fields": {
+                    "associated_runtimes": {
+                        "maxItemsOne": false
+                    },
+                    "authorizer_configuration": {
+                        "fields": {
+                            "authorizer": {
+                                "fields": {
+                                    "custom_jwt_authorizer": {
+                                        "fields": {
+                                            "allowed_clients": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    },
+                                    "key_auth": {
+                                        "fields": {
+                                            "api_keys": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "authorizer_configuration_list": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "authorizer": {
+                                    "fields": {
+                                        "custom_jwt_authorizer": {
+                                            "fields": {
+                                                "allowed_clients": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        },
+                                        "key_auth": {
+                                            "fields": {
+                                                "api_keys": {
+                                                    "maxItemsOne": false
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "mcp_service_tools": {
+                        "maxItemsOne": false
+                    },
+                    "mcp_services": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "inbound_authorizer_configuration": {
+                                    "fields": {
+                                        "authorizer": {
+                                            "fields": {
+                                                "custom_jwt_authorizer": {
+                                                    "fields": {
+                                                        "allowed_clients": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                },
+                                                "key_auth": {
+                                                    "fields": {
+                                                        "api_keys": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "inbound_authorizer_configuration_list": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "authorizer": {
+                                                "fields": {
+                                                    "custom_jwt_authorizer": {
+                                                        "fields": {
+                                                            "allowed_clients": {
+                                                                "maxItemsOne": false
+                                                            }
+                                                        }
+                                                    },
+                                                    "key_auth": {
+                                                        "fields": {
+                                                            "api_keys": {
+                                                                "maxItemsOne": false
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "mcp_tools": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "tags": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
+                                "network_configurations": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "vpc_configuration": {
+                                                "fields": {
+                                                    "security_group_ids": {
+                                                        "maxItemsOne": false
+                                                    },
+                                                    "subnet_ids": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "tags": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "network_configuration": {
+                        "fields": {
+                            "vpc_configuration": {
+                                "fields": {
+                                    "security_group_ids": {
+                                        "maxItemsOne": false
+                                    },
+                                    "subnet_ids": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "network_configurations": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "vpc_configuration": {
+                                    "fields": {
+                                        "security_group_ids": {
+                                            "maxItemsOne": false
+                                        },
+                                        "subnet_ids": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_mcp_toolsets": {
+                "current": "volcenginecc:agentkit/getMcpToolsets:getMcpToolsets",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_memory_collection": {
+                "current": "volcenginecc:agentkit/getMemoryCollection:getMemoryCollection",
+                "fields": {
+                    "associated_runtimes": {
+                        "maxItemsOne": false
+                    },
+                    "connection_infos": {
+                        "maxItemsOne": false
+                    },
+                    "long_term_configuration": {
+                        "fields": {
+                            "strategies": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "vpc_config": {
+                        "fields": {
+                            "subnet_ids": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_memory_collections": {
+                "current": "volcenginecc:agentkit/getMemoryCollections:getMemoryCollections",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_memory_store": {
+                "current": "volcenginecc:agentkit/getMemoryStore:getMemoryStore"
+            },
+            "volcenginecc_agentkit_memory_stores": {
+                "current": "volcenginecc:agentkit/getMemoryStores:getMemoryStores",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_model_gateway": {
+                "current": "volcenginecc:agentkit/getModelGateway:getModelGateway",
+                "fields": {
+                    "consumer": {
+                        "fields": {
+                            "rate_limit_config": {
+                                "fields": {
+                                    "rules": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            },
+                            "usage_limit_config": {
+                                "fields": {
+                                    "rules": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "provider_routes": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "custom_route_config": {
+                                    "fields": {
+                                        "routes": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "fallback_provider_models": {
+                                    "maxItemsOne": false
+                                },
+                                "protocols": {
+                                    "maxItemsOne": false
+                                },
+                                "provider_models": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "providers": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "credentials": {
+                                    "fields": {
+                                        "api_keys": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "custom_route_config": {
+                                    "fields": {
+                                        "routes": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "protocols": {
+                                    "maxItemsOne": false
+                                },
+                                "provider_models": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "metadata": {
+                                                "fields": {
+                                                    "apis": {
+                                                        "maxItemsOne": false
+                                                    },
+                                                    "input_modalities": {
+                                                        "maxItemsOne": false
+                                                    },
+                                                    "output_modalities": {
+                                                        "maxItemsOne": false
+                                                    },
+                                                    "peak_off_peak_credit": {
+                                                        "fields": {
+                                                            "peak_rules": {
+                                                                "maxItemsOne": false,
+                                                                "elem": {
+                                                                    "fields": {
+                                                                        "weekdays": {
+                                                                            "maxItemsOne": false
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "reasoning_effort": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
+                                            },
+                                            "rate_limit_config": {
+                                                "fields": {
+                                                    "rules": {
+                                                        "maxItemsOne": false
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_model_gateway_consumer_config": {
+                "current": "volcenginecc:agentkit/getModelGatewayConsumerConfig:getModelGatewayConsumerConfig",
+                "fields": {
+                    "authz_config": {
+                        "fields": {
+                            "allowed_model_gateway_models": {
+                                "maxItemsOne": false
+                            },
+                            "provider_authz_configs": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "allowed_provider_models": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "rate_limit_config": {
+                        "fields": {
+                            "rules": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "usage_limit_config": {
+                        "fields": {
+                            "rules": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_model_gateway_consumer_configs": {
+                "current": "volcenginecc:agentkit/getModelGatewayConsumerConfigs:getModelGatewayConsumerConfigs",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_model_gateway_provider": {
+                "current": "volcenginecc:agentkit/getModelGatewayProvider:getModelGatewayProvider",
+                "fields": {
+                    "base_urls": {
+                        "maxItemsOne": false
+                    },
+                    "credentials": {
+                        "fields": {
+                            "api_keys": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "custom_route_config": {
+                        "fields": {
+                            "routes": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "fallback_provider_models": {
+                        "maxItemsOne": false
+                    },
+                    "protocols": {
+                        "maxItemsOne": false
+                    },
+                    "provider_models": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "metadata": {
+                                    "fields": {
+                                        "apis": {
+                                            "maxItemsOne": false
+                                        },
+                                        "input_modalities": {
+                                            "maxItemsOne": false
+                                        },
+                                        "output_modalities": {
+                                            "maxItemsOne": false
+                                        },
+                                        "peak_off_peak_credit": {
+                                            "fields": {
+                                                "peak_rules": {
+                                                    "maxItemsOne": false,
+                                                    "elem": {
+                                                        "fields": {
+                                                            "weekdays": {
+                                                                "maxItemsOne": false
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "reasoning_effort": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "rate_limit_config": {
+                                    "fields": {
+                                        "rules": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_model_gateway_providers": {
+                "current": "volcenginecc:agentkit/getModelGatewayProviders:getModelGatewayProviders",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_model_gateways": {
+                "current": "volcenginecc:agentkit/getModelGateways:getModelGateways",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_runtime": {
+                "current": "volcenginecc:agentkit/getRuntime:getRuntime",
+                "fields": {
+                    "authorizer_configuration": {
+                        "fields": {
+                            "custom_jwt_authorizer": {
+                                "fields": {
+                                    "allowed_clients": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "envs": {
+                        "maxItemsOne": false
+                    },
+                    "envs_read": {
+                        "maxItemsOne": false
+                    },
+                    "network_configuration": {
+                        "fields": {
+                            "vpc_configuration": {
+                                "fields": {
+                                    "subnet_ids": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "network_configurations": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "vpc_configuration": {
+                                    "fields": {
+                                        "security_group_ids": {
+                                            "maxItemsOne": false
+                                        },
+                                        "subnet_ids": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "runtime_instances": {
+                        "fields": {
+                            "instance_items": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "runtime_release_records": {
+                        "fields": {
+                            "items": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "runtime_version": {
+                        "fields": {
+                            "authorizer_configuration": {
+                                "fields": {
+                                    "custom_jwt_authorizer": {
+                                        "fields": {
+                                            "allowed_clients": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "envs": {
+                                "maxItemsOne": false
+                            },
+                            "linked_resources": {
+                                "maxItemsOne": false
+                            },
+                            "tags": {
+                                "maxItemsOne": false
+                            },
+                            "tos_mount_config": {
+                                "fields": {
+                                    "mount_points": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "tos_mount_config": {
+                        "fields": {
+                            "mount_points": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_runtimes": {
+                "current": "volcenginecc:agentkit/getRuntimes:getRuntimes",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_session": {
+                "current": "volcenginecc:agentkit/getSession:getSession",
+                "fields": {
+                    "efs_mount_configs": {
+                        "maxItemsOne": false
+                    },
+                    "envs": {
+                        "maxItemsOne": false
+                    },
+                    "metadata": {
+                        "maxItemsOne": false
+                    },
+                    "tos_mount_points": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_session_store": {
+                "current": "volcenginecc:agentkit/getSessionStore:getSessionStore",
+                "fields": {
+                    "associated_agents": {
+                        "maxItemsOne": false
+                    },
+                    "vpc_config": {
+                        "fields": {
+                            "subnet_ids": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_session_stores": {
+                "current": "volcenginecc:agentkit/getSessionStores:getSessionStores",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_sessions": {
+                "current": "volcenginecc:agentkit/getSessions:getSessions",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_tool": {
+                "current": "volcenginecc:agentkit/getTool:getTool",
+                "fields": {
+                    "associated_runtimes": {
+                        "maxItemsOne": false
+                    },
+                    "authorizer_configuration": {
+                        "fields": {
+                            "custom_jwt_authorizer": {
+                                "fields": {
+                                    "allowed_clients": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "envs": {
+                        "maxItemsOne": false
+                    },
+                    "network_configuration": {
+                        "fields": {
+                            "vpc_configuration": {
+                                "fields": {
+                                    "security_group_ids": {
+                                        "maxItemsOne": false
+                                    },
+                                    "subnet_ids": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "network_configurations": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "vpc_configuration": {
+                                    "fields": {
+                                        "security_group_ids": {
+                                            "maxItemsOne": false
+                                        },
+                                        "subnet_ids": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "tags": {
+                        "maxItemsOne": false
+                    },
+                    "tos_mount_config": {
+                        "fields": {
+                            "mount_points": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "volcenginecc_agentkit_tools": {
+                "current": "volcenginecc:agentkit/getTools:getTools",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_workspace": {
+                "current": "volcenginecc:agentkit/getWorkspace:getWorkspace"
+            },
+            "volcenginecc_agentkit_workspace_member": {
+                "current": "volcenginecc:agentkit/getWorkspaceMember:getWorkspaceMember",
+                "fields": {
+                    "effective_roles": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_workspace_members": {
+                "current": "volcenginecc:agentkit/getWorkspaceMembers:getWorkspaceMembers",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_agentkit_workspaces": {
+                "current": "volcenginecc:agentkit/getWorkspaces:getWorkspaces",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "volcenginecc_alb_acl": {
                 "current": "volcenginecc:alb/getAcl:getAcl",
                 "fields": {
@@ -7920,6 +10141,75 @@
                     }
                 }
             },
+            "volcenginecc_cp_pipeline": {
+                "current": "volcenginecc:cp/getPipeline:getPipeline",
+                "fields": {
+                    "caches": {
+                        "maxItemsOne": false
+                    },
+                    "notification": {
+                        "fields": {
+                            "email": {
+                                "fields": {
+                                    "targets": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            },
+                            "events": {
+                                "maxItemsOne": false
+                            },
+                            "sms": {
+                                "fields": {
+                                    "targets": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "parameters": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "option_values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "resources": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_cp_pipelines": {
+                "current": "volcenginecc:cp/getPipelines:getPipelines",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_cp_workspace": {
+                "current": "volcenginecc:cp/getWorkspace:getWorkspace",
+                "fields": {
+                    "visible_user_groups": {
+                        "maxItemsOne": false
+                    },
+                    "visible_users": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_cp_workspaces": {
+                "current": "volcenginecc:cp/getWorkspaces:getWorkspaces",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "volcenginecc_cr_endpoint_acl_policies": {
                 "current": "volcenginecc:cr/getEndpointAclPolicies:getEndpointAclPolicies",
                 "fields": {
@@ -9459,6 +11749,32 @@
                     }
                 }
             },
+            "volcenginecc_id_identity_provider_oauth": {
+                "current": "volcenginecc:id/getIdentityProviderOauth:getIdentityProviderOauth",
+                "fields": {
+                    "attribute_mappings": {
+                        "maxItemsOne": false
+                    },
+                    "claims_propagation_config": {
+                        "fields": {
+                            "claim_rules": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "scopes_list": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_id_identity_provider_oauths": {
+                "current": "volcenginecc:id/getIdentityProviderOauths:getIdentityProviderOauths",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "volcenginecc_id_oauth2_credential_provider": {
                 "current": "volcenginecc:id/getOauth2CredentialProvider:getOauth2CredentialProvider",
                 "fields": {
@@ -9519,6 +11835,17 @@
                     }
                 }
             },
+            "volcenginecc_id_policies": {
+                "current": "volcenginecc:id/getPolicies:getPolicies",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_id_policy": {
+                "current": "volcenginecc:id/getPolicy:getPolicy"
+            },
             "volcenginecc_id_service": {
                 "current": "volcenginecc:id/getService:getService",
                 "fields": {
@@ -9559,6 +11886,26 @@
                     }
                 }
             },
+            "volcenginecc_id_user": {
+                "current": "volcenginecc:id/getUser:getUser",
+                "fields": {
+                    "custom_attributes": {
+                        "maxItemsOne": false
+                    },
+                    "custom_attributes_to_upsert": {
+                        "maxItemsOne": false
+                    },
+                    "department_uids": {
+                        "maxItemsOne": false
+                    },
+                    "external_identities": {
+                        "maxItemsOne": false
+                    },
+                    "group_uids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "volcenginecc_id_user_pool": {
                 "current": "volcenginecc:id/getUserPool:getUserPool",
                 "fields": {
@@ -9573,11 +11920,70 @@
                     }
                 }
             },
+            "volcenginecc_id_user_pool_client": {
+                "current": "volcenginecc:id/getUserPoolClient:getUserPoolClient",
+                "fields": {
+                    "allowed_callback_urls": {
+                        "maxItemsOne": false
+                    },
+                    "allowed_cors": {
+                        "maxItemsOne": false
+                    },
+                    "allowed_logout_urls": {
+                        "maxItemsOne": false
+                    },
+                    "allowed_web_origins": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_id_user_pool_clients": {
+                "current": "volcenginecc:id/getUserPoolClients:getUserPoolClients",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "volcenginecc_id_user_pools": {
                 "current": "volcenginecc:id/getUserPools:getUserPools",
                 "fields": {
                     "ids": {
                         "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_id_users": {
+                "current": "volcenginecc:id/getUsers:getUsers",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_id_workload_identities": {
+                "current": "volcenginecc:id/getWorkloadIdentities:getWorkloadIdentities",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_id_workload_identity": {
+                "current": "volcenginecc:id/getWorkloadIdentity:getWorkloadIdentity",
+                "fields": {
+                    "allowed_resource_oauth_2_return_urls": {
+                        "maxItemsOne": false
+                    },
+                    "meta_data": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -10980,6 +13386,17 @@
             },
             "volcenginecc_redis_parameter_groups": {
                 "current": "volcenginecc:redis/getParameterGroups:getParameterGroups",
+                "fields": {
+                    "ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "volcenginecc_redis_ssl": {
+                "current": "volcenginecc:redis/getSsl:getSsl"
+            },
+            "volcenginecc_redis_ssls": {
+                "current": "volcenginecc:redis/getSsls:getSsls",
                 "fields": {
                     "ids": {
                         "maxItemsOne": false
@@ -14137,6 +16554,28 @@
     "auto-settings": {},
     "default-resource-schema-fixups": {
         "resources": {
+            "volcenginecc_agentkit_agent": {},
+            "volcenginecc_agentkit_api_key": {},
+            "volcenginecc_agentkit_e2b_api_key": {},
+            "volcenginecc_agentkit_environment": {},
+            "volcenginecc_agentkit_gateway": {},
+            "volcenginecc_agentkit_gateway_consumer": {},
+            "volcenginecc_agentkit_gateway_consumer_api_key": {},
+            "volcenginecc_agentkit_gateway_plugin_binding": {},
+            "volcenginecc_agentkit_knowledge_base": {},
+            "volcenginecc_agentkit_mcp_service": {},
+            "volcenginecc_agentkit_mcp_toolset": {},
+            "volcenginecc_agentkit_memory_collection": {},
+            "volcenginecc_agentkit_memory_store": {},
+            "volcenginecc_agentkit_model_gateway": {},
+            "volcenginecc_agentkit_model_gateway_consumer_config": {},
+            "volcenginecc_agentkit_model_gateway_provider": {},
+            "volcenginecc_agentkit_runtime": {},
+            "volcenginecc_agentkit_session": {},
+            "volcenginecc_agentkit_session_store": {},
+            "volcenginecc_agentkit_tool": {},
+            "volcenginecc_agentkit_workspace": {},
+            "volcenginecc_agentkit_workspace_member": {},
             "volcenginecc_alb_acl": {},
             "volcenginecc_alb_certificate": {},
             "volcenginecc_alb_customized_cfg": {},
@@ -14202,6 +16641,8 @@
             "volcenginecc_config_configuration_recorder": {},
             "volcenginecc_config_group_rule": {},
             "volcenginecc_config_rule": {},
+            "volcenginecc_cp_pipeline": {},
+            "volcenginecc_cp_workspace": {},
             "volcenginecc_cr_endpoint_acl_policy": {},
             "volcenginecc_cr_name_space": {},
             "volcenginecc_cr_registry": {},
@@ -14263,10 +16704,15 @@
             "volcenginecc_iam_saml_provider": {},
             "volcenginecc_iam_user": {},
             "volcenginecc_id_auth_config": {},
+            "volcenginecc_id_identity_provider_oauth": {},
             "volcenginecc_id_oauth2_credential_provider": {},
             "volcenginecc_id_permission_namespace": {},
+            "volcenginecc_id_policy": {},
             "volcenginecc_id_service": {},
+            "volcenginecc_id_user": {},
             "volcenginecc_id_user_pool": {},
+            "volcenginecc_id_user_pool_client": {},
+            "volcenginecc_id_workload_identity": {},
             "volcenginecc_id_workload_pool": {},
             "volcenginecc_kafka_acl": {},
             "volcenginecc_kafka_allow_list": {},
@@ -14335,6 +16781,7 @@
             "volcenginecc_redis_instance": {},
             "volcenginecc_redis_key_scan_job": {},
             "volcenginecc_redis_parameter_group": {},
+            "volcenginecc_redis_ssl": {},
             "volcenginecc_resourceshare_resource_share": {},
             "volcenginecc_rocketmq_access_key": {},
             "volcenginecc_rocketmq_allow_list": {},

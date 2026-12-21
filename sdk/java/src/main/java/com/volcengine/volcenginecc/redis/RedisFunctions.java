@@ -22,6 +22,8 @@ import com.volcengine.volcenginecc.redis.inputs.GetKeyScanJobArgs;
 import com.volcengine.volcenginecc.redis.inputs.GetKeyScanJobPlainArgs;
 import com.volcengine.volcenginecc.redis.inputs.GetParameterGroupArgs;
 import com.volcengine.volcenginecc.redis.inputs.GetParameterGroupPlainArgs;
+import com.volcengine.volcenginecc.redis.inputs.GetSslArgs;
+import com.volcengine.volcenginecc.redis.inputs.GetSslPlainArgs;
 import com.volcengine.volcenginecc.redis.outputs.GetAccountResult;
 import com.volcengine.volcenginecc.redis.outputs.GetAccountsResult;
 import com.volcengine.volcenginecc.redis.outputs.GetAllowListResult;
@@ -34,6 +36,8 @@ import com.volcengine.volcenginecc.redis.outputs.GetKeyScanJobResult;
 import com.volcengine.volcenginecc.redis.outputs.GetKeyScanJobsResult;
 import com.volcengine.volcenginecc.redis.outputs.GetParameterGroupResult;
 import com.volcengine.volcenginecc.redis.outputs.GetParameterGroupsResult;
+import com.volcengine.volcenginecc.redis.outputs.GetSslResult;
+import com.volcengine.volcenginecc.redis.outputs.GetSslsResult;
 import java.util.concurrent.CompletableFuture;
 
 public final class RedisFunctions {
@@ -540,5 +544,89 @@ public final class RedisFunctions {
      */
     public static CompletableFuture<GetParameterGroupsResult> getParameterGroupsPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("volcenginecc:redis/getParameterGroups:getParameterGroups", TypeShape.of(GetParameterGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslResult> getSsl(GetSslArgs args) {
+        return getSsl(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::Redis::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslResult> getSslPlain(GetSslPlainArgs args) {
+        return getSslPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslResult> getSsl(GetSslArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:redis/getSsl:getSsl", TypeShape.of(GetSslResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslResult> getSsl(GetSslArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:redis/getSsl:getSsl", TypeShape.of(GetSslResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::Redis::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslResult> getSslPlain(GetSslPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:redis/getSsl:getSsl", TypeShape.of(GetSslResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls() {
+        return getSsls(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::Redis::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslsResult> getSslsPlain() {
+        return getSslsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls(InvokeArgs args) {
+        return getSsls(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::Redis::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslsResult> getSslsPlain(InvokeArgs args) {
+        return getSslsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:redis/getSsls:getSsls", TypeShape.of(GetSslsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::Redis::Ssl
+     * 
+     */
+    public static Output<GetSslsResult> getSsls(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:redis/getSsls:getSsls", TypeShape.of(GetSslsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::Redis::Ssl
+     * 
+     */
+    public static CompletableFuture<GetSslsResult> getSslsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:redis/getSsls:getSsls", TypeShape.of(GetSslsResult.class), args, Utilities.withVersion(options));
     }
 }

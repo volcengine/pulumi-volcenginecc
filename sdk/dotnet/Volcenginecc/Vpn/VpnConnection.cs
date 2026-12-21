@@ -25,49 +25,22 @@ namespace Volcengine.Pulumi.Volcenginecc.Vpn
     /// {
     ///     var vpnVpnConnectionDemo = new Volcenginecc.Vpn.VpnConnection("VpnVpnConnectionDemo", new()
     ///     {
-    ///         VpnConnectionName = "terraform-test",
-    ///         Description = "IPsec-test",
-    ///         VpnGatewayId = "vgw-3nqn2s36hu1a89xxxxxxx",
-    ///         ProjectName = "default",
-    ///         LogEnabled = true,
+    ///         VpnGatewayId = "vgw-example",
+    ///         CustomerGatewayId = "cgw-example",
     ///         LocalSubnets = new[]
     ///         {
-    ///             "0.0.0.0/2",
+    ///             "0.0.0.0/0",
     ///         },
     ///         RemoteSubnets = new[]
     ///         {
-    ///             "0.0.0.0/2",
-    ///         },
-    ///         CustomerGatewayId = "cgw-vzzoltnuu41s865ykxxxxxx",
-    ///         NegotiateInstantly = false,
-    ///         IkeConfig = new Volcenginecc.Vpn.Inputs.VpnConnectionIkeConfigArgs
-    ///         {
-    ///             Psk = "88888888",
-    ///             Version = "ikev1",
-    ///             Mode = "aggressive",
-    ///             Auth_alg = "sha1",
-    ///             Enc_alg = "aes",
-    ///             Dh_group = "group2",
-    ///             Lifetime = 86400,
-    ///             Local_id = "0.0.0.0",
-    ///             Remote_id = "0.0.0.0",
-    ///         },
-    ///         IpsecConfig = new Volcenginecc.Vpn.Inputs.VpnConnectionIpsecConfigArgs
-    ///         {
-    ///             Auth_alg = "sha1",
-    ///             Dh_group = "group2",
-    ///             Enc_alg = "aes",
-    ///             Lifetime = 86400,
+    ///             "0.0.0.0/0",
     ///         },
     ///         BgpInfo = new Volcenginecc.Vpn.Inputs.VpnConnectionBgpInfoArgs
     ///         {
     ///             Enable_bgp = true,
-    ///             Tunnel_cidr = "169.xxx.30.40/30",
-    ///             Local_bgp_ip = "169.xxx.30.41",
+    ///             Tunnel_cidr = "169.254.100.0/30",
+    ///             Local_bgp_ip = "169.254.100.1",
     ///         },
-    ///         AttachType = "VpnGateway",
-    ///         NatTraversal = true,
-    ///         DpdAction = "restart",
     ///     });
     /// 
     /// });

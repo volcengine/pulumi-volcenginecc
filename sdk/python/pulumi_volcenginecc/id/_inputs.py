@@ -21,6 +21,20 @@ __all__ = [
     'AuthConfigApiKeyAuthConfigApiKeyMetadataArgsDict',
     'AuthConfigJwtAuthConfigArgs',
     'AuthConfigJwtAuthConfigArgsDict',
+    'IdentityProviderOauthAttributeMappingArgs',
+    'IdentityProviderOauthAttributeMappingArgsDict',
+    'IdentityProviderOauthClaimsPropagationConfigArgs',
+    'IdentityProviderOauthClaimsPropagationConfigArgsDict',
+    'IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs',
+    'IdentityProviderOauthClaimsPropagationConfigClaimRuleArgsDict',
+    'IdentityProviderOauthExtraProviderConfigurationArgs',
+    'IdentityProviderOauthExtraProviderConfigurationArgsDict',
+    'IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs',
+    'IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgsDict',
+    'IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs',
+    'IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgsDict',
+    'IdentityProviderOauthProviderOptionsArgs',
+    'IdentityProviderOauthProviderOptionsArgsDict',
     'Oauth2CredentialProviderConfigArgs',
     'Oauth2CredentialProviderConfigArgsDict',
     'Oauth2CredentialProviderConfigCustomParametersArgs',
@@ -35,6 +49,8 @@ __all__ = [
     'Oauth2CredentialProviderConfigSecretStorageArgsDict',
     'PermissionNamespaceTagArgs',
     'PermissionNamespaceTagArgsDict',
+    'PolicyDefinitionArgs',
+    'PolicyDefinitionArgsDict',
     'ServiceBackendArgs',
     'ServiceBackendArgsDict',
     'ServiceRouteArgs',
@@ -49,10 +65,22 @@ __all__ = [
     'ServiceRouteApiSpecResponseFilterAttributeArgsDict',
     'ServiceTagArgs',
     'ServiceTagArgsDict',
+    'UserCustomAttributeArgs',
+    'UserCustomAttributeArgsDict',
+    'UserCustomAttributesToUpsertArgs',
+    'UserCustomAttributesToUpsertArgsDict',
+    'UserExternalIdentityArgs',
+    'UserExternalIdentityArgsDict',
     'UserPoolBrandArgs',
     'UserPoolBrandArgsDict',
+    'UserPoolClientIdTokenArgs',
+    'UserPoolClientIdTokenArgsDict',
+    'UserPoolClientRefreshTokenArgs',
+    'UserPoolClientRefreshTokenArgsDict',
     'UserPoolTagArgs',
     'UserPoolTagArgsDict',
+    'WorkloadIdentityMetaDataArgs',
+    'WorkloadIdentityMetaDataArgsDict',
     'WorkloadPoolTagArgs',
     'WorkloadPoolTagArgsDict',
 ]
@@ -265,6 +293,472 @@ class AuthConfigJwtAuthConfigArgs:
     @discovery_url.setter
     def discovery_url(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "discovery_url", value)
+
+
+class IdentityProviderOauthAttributeMappingArgsDict(TypedDict):
+    additional_config: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Serialized additional mapping configuration, such as fixed value mapping content.
+    """
+    mapping_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Attribute mapping method, such as ATTRIBUTE*IMPORTER or HARDCODED*VALUE.
+    """
+    source_attribute_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.
+    """
+    target_attribute_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.
+    """
+
+@pulumi.input_type
+class IdentityProviderOauthAttributeMappingArgs:
+    def __init__(__self__, *,
+                 additional_config: pulumi.Input[Optional[_builtins.str]] = None,
+                 mapping_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 source_attribute_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_attribute_name: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] additional_config: Serialized additional mapping configuration, such as fixed value mapping content.
+        :param pulumi.Input[_builtins.str] mapping_type: Attribute mapping method, such as ATTRIBUTE*IMPORTER or HARDCODED*VALUE.
+        :param pulumi.Input[_builtins.str] source_attribute_name: Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.
+        :param pulumi.Input[_builtins.str] target_attribute_name: Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.
+        """
+        if additional_config is not None:
+            pulumi.set(__self__, "additional_config", additional_config)
+        if mapping_type is not None:
+            pulumi.set(__self__, "mapping_type", mapping_type)
+        if source_attribute_name is not None:
+            pulumi.set(__self__, "source_attribute_name", source_attribute_name)
+        if target_attribute_name is not None:
+            pulumi.set(__self__, "target_attribute_name", target_attribute_name)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalConfig")
+    def additional_config(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Serialized additional mapping configuration, such as fixed value mapping content.
+        """
+        return pulumi.get(self, "additional_config")
+
+    @additional_config.setter
+    def additional_config(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "additional_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mappingType")
+    def mapping_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Attribute mapping method, such as ATTRIBUTE*IMPORTER or HARDCODED*VALUE.
+        """
+        return pulumi.get(self, "mapping_type")
+
+    @mapping_type.setter
+    def mapping_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mapping_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceAttributeName")
+    def source_attribute_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name or path of the upstream source attribute. Can be omitted when using fixed value mapping.
+        """
+        return pulumi.get(self, "source_attribute_name")
+
+    @source_attribute_name.setter
+    def source_attribute_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "source_attribute_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetAttributeName")
+    def target_attribute_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Target attribute name. Standard OIDC claims are written to user attributes; other names are written to custom attributes.
+        """
+        return pulumi.get(self, "target_attribute_name")
+
+    @target_attribute_name.setter
+    def target_attribute_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "target_attribute_name", value)
+
+
+class IdentityProviderOauthClaimsPropagationConfigArgsDict(TypedDict):
+    claim_rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['IdentityProviderOauthClaimsPropagationConfigClaimRuleArgsDict']]]]]
+    """
+    Custom claim rules used in CUSTOM mode.
+    Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+    """
+    mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+    """
+
+@pulumi.input_type
+class IdentityProviderOauthClaimsPropagationConfigArgs:
+    def __init__(__self__, *,
+                 claim_rules: pulumi.Input[Optional[Sequence[pulumi.Input['IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs']]]] = None,
+                 mode: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs']]] claim_rules: Custom claim rules used in CUSTOM mode.
+               Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        :param pulumi.Input[_builtins.str] mode: Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+        """
+        if claim_rules is not None:
+            pulumi.set(__self__, "claim_rules", claim_rules)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+
+    @_builtins.property
+    @pulumi.getter(name="claimRules")
+    def claim_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs']]]]:
+        """
+        Custom claim rules used in CUSTOM mode.
+        Important Note: When using SetNestedAttribute, you must fully define all attributes of its nested structure. Incomplete definitions may cause Terraform to detect unexpected differences during plan comparison, triggering unnecessary resource updates and affecting resource stability and predictability.
+        """
+        return pulumi.get(self, "claim_rules")
+
+    @claim_rules.setter
+    def claim_rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs']]]]):
+        pulumi.set(self, "claim_rules", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Claim passthrough mode. Supports NONE, MINIMUM, FULL, and CUSTOM.
+        """
+        return pulumi.get(self, "mode")
+
+    @mode.setter
+    def mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mode", value)
+
+
+class IdentityProviderOauthClaimsPropagationConfigClaimRuleArgsDict(TypedDict):
+    claim_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.
+    """
+    required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.
+    """
+    source_claim_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    JSON path for extracting claim fields from upstream data.
+    """
+    target_claim: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.
+    """
+
+@pulumi.input_type
+class IdentityProviderOauthClaimsPropagationConfigClaimRuleArgs:
+    def __init__(__self__, *,
+                 claim_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 required: pulumi.Input[Optional[_builtins.bool]] = None,
+                 source_claim_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_claim: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] claim_type: Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.
+        :param pulumi.Input[_builtins.bool] required: Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.
+        :param pulumi.Input[_builtins.str] source_claim_path: JSON path for extracting claim fields from upstream data.
+        :param pulumi.Input[_builtins.str] target_claim: Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.
+        """
+        if claim_type is not None:
+            pulumi.set(__self__, "claim_type", claim_type)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+        if source_claim_path is not None:
+            pulumi.set(__self__, "source_claim_path", source_claim_path)
+        if target_claim is not None:
+            pulumi.set(__self__, "target_claim", target_claim)
+
+    @_builtins.property
+    @pulumi.getter(name="claimType")
+    def claim_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Data type used when parsing the claim value. If parsing fails according to this type, the field will be ignored.
+        """
+        return pulumi.get(self, "claim_type")
+
+    @claim_type.setter
+    def claim_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "claim_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Require this claim. When enabled, missing or failed parsing of the field will cause login to fail.
+        """
+        return pulumi.get(self, "required")
+
+    @required.setter
+    def required(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "required", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceClaimPath")
+    def source_claim_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        JSON path for extracting claim fields from upstream data.
+        """
+        return pulumi.get(self, "source_claim_path")
+
+    @source_claim_path.setter
+    def source_claim_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "source_claim_path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetClaim")
+    def target_claim(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Key name for external.claims written to the ID Token. Only letters, numbers, and underscores are allowed, and it must not conflict with system reserved fields.
+        """
+        return pulumi.get(self, "target_claim")
+
+    @target_claim.setter
+    def target_claim(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "target_claim", value)
+
+
+class IdentityProviderOauthExtraProviderConfigurationArgsDict(TypedDict):
+    ding_ding_extra_provider_configuration: NotRequired[pulumi.Input[Optional['IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgsDict']]]
+    """
+    DingTalk identity provider extended configuration.
+    """
+
+@pulumi.input_type
+class IdentityProviderOauthExtraProviderConfigurationArgs:
+    def __init__(__self__, *,
+                 ding_ding_extra_provider_configuration: pulumi.Input[Optional['IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs']] = None):
+        """
+        :param pulumi.Input['IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs'] ding_ding_extra_provider_configuration: DingTalk identity provider extended configuration.
+        """
+        if ding_ding_extra_provider_configuration is not None:
+            pulumi.set(__self__, "ding_ding_extra_provider_configuration", ding_ding_extra_provider_configuration)
+
+    @_builtins.property
+    @pulumi.getter(name="dingDingExtraProviderConfiguration")
+    def ding_ding_extra_provider_configuration(self) -> pulumi.Input[Optional['IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs']]:
+        """
+        DingTalk identity provider extended configuration.
+        """
+        return pulumi.get(self, "ding_ding_extra_provider_configuration")
+
+    @ding_ding_extra_provider_configuration.setter
+    def ding_ding_extra_provider_configuration(self, value: pulumi.Input[Optional['IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs']]):
+        pulumi.set(self, "ding_ding_extra_provider_configuration", value)
+
+
+class IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgsDict(TypedDict):
+    agent_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Application AgentId used to synchronize DingTalk application's visible scope.
+    """
+
+@pulumi.input_type
+class IdentityProviderOauthExtraProviderConfigurationDingDingExtraProviderConfigurationArgs:
+    def __init__(__self__, *,
+                 agent_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] agent_id: Application AgentId used to synchronize DingTalk application's visible scope.
+        """
+        if agent_id is not None:
+            pulumi.set(__self__, "agent_id", agent_id)
+
+    @_builtins.property
+    @pulumi.getter(name="agentId")
+    def agent_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Application AgentId used to synchronize DingTalk application's visible scope.
+        """
+        return pulumi.get(self, "agent_id")
+
+    @agent_id.setter
+    def agent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "agent_id", value)
+
+
+class IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgsDict(TypedDict):
+    create_passvault_oauth2_credential_provider: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Create a Passvault OAuth2 credential provider for this connection.
+    """
+    workload_pool_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Workload pool name used when creating the credential provider.
+    """
+
+@pulumi.input_type
+class IdentityProviderOauthPassvaultOauth2CredentialProviderOptionsArgs:
+    def __init__(__self__, *,
+                 create_passvault_oauth2_credential_provider: pulumi.Input[Optional[_builtins.bool]] = None,
+                 workload_pool_name: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] create_passvault_oauth2_credential_provider: Create a Passvault OAuth2 credential provider for this connection.
+        :param pulumi.Input[_builtins.str] workload_pool_name: Workload pool name used when creating the credential provider.
+        """
+        if create_passvault_oauth2_credential_provider is not None:
+            pulumi.set(__self__, "create_passvault_oauth2_credential_provider", create_passvault_oauth2_credential_provider)
+        if workload_pool_name is not None:
+            pulumi.set(__self__, "workload_pool_name", workload_pool_name)
+
+    @_builtins.property
+    @pulumi.getter(name="createPassvaultOauth2CredentialProvider")
+    def create_passvault_oauth2_credential_provider(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Create a Passvault OAuth2 credential provider for this connection.
+        """
+        return pulumi.get(self, "create_passvault_oauth2_credential_provider")
+
+    @create_passvault_oauth2_credential_provider.setter
+    def create_passvault_oauth2_credential_provider(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "create_passvault_oauth2_credential_provider", value)
+
+    @_builtins.property
+    @pulumi.getter(name="workloadPoolName")
+    def workload_pool_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Workload pool name used when creating the credential provider.
+        """
+        return pulumi.get(self, "workload_pool_name")
+
+    @workload_pool_name.setter
+    def workload_pool_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "workload_pool_name", value)
+
+
+class IdentityProviderOauthProviderOptionsArgsDict(TypedDict):
+    auto_linking: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+    """
+    is_auto_creation: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Automatically create a user pool account when the user logs in for the first time via this identity provider.
+    """
+    is_auto_update: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Automatically update user pool account attributes using information returned by the upstream identity provider.
+    """
+    is_creation_allowed: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Allow users to create a user pool account when logging in or registering for the first time.
+    """
+    is_linking_allowed: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+    """
+    user_linking_prompt_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Show account linking prompt to users.
+    """
+
+@pulumi.input_type
+class IdentityProviderOauthProviderOptionsArgs:
+    def __init__(__self__, *,
+                 auto_linking: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_auto_creation: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_auto_update: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_creation_allowed: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_linking_allowed: pulumi.Input[Optional[_builtins.bool]] = None,
+                 user_linking_prompt_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] auto_linking: Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+        :param pulumi.Input[_builtins.bool] is_auto_creation: Automatically create a user pool account when the user logs in for the first time via this identity provider.
+        :param pulumi.Input[_builtins.bool] is_auto_update: Automatically update user pool account attributes using information returned by the upstream identity provider.
+        :param pulumi.Input[_builtins.bool] is_creation_allowed: Allow users to create a user pool account when logging in or registering for the first time.
+        :param pulumi.Input[_builtins.bool] is_linking_allowed: Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+        :param pulumi.Input[_builtins.bool] user_linking_prompt_enabled: Show account linking prompt to users.
+        """
+        if auto_linking is not None:
+            pulumi.set(__self__, "auto_linking", auto_linking)
+        if is_auto_creation is not None:
+            pulumi.set(__self__, "is_auto_creation", is_auto_creation)
+        if is_auto_update is not None:
+            pulumi.set(__self__, "is_auto_update", is_auto_update)
+        if is_creation_allowed is not None:
+            pulumi.set(__self__, "is_creation_allowed", is_creation_allowed)
+        if is_linking_allowed is not None:
+            pulumi.set(__self__, "is_linking_allowed", is_linking_allowed)
+        if user_linking_prompt_enabled is not None:
+            pulumi.set(__self__, "user_linking_prompt_enabled", user_linking_prompt_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="autoLinking")
+    def auto_linking(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Automatic account association matching method. Match by email, phone number, phone number or email, or username.
+        """
+        return pulumi.get(self, "auto_linking")
+
+    @auto_linking.setter
+    def auto_linking(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auto_linking", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isAutoCreation")
+    def is_auto_creation(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Automatically create a user pool account when the user logs in for the first time via this identity provider.
+        """
+        return pulumi.get(self, "is_auto_creation")
+
+    @is_auto_creation.setter
+    def is_auto_creation(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_auto_creation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isAutoUpdate")
+    def is_auto_update(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Automatically update user pool account attributes using information returned by the upstream identity provider.
+        """
+        return pulumi.get(self, "is_auto_update")
+
+    @is_auto_update.setter
+    def is_auto_update(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_auto_update", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isCreationAllowed")
+    def is_creation_allowed(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow users to create a user pool account when logging in or registering for the first time.
+        """
+        return pulumi.get(self, "is_creation_allowed")
+
+    @is_creation_allowed.setter
+    def is_creation_allowed(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_creation_allowed", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isLinkingAllowed")
+    def is_linking_allowed(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Allow linking to an existing account. When enabled, accounts are matched based on the AutoLinking configuration.
+        """
+        return pulumi.get(self, "is_linking_allowed")
+
+    @is_linking_allowed.setter
+    def is_linking_allowed(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_linking_allowed", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userLinkingPromptEnabled")
+    def user_linking_prompt_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Show account linking prompt to users.
+        """
+        return pulumi.get(self, "user_linking_prompt_enabled")
+
+    @user_linking_prompt_enabled.setter
+    def user_linking_prompt_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "user_linking_prompt_enabled", value)
 
 
 class Oauth2CredentialProviderConfigArgsDict(TypedDict):
@@ -871,6 +1365,175 @@ class PermissionNamespaceTagArgs:
     @value.setter
     def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
+
+
+class PolicyDefinitionArgsDict(TypedDict):
+    condition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Conditions for the permission policy
+    """
+    condition_info: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Additional information about the conditions
+    """
+    effect: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Permission operation effect
+    """
+    operation: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Operation type of the permission policy
+    """
+    principal: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Authorization policy subject
+    """
+    principal_info: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Additional information about the subject
+    """
+    resource: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Object of the permission policy
+    """
+    resource_info: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Additional information about the object
+    """
+
+@pulumi.input_type
+class PolicyDefinitionArgs:
+    def __init__(__self__, *,
+                 condition: pulumi.Input[Optional[_builtins.str]] = None,
+                 condition_info: pulumi.Input[Optional[_builtins.str]] = None,
+                 effect: pulumi.Input[Optional[_builtins.str]] = None,
+                 operation: pulumi.Input[Optional[_builtins.str]] = None,
+                 principal: pulumi.Input[Optional[_builtins.str]] = None,
+                 principal_info: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_info: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] condition: Conditions for the permission policy
+        :param pulumi.Input[_builtins.str] condition_info: Additional information about the conditions
+        :param pulumi.Input[_builtins.str] effect: Permission operation effect
+        :param pulumi.Input[_builtins.str] operation: Operation type of the permission policy
+        :param pulumi.Input[_builtins.str] principal: Authorization policy subject
+        :param pulumi.Input[_builtins.str] principal_info: Additional information about the subject
+        :param pulumi.Input[_builtins.str] resource: Object of the permission policy
+        :param pulumi.Input[_builtins.str] resource_info: Additional information about the object
+        """
+        if condition is not None:
+            pulumi.set(__self__, "condition", condition)
+        if condition_info is not None:
+            pulumi.set(__self__, "condition_info", condition_info)
+        if effect is not None:
+            pulumi.set(__self__, "effect", effect)
+        if operation is not None:
+            pulumi.set(__self__, "operation", operation)
+        if principal is not None:
+            pulumi.set(__self__, "principal", principal)
+        if principal_info is not None:
+            pulumi.set(__self__, "principal_info", principal_info)
+        if resource is not None:
+            pulumi.set(__self__, "resource", resource)
+        if resource_info is not None:
+            pulumi.set(__self__, "resource_info", resource_info)
+
+    @_builtins.property
+    @pulumi.getter
+    def condition(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Conditions for the permission policy
+        """
+        return pulumi.get(self, "condition")
+
+    @condition.setter
+    def condition(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "condition", value)
+
+    @_builtins.property
+    @pulumi.getter(name="conditionInfo")
+    def condition_info(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Additional information about the conditions
+        """
+        return pulumi.get(self, "condition_info")
+
+    @condition_info.setter
+    def condition_info(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "condition_info", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def effect(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Permission operation effect
+        """
+        return pulumi.get(self, "effect")
+
+    @effect.setter
+    def effect(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "effect", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def operation(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Operation type of the permission policy
+        """
+        return pulumi.get(self, "operation")
+
+    @operation.setter
+    def operation(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "operation", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def principal(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Authorization policy subject
+        """
+        return pulumi.get(self, "principal")
+
+    @principal.setter
+    def principal(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "principal", value)
+
+    @_builtins.property
+    @pulumi.getter(name="principalInfo")
+    def principal_info(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Additional information about the subject
+        """
+        return pulumi.get(self, "principal_info")
+
+    @principal_info.setter
+    def principal_info(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "principal_info", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def resource(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Object of the permission policy
+        """
+        return pulumi.get(self, "resource")
+
+    @resource.setter
+    def resource(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceInfo")
+    def resource_info(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Additional information about the object
+        """
+        return pulumi.get(self, "resource_info")
+
+    @resource_info.setter
+    def resource_info(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_info", value)
 
 
 class ServiceBackendArgsDict(TypedDict):
@@ -1663,6 +2326,273 @@ class ServiceTagArgs:
         pulumi.set(self, "value", value)
 
 
+class UserCustomAttributeArgsDict(TypedDict):
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name of the custom attribute | Name of the custom attribute
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Value of the custom attribute | Value of the custom attribute
+    """
+
+@pulumi.input_type
+class UserCustomAttributeArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Name of the custom attribute | Name of the custom attribute
+        :param pulumi.Input[_builtins.str] value: Value of the custom attribute | Value of the custom attribute
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the custom attribute | Name of the custom attribute
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Value of the custom attribute | Value of the custom attribute
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class UserCustomAttributesToUpsertArgsDict(TypedDict):
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom attribute name | Name of the custom attribute
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom attribute value | Custom attribute value
+    """
+
+@pulumi.input_type
+class UserCustomAttributesToUpsertArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Custom attribute name | Name of the custom attribute
+        :param pulumi.Input[_builtins.str] value: Custom attribute value | Custom attribute value
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom attribute name | Name of the custom attribute
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom attribute value | Custom attribute value
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class UserExternalIdentityArgsDict(TypedDict):
+    connection_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Connection type | Connection type
+    """
+    connection_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Unique identifier of the connection | Unique identifier of the connection
+    """
+    external_provider_user_identifier: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub
+    """
+    external_provider_user_metadata: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information
+    """
+    last_login_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)
+    """
+    link_source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Link source   - admin/user | Link source   - admin/user
+    """
+    provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Provider | Provider
+    """
+    updated_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    External identity update time | External identity update time
+    """
+
+@pulumi.input_type
+class UserExternalIdentityArgs:
+    def __init__(__self__, *,
+                 connection_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 connection_uid: pulumi.Input[Optional[_builtins.str]] = None,
+                 external_provider_user_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 external_provider_user_metadata: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_login_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 link_source: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider: pulumi.Input[Optional[_builtins.str]] = None,
+                 updated_at: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] connection_type: Connection type | Connection type
+        :param pulumi.Input[_builtins.str] connection_uid: Unique identifier of the connection | Unique identifier of the connection
+        :param pulumi.Input[_builtins.str] external_provider_user_identifier: External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub
+        :param pulumi.Input[_builtins.str] external_provider_user_metadata: Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information
+        :param pulumi.Input[_builtins.str] last_login_at: Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)
+        :param pulumi.Input[_builtins.str] link_source: Link source   - admin/user | Link source   - admin/user
+        :param pulumi.Input[_builtins.str] provider: Provider | Provider
+        :param pulumi.Input[_builtins.str] updated_at: External identity update time | External identity update time
+        """
+        if connection_type is not None:
+            pulumi.set(__self__, "connection_type", connection_type)
+        if connection_uid is not None:
+            pulumi.set(__self__, "connection_uid", connection_uid)
+        if external_provider_user_identifier is not None:
+            pulumi.set(__self__, "external_provider_user_identifier", external_provider_user_identifier)
+        if external_provider_user_metadata is not None:
+            pulumi.set(__self__, "external_provider_user_metadata", external_provider_user_metadata)
+        if last_login_at is not None:
+            pulumi.set(__self__, "last_login_at", last_login_at)
+        if link_source is not None:
+            pulumi.set(__self__, "link_source", link_source)
+        if provider is not None:
+            pulumi.set(__self__, "provider", provider)
+        if updated_at is not None:
+            pulumi.set(__self__, "updated_at", updated_at)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionType")
+    def connection_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Connection type | Connection type
+        """
+        return pulumi.get(self, "connection_type")
+
+    @connection_type.setter
+    def connection_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "connection_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionUid")
+    def connection_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Unique identifier of the connection | Unique identifier of the connection
+        """
+        return pulumi.get(self, "connection_uid")
+
+    @connection_uid.setter
+    def connection_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "connection_uid", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalProviderUserIdentifier")
+    def external_provider_user_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        External provider user identifier used with ExternalProviderConnectionUid to construct sub | External user identifier, used with ExternalProviderConnectionUid to construct sub
+        """
+        return pulumi.get(self, "external_provider_user_identifier")
+
+    @external_provider_user_identifier.setter
+    def external_provider_user_identifier(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "external_provider_user_identifier", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalProviderUserMetadata")
+    def external_provider_user_metadata(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Identity provider user metadata, external idp user claims | UserMetadata from external identity provider, external identity provider user information
+        """
+        return pulumi.get(self, "external_provider_user_metadata")
+
+    @external_provider_user_metadata.setter
+    def external_provider_user_metadata(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "external_provider_user_metadata", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastLoginAt")
+    def last_login_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Last successful login time for this external identity (ISO 8601-2:2019 format) | Last successful login time for this external identity (ISO 8601-2:2019 format)
+        """
+        return pulumi.get(self, "last_login_at")
+
+    @last_login_at.setter
+    def last_login_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_login_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="linkSource")
+    def link_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Link source   - admin/user | Link source   - admin/user
+        """
+        return pulumi.get(self, "link_source")
+
+    @link_source.setter
+    def link_source(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "link_source", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Provider | Provider
+        """
+        return pulumi.get(self, "provider")
+
+    @provider.setter
+    def provider(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "provider", value)
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        External identity update time | External identity update time
+        """
+        return pulumi.get(self, "updated_at")
+
+    @updated_at.setter
+    def updated_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "updated_at", value)
+
+
 class UserPoolBrandArgsDict(TypedDict):
     logo_uri: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1712,6 +2642,144 @@ class UserPoolBrandArgs:
         pulumi.set(self, "name", value)
 
 
+class UserPoolClientIdTokenArgsDict(TypedDict):
+    lifetime_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    LifetimeSeconds field.
+    """
+
+@pulumi.input_type
+class UserPoolClientIdTokenArgs:
+    def __init__(__self__, *,
+                 lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] lifetime_seconds: LifetimeSeconds field.
+        """
+        if lifetime_seconds is not None:
+            pulumi.set(__self__, "lifetime_seconds", lifetime_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="lifetimeSeconds")
+    def lifetime_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        LifetimeSeconds field.
+        """
+        return pulumi.get(self, "lifetime_seconds")
+
+    @lifetime_seconds.setter
+    def lifetime_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "lifetime_seconds", value)
+
+
+class UserPoolClientRefreshTokenArgsDict(TypedDict):
+    combined_lifetime_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    CombinedLifetimeSeconds
+    """
+    has_combined_lifetime: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    HasCombinedLifetime
+    """
+    has_idle_lifetime: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    HasIdleLifetime
+    """
+    idle_lifetime_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    IdleLifetimeSeconds field.
+    """
+    rotation: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Rotation
+    """
+
+@pulumi.input_type
+class UserPoolClientRefreshTokenArgs:
+    def __init__(__self__, *,
+                 combined_lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 has_combined_lifetime: pulumi.Input[Optional[_builtins.bool]] = None,
+                 has_idle_lifetime: pulumi.Input[Optional[_builtins.bool]] = None,
+                 idle_lifetime_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 rotation: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.int] combined_lifetime_seconds: CombinedLifetimeSeconds
+        :param pulumi.Input[_builtins.bool] has_combined_lifetime: HasCombinedLifetime
+        :param pulumi.Input[_builtins.bool] has_idle_lifetime: HasIdleLifetime
+        :param pulumi.Input[_builtins.int] idle_lifetime_seconds: IdleLifetimeSeconds field.
+        :param pulumi.Input[_builtins.bool] rotation: Rotation
+        """
+        if combined_lifetime_seconds is not None:
+            pulumi.set(__self__, "combined_lifetime_seconds", combined_lifetime_seconds)
+        if has_combined_lifetime is not None:
+            pulumi.set(__self__, "has_combined_lifetime", has_combined_lifetime)
+        if has_idle_lifetime is not None:
+            pulumi.set(__self__, "has_idle_lifetime", has_idle_lifetime)
+        if idle_lifetime_seconds is not None:
+            pulumi.set(__self__, "idle_lifetime_seconds", idle_lifetime_seconds)
+        if rotation is not None:
+            pulumi.set(__self__, "rotation", rotation)
+
+    @_builtins.property
+    @pulumi.getter(name="combinedLifetimeSeconds")
+    def combined_lifetime_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        CombinedLifetimeSeconds
+        """
+        return pulumi.get(self, "combined_lifetime_seconds")
+
+    @combined_lifetime_seconds.setter
+    def combined_lifetime_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "combined_lifetime_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hasCombinedLifetime")
+    def has_combined_lifetime(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        HasCombinedLifetime
+        """
+        return pulumi.get(self, "has_combined_lifetime")
+
+    @has_combined_lifetime.setter
+    def has_combined_lifetime(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "has_combined_lifetime", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hasIdleLifetime")
+    def has_idle_lifetime(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        HasIdleLifetime
+        """
+        return pulumi.get(self, "has_idle_lifetime")
+
+    @has_idle_lifetime.setter
+    def has_idle_lifetime(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "has_idle_lifetime", value)
+
+    @_builtins.property
+    @pulumi.getter(name="idleLifetimeSeconds")
+    def idle_lifetime_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        IdleLifetimeSeconds field.
+        """
+        return pulumi.get(self, "idle_lifetime_seconds")
+
+    @idle_lifetime_seconds.setter
+    def idle_lifetime_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "idle_lifetime_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def rotation(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Rotation
+        """
+        return pulumi.get(self, "rotation")
+
+    @rotation.setter
+    def rotation(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "rotation", value)
+
+
 class UserPoolTagArgsDict(TypedDict):
     key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1759,6 +2827,55 @@ class UserPoolTagArgs:
     @value.setter
     def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
+
+
+class WorkloadIdentityMetaDataArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Metadata key.
+    """
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The list of values corresponding to this key.
+    """
+
+@pulumi.input_type
+class WorkloadIdentityMetaDataArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: Metadata key.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: The list of values corresponding to this key.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if values is not None:
+            pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Metadata key.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of values corresponding to this key.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "values", value)
 
 
 class WorkloadPoolTagArgsDict(TypedDict):

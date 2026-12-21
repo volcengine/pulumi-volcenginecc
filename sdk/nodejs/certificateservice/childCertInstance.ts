@@ -15,24 +15,14 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as volcenginecc from "@volcengine/pulumi-volcenginecc";
  *
- * const primaryCertificateserviceChildcertinstanceCase3 = new volcenginecc.certificateservice.ChildCertInstance("primary_certificateservice_childcertinstance_case_3", {
- *     tag: "dx-cert-2",
- *     projectName: "default",
- *     repeatable: true,
- *     noVerifyAndFixChain: false,
- *     importCertificateInfo: {
- *         certificate_chain: `-----BEGIN CERTIFICATE-----
- * MIID0EXAMPLECERTIFICATECONTENT
+ * const primaryCertificateserviceChildcertinstanceCase3 = new volcenginecc.certificateservice.ChildCertInstance("primary_certificateservice_childcertinstance_case_3", {importCertificateInfo: {
+ *     certificate_chain: `-----BEGIN CERTIFICATE-----
+ * DEMO_CERTIFICATE_CHAIN
  * -----END CERTIFICATE-----`,
- *         private_key: `-----BEGIN RSA PRIVATE KEY-----
- * MIIEoEXAMPLEPRIVATEKEYCONTENT
- * -----END RSA PRIVATE KEY-----`,
- *     },
- *     tags: [{
- *         key: "aaa",
- *         value: "111",
- *     }],
- * });
+ *     private_key: `-----BEGIN PRIVATE KEY-----
+ * DEMO_PRIVATE_KEY
+ * -----END PRIVATE KEY-----`,
+ * }});
  * ```
  *
  * ## Import
