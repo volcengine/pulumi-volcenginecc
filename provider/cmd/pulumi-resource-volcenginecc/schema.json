@@ -405,7 +405,12 @@
                 },
                 "agentVersion": {
                     "type": "integer",
-                    "description": "Agent configuration version number.\n"
+                    "description": "Agent configuration version number.\n",
+                    "language": {
+                        "csharp": {
+                            "name": "AgentVersionValue"
+                        }
+                    }
                 },
                 "archivedAt": {
                     "type": "string",

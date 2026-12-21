@@ -29,7 +29,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Agentkit.Outputs
         /// <summary>
         /// Agent configuration version number.
         /// </summary>
-        public readonly int? AgentVersion;
+        public readonly int? AgentVersionValue;
         /// <summary>
         /// First archive time, UTC RFC3339 format.
         /// </summary>
@@ -168,7 +168,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Agentkit.Outputs
             AdditionalFields = additionalFields;
             AgentId = agentId;
             AgentLoop = agentLoop;
-            AgentVersion = agentVersion;
+            AgentVersionValue = agentVersion;
             ArchivedAt = archivedAt;
             CreatedAt = createdAt;
             Description = description;

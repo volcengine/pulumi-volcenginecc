@@ -35,7 +35,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Agentkit.Inputs
         /// Agent configuration version number.
         /// </summary>
         [Input("agentVersion")]
-        public Input<int>? AgentVersion { get; set; }
+        public Input<int>? AgentVersionValue { get; set; }
 
         /// <summary>
         /// First archive time, UTC RFC3339 format.
