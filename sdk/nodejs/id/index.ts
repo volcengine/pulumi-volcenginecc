@@ -20,6 +20,16 @@ export const getAuthConfigs: typeof import("./getAuthConfigs").getAuthConfigs = 
 export const getAuthConfigsOutput: typeof import("./getAuthConfigs").getAuthConfigsOutput = null as any;
 utilities.lazyLoad(exports, ["getAuthConfigs","getAuthConfigsOutput"], () => require("./getAuthConfigs"));
 
+export { GetIdentityProviderOauthArgs, GetIdentityProviderOauthResult, GetIdentityProviderOauthOutputArgs } from "./getIdentityProviderOauth";
+export const getIdentityProviderOauth: typeof import("./getIdentityProviderOauth").getIdentityProviderOauth = null as any;
+export const getIdentityProviderOauthOutput: typeof import("./getIdentityProviderOauth").getIdentityProviderOauthOutput = null as any;
+utilities.lazyLoad(exports, ["getIdentityProviderOauth","getIdentityProviderOauthOutput"], () => require("./getIdentityProviderOauth"));
+
+export { GetIdentityProviderOauthsResult } from "./getIdentityProviderOauths";
+export const getIdentityProviderOauths: typeof import("./getIdentityProviderOauths").getIdentityProviderOauths = null as any;
+export const getIdentityProviderOauthsOutput: typeof import("./getIdentityProviderOauths").getIdentityProviderOauthsOutput = null as any;
+utilities.lazyLoad(exports, ["getIdentityProviderOauths","getIdentityProviderOauthsOutput"], () => require("./getIdentityProviderOauths"));
+
 export { GetOauth2CredentialProviderArgs, GetOauth2CredentialProviderResult, GetOauth2CredentialProviderOutputArgs } from "./getOauth2CredentialProvider";
 export const getOauth2CredentialProvider: typeof import("./getOauth2CredentialProvider").getOauth2CredentialProvider = null as any;
 export const getOauth2CredentialProviderOutput: typeof import("./getOauth2CredentialProvider").getOauth2CredentialProviderOutput = null as any;
@@ -40,6 +50,16 @@ export const getPermissionNamespaces: typeof import("./getPermissionNamespaces")
 export const getPermissionNamespacesOutput: typeof import("./getPermissionNamespaces").getPermissionNamespacesOutput = null as any;
 utilities.lazyLoad(exports, ["getPermissionNamespaces","getPermissionNamespacesOutput"], () => require("./getPermissionNamespaces"));
 
+export { GetPoliciesResult } from "./getPolicies";
+export const getPolicies: typeof import("./getPolicies").getPolicies = null as any;
+export const getPoliciesOutput: typeof import("./getPolicies").getPoliciesOutput = null as any;
+utilities.lazyLoad(exports, ["getPolicies","getPoliciesOutput"], () => require("./getPolicies"));
+
+export { GetPolicyArgs, GetPolicyResult, GetPolicyOutputArgs } from "./getPolicy";
+export const getPolicy: typeof import("./getPolicy").getPolicy = null as any;
+export const getPolicyOutput: typeof import("./getPolicy").getPolicyOutput = null as any;
+utilities.lazyLoad(exports, ["getPolicy","getPolicyOutput"], () => require("./getPolicy"));
+
 export { GetServiceArgs, GetServiceResult, GetServiceOutputArgs } from "./getService";
 export const getService: typeof import("./getService").getService = null as any;
 export const getServiceOutput: typeof import("./getService").getServiceOutput = null as any;
@@ -50,15 +70,45 @@ export const getServices: typeof import("./getServices").getServices = null as a
 export const getServicesOutput: typeof import("./getServices").getServicesOutput = null as any;
 utilities.lazyLoad(exports, ["getServices","getServicesOutput"], () => require("./getServices"));
 
+export { GetUserArgs, GetUserResult, GetUserOutputArgs } from "./getUser";
+export const getUser: typeof import("./getUser").getUser = null as any;
+export const getUserOutput: typeof import("./getUser").getUserOutput = null as any;
+utilities.lazyLoad(exports, ["getUser","getUserOutput"], () => require("./getUser"));
+
 export { GetUserPoolArgs, GetUserPoolResult, GetUserPoolOutputArgs } from "./getUserPool";
 export const getUserPool: typeof import("./getUserPool").getUserPool = null as any;
 export const getUserPoolOutput: typeof import("./getUserPool").getUserPoolOutput = null as any;
 utilities.lazyLoad(exports, ["getUserPool","getUserPoolOutput"], () => require("./getUserPool"));
 
+export { GetUserPoolClientArgs, GetUserPoolClientResult, GetUserPoolClientOutputArgs } from "./getUserPoolClient";
+export const getUserPoolClient: typeof import("./getUserPoolClient").getUserPoolClient = null as any;
+export const getUserPoolClientOutput: typeof import("./getUserPoolClient").getUserPoolClientOutput = null as any;
+utilities.lazyLoad(exports, ["getUserPoolClient","getUserPoolClientOutput"], () => require("./getUserPoolClient"));
+
+export { GetUserPoolClientsResult } from "./getUserPoolClients";
+export const getUserPoolClients: typeof import("./getUserPoolClients").getUserPoolClients = null as any;
+export const getUserPoolClientsOutput: typeof import("./getUserPoolClients").getUserPoolClientsOutput = null as any;
+utilities.lazyLoad(exports, ["getUserPoolClients","getUserPoolClientsOutput"], () => require("./getUserPoolClients"));
+
 export { GetUserPoolsResult } from "./getUserPools";
 export const getUserPools: typeof import("./getUserPools").getUserPools = null as any;
 export const getUserPoolsOutput: typeof import("./getUserPools").getUserPoolsOutput = null as any;
 utilities.lazyLoad(exports, ["getUserPools","getUserPoolsOutput"], () => require("./getUserPools"));
+
+export { GetUsersResult } from "./getUsers";
+export const getUsers: typeof import("./getUsers").getUsers = null as any;
+export const getUsersOutput: typeof import("./getUsers").getUsersOutput = null as any;
+utilities.lazyLoad(exports, ["getUsers","getUsersOutput"], () => require("./getUsers"));
+
+export { GetWorkloadIdentitiesResult } from "./getWorkloadIdentities";
+export const getWorkloadIdentities: typeof import("./getWorkloadIdentities").getWorkloadIdentities = null as any;
+export const getWorkloadIdentitiesOutput: typeof import("./getWorkloadIdentities").getWorkloadIdentitiesOutput = null as any;
+utilities.lazyLoad(exports, ["getWorkloadIdentities","getWorkloadIdentitiesOutput"], () => require("./getWorkloadIdentities"));
+
+export { GetWorkloadIdentityArgs, GetWorkloadIdentityResult, GetWorkloadIdentityOutputArgs } from "./getWorkloadIdentity";
+export const getWorkloadIdentity: typeof import("./getWorkloadIdentity").getWorkloadIdentity = null as any;
+export const getWorkloadIdentityOutput: typeof import("./getWorkloadIdentity").getWorkloadIdentityOutput = null as any;
+utilities.lazyLoad(exports, ["getWorkloadIdentity","getWorkloadIdentityOutput"], () => require("./getWorkloadIdentity"));
 
 export { GetWorkloadPoolArgs, GetWorkloadPoolResult, GetWorkloadPoolOutputArgs } from "./getWorkloadPool";
 export const getWorkloadPool: typeof import("./getWorkloadPool").getWorkloadPool = null as any;
@@ -70,6 +120,11 @@ export const getWorkloadPools: typeof import("./getWorkloadPools").getWorkloadPo
 export const getWorkloadPoolsOutput: typeof import("./getWorkloadPools").getWorkloadPoolsOutput = null as any;
 utilities.lazyLoad(exports, ["getWorkloadPools","getWorkloadPoolsOutput"], () => require("./getWorkloadPools"));
 
+export { IdentityProviderOauthArgs, IdentityProviderOauthState } from "./identityProviderOauth";
+export type IdentityProviderOauth = import("./identityProviderOauth").IdentityProviderOauth;
+export const IdentityProviderOauth: typeof import("./identityProviderOauth").IdentityProviderOauth = null as any;
+utilities.lazyLoad(exports, ["IdentityProviderOauth"], () => require("./identityProviderOauth"));
+
 export { Oauth2CredentialProviderArgs, Oauth2CredentialProviderState } from "./oauth2CredentialProvider";
 export type Oauth2CredentialProvider = import("./oauth2CredentialProvider").Oauth2CredentialProvider;
 export const Oauth2CredentialProvider: typeof import("./oauth2CredentialProvider").Oauth2CredentialProvider = null as any;
@@ -80,15 +135,35 @@ export type PermissionNamespace = import("./permissionNamespace").PermissionName
 export const PermissionNamespace: typeof import("./permissionNamespace").PermissionNamespace = null as any;
 utilities.lazyLoad(exports, ["PermissionNamespace"], () => require("./permissionNamespace"));
 
+export { PolicyArgs, PolicyState } from "./policy";
+export type Policy = import("./policy").Policy;
+export const Policy: typeof import("./policy").Policy = null as any;
+utilities.lazyLoad(exports, ["Policy"], () => require("./policy"));
+
 export { ServiceArgs, ServiceState } from "./service";
 export type Service = import("./service").Service;
 export const Service: typeof import("./service").Service = null as any;
 utilities.lazyLoad(exports, ["Service"], () => require("./service"));
 
+export { UserArgs, UserState } from "./user";
+export type User = import("./user").User;
+export const User: typeof import("./user").User = null as any;
+utilities.lazyLoad(exports, ["User"], () => require("./user"));
+
 export { UserPoolArgs, UserPoolState } from "./userPool";
 export type UserPool = import("./userPool").UserPool;
 export const UserPool: typeof import("./userPool").UserPool = null as any;
 utilities.lazyLoad(exports, ["UserPool"], () => require("./userPool"));
+
+export { UserPoolClientArgs, UserPoolClientState } from "./userPoolClient";
+export type UserPoolClient = import("./userPoolClient").UserPoolClient;
+export const UserPoolClient: typeof import("./userPoolClient").UserPoolClient = null as any;
+utilities.lazyLoad(exports, ["UserPoolClient"], () => require("./userPoolClient"));
+
+export { WorkloadIdentityArgs, WorkloadIdentityState } from "./workloadIdentity";
+export type WorkloadIdentity = import("./workloadIdentity").WorkloadIdentity;
+export const WorkloadIdentity: typeof import("./workloadIdentity").WorkloadIdentity = null as any;
+utilities.lazyLoad(exports, ["WorkloadIdentity"], () => require("./workloadIdentity"));
 
 export { WorkloadPoolArgs, WorkloadPoolState } from "./workloadPool";
 export type WorkloadPool = import("./workloadPool").WorkloadPool;
@@ -102,14 +177,24 @@ const _module = {
         switch (type) {
             case "volcenginecc:id/authConfig:AuthConfig":
                 return new AuthConfig(name, <any>undefined, { urn })
+            case "volcenginecc:id/identityProviderOauth:IdentityProviderOauth":
+                return new IdentityProviderOauth(name, <any>undefined, { urn })
             case "volcenginecc:id/oauth2CredentialProvider:Oauth2CredentialProvider":
                 return new Oauth2CredentialProvider(name, <any>undefined, { urn })
             case "volcenginecc:id/permissionNamespace:PermissionNamespace":
                 return new PermissionNamespace(name, <any>undefined, { urn })
+            case "volcenginecc:id/policy:Policy":
+                return new Policy(name, <any>undefined, { urn })
             case "volcenginecc:id/service:Service":
                 return new Service(name, <any>undefined, { urn })
+            case "volcenginecc:id/user:User":
+                return new User(name, <any>undefined, { urn })
             case "volcenginecc:id/userPool:UserPool":
                 return new UserPool(name, <any>undefined, { urn })
+            case "volcenginecc:id/userPoolClient:UserPoolClient":
+                return new UserPoolClient(name, <any>undefined, { urn })
+            case "volcenginecc:id/workloadIdentity:WorkloadIdentity":
+                return new WorkloadIdentity(name, <any>undefined, { urn })
             case "volcenginecc:id/workloadPool:WorkloadPool":
                 return new WorkloadPool(name, <any>undefined, { urn })
             default:
@@ -118,8 +203,13 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("volcenginecc", "id/authConfig", _module)
+pulumi.runtime.registerResourceModule("volcenginecc", "id/identityProviderOauth", _module)
 pulumi.runtime.registerResourceModule("volcenginecc", "id/oauth2CredentialProvider", _module)
 pulumi.runtime.registerResourceModule("volcenginecc", "id/permissionNamespace", _module)
+pulumi.runtime.registerResourceModule("volcenginecc", "id/policy", _module)
 pulumi.runtime.registerResourceModule("volcenginecc", "id/service", _module)
+pulumi.runtime.registerResourceModule("volcenginecc", "id/user", _module)
 pulumi.runtime.registerResourceModule("volcenginecc", "id/userPool", _module)
+pulumi.runtime.registerResourceModule("volcenginecc", "id/userPoolClient", _module)
+pulumi.runtime.registerResourceModule("volcenginecc", "id/workloadIdentity", _module)
 pulumi.runtime.registerResourceModule("volcenginecc", "id/workloadPool", _module)

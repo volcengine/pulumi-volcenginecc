@@ -45,12 +45,8 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var vpncustomergatewayDemo = new CustomerGateway("vpncustomergatewayDemo", CustomerGatewayArgs.builder()
+ *             .ipAddress("192.0.2.10")
  *             .asn(64513)
- *             .customerGatewayName("ccapi-test")
- *             .description("testdesc")
- *             .ipAddress("115.***.151.5")
- *             .ipVersion("ipv4")
- *             .projectName("default")
  *             .build());
  * 
  *     }

@@ -10,6 +10,7 @@ import { Provider } from "./provider";
 
 
 // Export sub-modules:
+import * as agentkit from "./agentkit";
 import * as alb from "./alb";
 import * as apig from "./apig";
 import * as ark from "./ark";
@@ -25,6 +26,7 @@ import * as cloudidentity from "./cloudidentity";
 import * as cloudmonitor from "./cloudmonitor";
 import * as cloudtrail from "./cloudtrail";
 import * as config from "./config";
+import * as cp from "./cp";
 import * as cr from "./cr";
 import * as directconnect from "./directconnect";
 import * as dns from "./dns";
@@ -70,6 +72,7 @@ import * as vpn from "./vpn";
 import * as waf from "./waf";
 
 export {
+    agentkit,
     alb,
     apig,
     ark,
@@ -85,6 +88,7 @@ export {
     cloudmonitor,
     cloudtrail,
     config,
+    cp,
     cr,
     directconnect,
     dns,

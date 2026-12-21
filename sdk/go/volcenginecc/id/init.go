@@ -23,14 +23,24 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "volcenginecc:id/authConfig:AuthConfig":
 		r = &AuthConfig{}
+	case "volcenginecc:id/identityProviderOauth:IdentityProviderOauth":
+		r = &IdentityProviderOauth{}
 	case "volcenginecc:id/oauth2CredentialProvider:Oauth2CredentialProvider":
 		r = &Oauth2CredentialProvider{}
 	case "volcenginecc:id/permissionNamespace:PermissionNamespace":
 		r = &PermissionNamespace{}
+	case "volcenginecc:id/policy:Policy":
+		r = &Policy{}
 	case "volcenginecc:id/service:Service":
 		r = &Service{}
+	case "volcenginecc:id/user:User":
+		r = &User{}
 	case "volcenginecc:id/userPool:UserPool":
 		r = &UserPool{}
+	case "volcenginecc:id/userPoolClient:UserPoolClient":
+		r = &UserPoolClient{}
+	case "volcenginecc:id/workloadIdentity:WorkloadIdentity":
+		r = &WorkloadIdentity{}
 	case "volcenginecc:id/workloadPool:WorkloadPool":
 		r = &WorkloadPool{}
 	default:
@@ -53,6 +63,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"volcenginecc",
+		"id/identityProviderOauth",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"volcenginecc",
 		"id/oauth2CredentialProvider",
 		&module{version},
 	)
@@ -63,12 +78,32 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"volcenginecc",
+		"id/policy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"volcenginecc",
 		"id/service",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"volcenginecc",
+		"id/user",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"volcenginecc",
 		"id/userPool",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"volcenginecc",
+		"id/userPoolClient",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"volcenginecc",
+		"id/workloadIdentity",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

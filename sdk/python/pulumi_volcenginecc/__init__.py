@@ -11,6 +11,8 @@ from ._inputs import *
 
 # Make subpackages available:
 if typing.TYPE_CHECKING:
+    import pulumi_volcenginecc.agentkit as __agentkit
+    agentkit = __agentkit
     import pulumi_volcenginecc.alb as __alb
     alb = __alb
     import pulumi_volcenginecc.apig as __apig
@@ -41,6 +43,8 @@ if typing.TYPE_CHECKING:
     cloudtrail = __cloudtrail
     import pulumi_volcenginecc.config as __config
     config = __config
+    import pulumi_volcenginecc.cp as __cp
+    cp = __cp
     import pulumi_volcenginecc.cr as __cr
     cr = __cr
     import pulumi_volcenginecc.directconnect as __directconnect
@@ -126,6 +130,7 @@ if typing.TYPE_CHECKING:
     import pulumi_volcenginecc.waf as __waf
     waf = __waf
 else:
+    agentkit = _utilities.lazy_import('pulumi_volcenginecc.agentkit')
     alb = _utilities.lazy_import('pulumi_volcenginecc.alb')
     apig = _utilities.lazy_import('pulumi_volcenginecc.apig')
     ark = _utilities.lazy_import('pulumi_volcenginecc.ark')
@@ -141,6 +146,7 @@ else:
     cloudmonitor = _utilities.lazy_import('pulumi_volcenginecc.cloudmonitor')
     cloudtrail = _utilities.lazy_import('pulumi_volcenginecc.cloudtrail')
     config = _utilities.lazy_import('pulumi_volcenginecc.config')
+    cp = _utilities.lazy_import('pulumi_volcenginecc.cp')
     cr = _utilities.lazy_import('pulumi_volcenginecc.cr')
     directconnect = _utilities.lazy_import('pulumi_volcenginecc.directconnect')
     dns = _utilities.lazy_import('pulumi_volcenginecc.dns')
@@ -187,6 +193,182 @@ else:
 _utilities.register(
     resource_modules="""
 [
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/agent",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/agent:Agent": "Agent"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/apiKey",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/apiKey:ApiKey": "ApiKey"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/e2bApiKey",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/e2bApiKey:E2bApiKey": "E2bApiKey"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/environment",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/environment:Environment": "Environment"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/gateway",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/gateway:Gateway": "Gateway"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/gatewayConsumer",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/gatewayConsumer:GatewayConsumer": "GatewayConsumer"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/gatewayConsumerApiKey",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/gatewayConsumerApiKey:GatewayConsumerApiKey": "GatewayConsumerApiKey"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/gatewayPluginBinding",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/gatewayPluginBinding:GatewayPluginBinding": "GatewayPluginBinding"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/knowledgeBase",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/knowledgeBase:KnowledgeBase": "KnowledgeBase"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/mcpService",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/mcpService:McpService": "McpService"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/mcpToolset",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/mcpToolset:McpToolset": "McpToolset"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/memoryCollection",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/memoryCollection:MemoryCollection": "MemoryCollection"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/memoryStore",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/memoryStore:MemoryStore": "MemoryStore"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/modelGateway",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/modelGateway:ModelGateway": "ModelGateway"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/modelGatewayConsumerConfig",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/modelGatewayConsumerConfig:ModelGatewayConsumerConfig": "ModelGatewayConsumerConfig"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/modelGatewayProvider",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/modelGatewayProvider:ModelGatewayProvider": "ModelGatewayProvider"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/runtime",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/runtime:Runtime": "Runtime"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/session",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/session:Session": "Session"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/sessionStore",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/sessionStore:SessionStore": "SessionStore"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/tool",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/tool:Tool": "Tool"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/workspace",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/workspace:Workspace": "Workspace"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "agentkit/workspaceMember",
+  "fqn": "pulumi_volcenginecc.agentkit",
+  "classes": {
+   "volcenginecc:agentkit/workspaceMember:WorkspaceMember": "WorkspaceMember"
+  }
+ },
  {
   "pkg": "volcenginecc",
   "mod": "alb/acl",
@@ -709,6 +891,22 @@ _utilities.register(
  },
  {
   "pkg": "volcenginecc",
+  "mod": "cp/pipeline",
+  "fqn": "pulumi_volcenginecc.cp",
+  "classes": {
+   "volcenginecc:cp/pipeline:Pipeline": "Pipeline"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "cp/workspace",
+  "fqn": "pulumi_volcenginecc.cp",
+  "classes": {
+   "volcenginecc:cp/workspace:Workspace": "Workspace"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
   "mod": "cr/endpointAclPolicy",
   "fqn": "pulumi_volcenginecc.cr",
   "classes": {
@@ -1197,6 +1395,14 @@ _utilities.register(
  },
  {
   "pkg": "volcenginecc",
+  "mod": "id/identityProviderOauth",
+  "fqn": "pulumi_volcenginecc.id",
+  "classes": {
+   "volcenginecc:id/identityProviderOauth:IdentityProviderOauth": "IdentityProviderOauth"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
   "mod": "id/oauth2CredentialProvider",
   "fqn": "pulumi_volcenginecc.id",
   "classes": {
@@ -1213,6 +1419,14 @@ _utilities.register(
  },
  {
   "pkg": "volcenginecc",
+  "mod": "id/policy",
+  "fqn": "pulumi_volcenginecc.id",
+  "classes": {
+   "volcenginecc:id/policy:Policy": "Policy"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
   "mod": "id/service",
   "fqn": "pulumi_volcenginecc.id",
   "classes": {
@@ -1221,10 +1435,34 @@ _utilities.register(
  },
  {
   "pkg": "volcenginecc",
+  "mod": "id/user",
+  "fqn": "pulumi_volcenginecc.id",
+  "classes": {
+   "volcenginecc:id/user:User": "User"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
   "mod": "id/userPool",
   "fqn": "pulumi_volcenginecc.id",
   "classes": {
    "volcenginecc:id/userPool:UserPool": "UserPool"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "id/userPoolClient",
+  "fqn": "pulumi_volcenginecc.id",
+  "classes": {
+   "volcenginecc:id/userPoolClient:UserPoolClient": "UserPoolClient"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "id/workloadIdentity",
+  "fqn": "pulumi_volcenginecc.id",
+  "classes": {
+   "volcenginecc:id/workloadIdentity:WorkloadIdentity": "WorkloadIdentity"
   }
  },
  {
@@ -1769,6 +2007,14 @@ _utilities.register(
   "fqn": "pulumi_volcenginecc.redis",
   "classes": {
    "volcenginecc:redis/parameterGroup:ParameterGroup": "ParameterGroup"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "redis/ssl",
+  "fqn": "pulumi_volcenginecc.redis",
+  "classes": {
+   "volcenginecc:redis/ssl:Ssl": "Ssl"
   }
  },
  {

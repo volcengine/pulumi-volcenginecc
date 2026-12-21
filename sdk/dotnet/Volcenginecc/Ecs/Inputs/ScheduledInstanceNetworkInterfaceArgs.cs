@@ -52,12 +52,6 @@ namespace Volcengine.Pulumi.Volcenginecc.Ecs.Inputs
         [Input("subnetId")]
         public Input<string>? SubnetId { get; set; }
 
-        /// <summary>
-        /// Private network
-        /// </summary>
-        [Input("vpcId")]
-        public Input<string>? VpcId { get; set; }
-
         public ScheduledInstanceNetworkInterfaceArgs()
         {
         }

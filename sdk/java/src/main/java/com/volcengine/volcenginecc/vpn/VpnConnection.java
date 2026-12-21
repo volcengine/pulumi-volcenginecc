@@ -36,8 +36,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.volcengine.volcenginecc.vpn.VpnConnection;
  * import com.volcengine.volcenginecc.vpn.VpnConnectionArgs;
- * import com.pulumi.volcenginecc.vpn.inputs.VpnConnectionIkeConfigArgs;
- * import com.pulumi.volcenginecc.vpn.inputs.VpnConnectionIpsecConfigArgs;
  * import com.pulumi.volcenginecc.vpn.inputs.VpnConnectionBgpInfoArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
@@ -53,40 +51,15 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var vpnVpnConnectionDemo = new VpnConnection("vpnVpnConnectionDemo", VpnConnectionArgs.builder()
- *             .vpnConnectionName("terraform-test")
- *             .description("IPsec-test")
- *             .vpnGatewayId("vgw-3nqn2s36hu1a89xxxxxxx")
- *             .projectName("default")
- *             .logEnabled(true)
- *             .localSubnets("0.0.0.0/2")
- *             .remoteSubnets("0.0.0.0/2")
- *             .customerGatewayId("cgw-vzzoltnuu41s865ykxxxxxx")
- *             .negotiateInstantly(false)
- *             .ikeConfig(VpnConnectionIkeConfigArgs.builder()
- *                 .psk("88888888")
- *                 .version("ikev1")
- *                 .mode("aggressive")
- *                 .auth_alg("sha1")
- *                 .enc_alg("aes")
- *                 .dh_group("group2")
- *                 .lifetime(86400)
- *                 .local_id("0.0.0.0")
- *                 .remote_id("0.0.0.0")
- *                 .build())
- *             .ipsecConfig(VpnConnectionIpsecConfigArgs.builder()
- *                 .auth_alg("sha1")
- *                 .dh_group("group2")
- *                 .enc_alg("aes")
- *                 .lifetime(86400)
- *                 .build())
+ *             .vpnGatewayId("vgw-example")
+ *             .customerGatewayId("cgw-example")
+ *             .localSubnets("0.0.0.0/0")
+ *             .remoteSubnets("0.0.0.0/0")
  *             .bgpInfo(VpnConnectionBgpInfoArgs.builder()
  *                 .enable_bgp(true)
- *                 .tunnel_cidr("169.xxx.30.40/30")
- *                 .local_bgp_ip("169.xxx.30.41")
+ *                 .tunnel_cidr("169.254.100.0/30")
+ *                 .local_bgp_ip("169.254.100.1")
  *                 .build())
- *             .attachType("VpnGateway")
- *             .natTraversal(true)
- *             .dpdAction("restart")
  *             .build());
  * 
  *     }

@@ -618,8 +618,8 @@ github.com/vmihailenco/msgpack/v5 v5.4.1 h1:cQriyiUvjTwOHg8QZaPihLWeRAAVoCpE00IU
 github.com/vmihailenco/msgpack/v5 v5.4.1/go.mod h1:GaZTsDaehaPpQVyxrf5mtQlH+pc21PIudVV/E3rRQok=
 github.com/vmihailenco/tagparser/v2 v2.0.0 h1:y09buUbR+b5aycVFQs/g70pqKVZNBmxwAhO7/IwNM9g=
 github.com/vmihailenco/tagparser/v2 v2.0.0/go.mod h1:Wri+At7QHww0WTrCBeu4J6bNtoV6mEfg5OIWRZA9qds=
-github.com/volcengine/terraform-provider-volcenginecc v0.0.82 h1:6x+HEINnvQMewONC7C6ee6+IP9fhOBFyPAuruXoUTcg=
-github.com/volcengine/terraform-provider-volcenginecc v0.0.82/go.mod h1:kUaIRXGsL9CGLYuLgUcTsTlvkAJ4o7/G7RCbPzB+B/U=
+github.com/volcengine/terraform-provider-volcenginecc v0.0.83 h1:E1t7AoGi2JoLoX5vvgemlSpypAKyxFUu01TFQ6kG38E=
+github.com/volcengine/terraform-provider-volcenginecc v0.0.83/go.mod h1:kUaIRXGsL9CGLYuLgUcTsTlvkAJ4o7/G7RCbPzB+B/U=
 github.com/volcengine/volc-sdk-golang v1.0.23 h1:anOslb2Qp6ywnsbyq9jqR0ljuO63kg9PY+4OehIk5R8=
 github.com/volcengine/volc-sdk-golang v1.0.23/go.mod h1:AfG/PZRUkHJ9inETvbjNifTDgut25Wbkm2QoYBTbvyU=
 github.com/volcengine/volcengine-go-sdk v1.2.69 h1:yIxDWiPJzL4P/cnmxhsyT6IN6BPjfD+bvGTTTPVCC+o=

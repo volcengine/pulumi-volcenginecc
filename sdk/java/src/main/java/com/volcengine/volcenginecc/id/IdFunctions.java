@@ -12,26 +12,46 @@ import com.pulumi.resources.InvokeArgs;
 import com.volcengine.volcenginecc.Utilities;
 import com.volcengine.volcenginecc.id.inputs.GetAuthConfigArgs;
 import com.volcengine.volcenginecc.id.inputs.GetAuthConfigPlainArgs;
+import com.volcengine.volcenginecc.id.inputs.GetIdentityProviderOauthArgs;
+import com.volcengine.volcenginecc.id.inputs.GetIdentityProviderOauthPlainArgs;
 import com.volcengine.volcenginecc.id.inputs.GetOauth2CredentialProviderArgs;
 import com.volcengine.volcenginecc.id.inputs.GetOauth2CredentialProviderPlainArgs;
 import com.volcengine.volcenginecc.id.inputs.GetPermissionNamespaceArgs;
 import com.volcengine.volcenginecc.id.inputs.GetPermissionNamespacePlainArgs;
+import com.volcengine.volcenginecc.id.inputs.GetPolicyArgs;
+import com.volcengine.volcenginecc.id.inputs.GetPolicyPlainArgs;
 import com.volcengine.volcenginecc.id.inputs.GetServiceArgs;
 import com.volcengine.volcenginecc.id.inputs.GetServicePlainArgs;
+import com.volcengine.volcenginecc.id.inputs.GetUserArgs;
+import com.volcengine.volcenginecc.id.inputs.GetUserPlainArgs;
 import com.volcengine.volcenginecc.id.inputs.GetUserPoolArgs;
+import com.volcengine.volcenginecc.id.inputs.GetUserPoolClientArgs;
+import com.volcengine.volcenginecc.id.inputs.GetUserPoolClientPlainArgs;
 import com.volcengine.volcenginecc.id.inputs.GetUserPoolPlainArgs;
+import com.volcengine.volcenginecc.id.inputs.GetWorkloadIdentityArgs;
+import com.volcengine.volcenginecc.id.inputs.GetWorkloadIdentityPlainArgs;
 import com.volcengine.volcenginecc.id.inputs.GetWorkloadPoolArgs;
 import com.volcengine.volcenginecc.id.inputs.GetWorkloadPoolPlainArgs;
 import com.volcengine.volcenginecc.id.outputs.GetAuthConfigResult;
 import com.volcengine.volcenginecc.id.outputs.GetAuthConfigsResult;
+import com.volcengine.volcenginecc.id.outputs.GetIdentityProviderOauthResult;
+import com.volcengine.volcenginecc.id.outputs.GetIdentityProviderOauthsResult;
 import com.volcengine.volcenginecc.id.outputs.GetOauth2CredentialProviderResult;
 import com.volcengine.volcenginecc.id.outputs.GetOauth2CredentialProvidersResult;
 import com.volcengine.volcenginecc.id.outputs.GetPermissionNamespaceResult;
 import com.volcengine.volcenginecc.id.outputs.GetPermissionNamespacesResult;
+import com.volcengine.volcenginecc.id.outputs.GetPoliciesResult;
+import com.volcengine.volcenginecc.id.outputs.GetPolicyResult;
 import com.volcengine.volcenginecc.id.outputs.GetServiceResult;
 import com.volcengine.volcenginecc.id.outputs.GetServicesResult;
+import com.volcengine.volcenginecc.id.outputs.GetUserPoolClientResult;
+import com.volcengine.volcenginecc.id.outputs.GetUserPoolClientsResult;
 import com.volcengine.volcenginecc.id.outputs.GetUserPoolResult;
 import com.volcengine.volcenginecc.id.outputs.GetUserPoolsResult;
+import com.volcengine.volcenginecc.id.outputs.GetUserResult;
+import com.volcengine.volcenginecc.id.outputs.GetUsersResult;
+import com.volcengine.volcenginecc.id.outputs.GetWorkloadIdentitiesResult;
+import com.volcengine.volcenginecc.id.outputs.GetWorkloadIdentityResult;
 import com.volcengine.volcenginecc.id.outputs.GetWorkloadPoolResult;
 import com.volcengine.volcenginecc.id.outputs.GetWorkloadPoolsResult;
 import java.util.concurrent.CompletableFuture;
@@ -120,6 +140,90 @@ public final class IdFunctions {
      */
     public static CompletableFuture<GetAuthConfigsResult> getAuthConfigsPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("volcenginecc:id/getAuthConfigs:getAuthConfigs", TypeShape.of(GetAuthConfigsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::IdentityProviderOAuth
+     * 
+     */
+    public static Output<GetIdentityProviderOauthResult> getIdentityProviderOauth(GetIdentityProviderOauthArgs args) {
+        return getIdentityProviderOauth(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::ID::IdentityProviderOAuth
+     * 
+     */
+    public static CompletableFuture<GetIdentityProviderOauthResult> getIdentityProviderOauthPlain(GetIdentityProviderOauthPlainArgs args) {
+        return getIdentityProviderOauthPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::ID::IdentityProviderOAuth
+     * 
+     */
+    public static Output<GetIdentityProviderOauthResult> getIdentityProviderOauth(GetIdentityProviderOauthArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getIdentityProviderOauth:getIdentityProviderOauth", TypeShape.of(GetIdentityProviderOauthResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::IdentityProviderOAuth
+     * 
+     */
+    public static Output<GetIdentityProviderOauthResult> getIdentityProviderOauth(GetIdentityProviderOauthArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getIdentityProviderOauth:getIdentityProviderOauth", TypeShape.of(GetIdentityProviderOauthResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::IdentityProviderOAuth
+     * 
+     */
+    public static CompletableFuture<GetIdentityProviderOauthResult> getIdentityProviderOauthPlain(GetIdentityProviderOauthPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:id/getIdentityProviderOauth:getIdentityProviderOauth", TypeShape.of(GetIdentityProviderOauthResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::IdentityProviderOAuth
+     * 
+     */
+    public static Output<GetIdentityProviderOauthsResult> getIdentityProviderOauths() {
+        return getIdentityProviderOauths(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::IdentityProviderOAuth
+     * 
+     */
+    public static CompletableFuture<GetIdentityProviderOauthsResult> getIdentityProviderOauthsPlain() {
+        return getIdentityProviderOauthsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::IdentityProviderOAuth
+     * 
+     */
+    public static Output<GetIdentityProviderOauthsResult> getIdentityProviderOauths(InvokeArgs args) {
+        return getIdentityProviderOauths(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::IdentityProviderOAuth
+     * 
+     */
+    public static CompletableFuture<GetIdentityProviderOauthsResult> getIdentityProviderOauthsPlain(InvokeArgs args) {
+        return getIdentityProviderOauthsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::IdentityProviderOAuth
+     * 
+     */
+    public static Output<GetIdentityProviderOauthsResult> getIdentityProviderOauths(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getIdentityProviderOauths:getIdentityProviderOauths", TypeShape.of(GetIdentityProviderOauthsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::IdentityProviderOAuth
+     * 
+     */
+    public static Output<GetIdentityProviderOauthsResult> getIdentityProviderOauths(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getIdentityProviderOauths:getIdentityProviderOauths", TypeShape.of(GetIdentityProviderOauthsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::IdentityProviderOAuth
+     * 
+     */
+    public static CompletableFuture<GetIdentityProviderOauthsResult> getIdentityProviderOauthsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:id/getIdentityProviderOauths:getIdentityProviderOauths", TypeShape.of(GetIdentityProviderOauthsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Data Source schema for Volcengine::ID::Oauth2CredentialProvider
@@ -290,6 +394,90 @@ public final class IdFunctions {
         return Deployment.getInstance().invokeAsync("volcenginecc:id/getPermissionNamespaces:getPermissionNamespaces", TypeShape.of(GetPermissionNamespacesResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Plural Data Source schema for Volcengine::ID::Policy
+     * 
+     */
+    public static Output<GetPoliciesResult> getPolicies() {
+        return getPolicies(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::Policy
+     * 
+     */
+    public static CompletableFuture<GetPoliciesResult> getPoliciesPlain() {
+        return getPoliciesPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::Policy
+     * 
+     */
+    public static Output<GetPoliciesResult> getPolicies(InvokeArgs args) {
+        return getPolicies(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::Policy
+     * 
+     */
+    public static CompletableFuture<GetPoliciesResult> getPoliciesPlain(InvokeArgs args) {
+        return getPoliciesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::Policy
+     * 
+     */
+    public static Output<GetPoliciesResult> getPolicies(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getPolicies:getPolicies", TypeShape.of(GetPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::Policy
+     * 
+     */
+    public static Output<GetPoliciesResult> getPolicies(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getPolicies:getPolicies", TypeShape.of(GetPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::Policy
+     * 
+     */
+    public static CompletableFuture<GetPoliciesResult> getPoliciesPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:id/getPolicies:getPolicies", TypeShape.of(GetPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::Policy
+     * 
+     */
+    public static Output<GetPolicyResult> getPolicy(GetPolicyArgs args) {
+        return getPolicy(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::ID::Policy
+     * 
+     */
+    public static CompletableFuture<GetPolicyResult> getPolicyPlain(GetPolicyPlainArgs args) {
+        return getPolicyPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::ID::Policy
+     * 
+     */
+    public static Output<GetPolicyResult> getPolicy(GetPolicyArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getPolicy:getPolicy", TypeShape.of(GetPolicyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::Policy
+     * 
+     */
+    public static Output<GetPolicyResult> getPolicy(GetPolicyArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getPolicy:getPolicy", TypeShape.of(GetPolicyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::Policy
+     * 
+     */
+    public static CompletableFuture<GetPolicyResult> getPolicyPlain(GetPolicyPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:id/getPolicy:getPolicy", TypeShape.of(GetPolicyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Data Source schema for Volcengine::ID::Service
      * 
      */
@@ -374,6 +562,41 @@ public final class IdFunctions {
         return Deployment.getInstance().invokeAsync("volcenginecc:id/getServices:getServices", TypeShape.of(GetServicesResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Data Source schema for Volcengine::ID::User
+     * 
+     */
+    public static Output<GetUserResult> getUser(GetUserArgs args) {
+        return getUser(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::ID::User
+     * 
+     */
+    public static CompletableFuture<GetUserResult> getUserPlain(GetUserPlainArgs args) {
+        return getUserPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::ID::User
+     * 
+     */
+    public static Output<GetUserResult> getUser(GetUserArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getUser:getUser", TypeShape.of(GetUserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::User
+     * 
+     */
+    public static Output<GetUserResult> getUser(GetUserArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getUser:getUser", TypeShape.of(GetUserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::User
+     * 
+     */
+    public static CompletableFuture<GetUserResult> getUserPlain(GetUserPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:id/getUser:getUser", TypeShape.of(GetUserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Data Source schema for Volcengine::ID::UserPool
      * 
      */
@@ -407,6 +630,90 @@ public final class IdFunctions {
      */
     public static CompletableFuture<GetUserPoolResult> getUserPoolPlain(GetUserPoolPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("volcenginecc:id/getUserPool:getUserPool", TypeShape.of(GetUserPoolResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::UserPoolClient
+     * 
+     */
+    public static Output<GetUserPoolClientResult> getUserPoolClient(GetUserPoolClientArgs args) {
+        return getUserPoolClient(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::ID::UserPoolClient
+     * 
+     */
+    public static CompletableFuture<GetUserPoolClientResult> getUserPoolClientPlain(GetUserPoolClientPlainArgs args) {
+        return getUserPoolClientPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::ID::UserPoolClient
+     * 
+     */
+    public static Output<GetUserPoolClientResult> getUserPoolClient(GetUserPoolClientArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getUserPoolClient:getUserPoolClient", TypeShape.of(GetUserPoolClientResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::UserPoolClient
+     * 
+     */
+    public static Output<GetUserPoolClientResult> getUserPoolClient(GetUserPoolClientArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getUserPoolClient:getUserPoolClient", TypeShape.of(GetUserPoolClientResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::UserPoolClient
+     * 
+     */
+    public static CompletableFuture<GetUserPoolClientResult> getUserPoolClientPlain(GetUserPoolClientPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:id/getUserPoolClient:getUserPoolClient", TypeShape.of(GetUserPoolClientResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::UserPoolClient
+     * 
+     */
+    public static Output<GetUserPoolClientsResult> getUserPoolClients() {
+        return getUserPoolClients(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::UserPoolClient
+     * 
+     */
+    public static CompletableFuture<GetUserPoolClientsResult> getUserPoolClientsPlain() {
+        return getUserPoolClientsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::UserPoolClient
+     * 
+     */
+    public static Output<GetUserPoolClientsResult> getUserPoolClients(InvokeArgs args) {
+        return getUserPoolClients(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::UserPoolClient
+     * 
+     */
+    public static CompletableFuture<GetUserPoolClientsResult> getUserPoolClientsPlain(InvokeArgs args) {
+        return getUserPoolClientsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::UserPoolClient
+     * 
+     */
+    public static Output<GetUserPoolClientsResult> getUserPoolClients(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getUserPoolClients:getUserPoolClients", TypeShape.of(GetUserPoolClientsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::UserPoolClient
+     * 
+     */
+    public static Output<GetUserPoolClientsResult> getUserPoolClients(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getUserPoolClients:getUserPoolClients", TypeShape.of(GetUserPoolClientsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::UserPoolClient
+     * 
+     */
+    public static CompletableFuture<GetUserPoolClientsResult> getUserPoolClientsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:id/getUserPoolClients:getUserPoolClients", TypeShape.of(GetUserPoolClientsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Plural Data Source schema for Volcengine::ID::UserPool
@@ -456,6 +763,139 @@ public final class IdFunctions {
      */
     public static CompletableFuture<GetUserPoolsResult> getUserPoolsPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("volcenginecc:id/getUserPools:getUserPools", TypeShape.of(GetUserPoolsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::User
+     * 
+     */
+    public static Output<GetUsersResult> getUsers() {
+        return getUsers(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::User
+     * 
+     */
+    public static CompletableFuture<GetUsersResult> getUsersPlain() {
+        return getUsersPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::User
+     * 
+     */
+    public static Output<GetUsersResult> getUsers(InvokeArgs args) {
+        return getUsers(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::User
+     * 
+     */
+    public static CompletableFuture<GetUsersResult> getUsersPlain(InvokeArgs args) {
+        return getUsersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::User
+     * 
+     */
+    public static Output<GetUsersResult> getUsers(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getUsers:getUsers", TypeShape.of(GetUsersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::User
+     * 
+     */
+    public static Output<GetUsersResult> getUsers(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getUsers:getUsers", TypeShape.of(GetUsersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::User
+     * 
+     */
+    public static CompletableFuture<GetUsersResult> getUsersPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:id/getUsers:getUsers", TypeShape.of(GetUsersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::WorkloadIdentity
+     * 
+     */
+    public static Output<GetWorkloadIdentitiesResult> getWorkloadIdentities() {
+        return getWorkloadIdentities(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::WorkloadIdentity
+     * 
+     */
+    public static CompletableFuture<GetWorkloadIdentitiesResult> getWorkloadIdentitiesPlain() {
+        return getWorkloadIdentitiesPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::WorkloadIdentity
+     * 
+     */
+    public static Output<GetWorkloadIdentitiesResult> getWorkloadIdentities(InvokeArgs args) {
+        return getWorkloadIdentities(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::WorkloadIdentity
+     * 
+     */
+    public static CompletableFuture<GetWorkloadIdentitiesResult> getWorkloadIdentitiesPlain(InvokeArgs args) {
+        return getWorkloadIdentitiesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::WorkloadIdentity
+     * 
+     */
+    public static Output<GetWorkloadIdentitiesResult> getWorkloadIdentities(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getWorkloadIdentities:getWorkloadIdentities", TypeShape.of(GetWorkloadIdentitiesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::WorkloadIdentity
+     * 
+     */
+    public static Output<GetWorkloadIdentitiesResult> getWorkloadIdentities(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getWorkloadIdentities:getWorkloadIdentities", TypeShape.of(GetWorkloadIdentitiesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::ID::WorkloadIdentity
+     * 
+     */
+    public static CompletableFuture<GetWorkloadIdentitiesResult> getWorkloadIdentitiesPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:id/getWorkloadIdentities:getWorkloadIdentities", TypeShape.of(GetWorkloadIdentitiesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::WorkloadIdentity
+     * 
+     */
+    public static Output<GetWorkloadIdentityResult> getWorkloadIdentity(GetWorkloadIdentityArgs args) {
+        return getWorkloadIdentity(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::ID::WorkloadIdentity
+     * 
+     */
+    public static CompletableFuture<GetWorkloadIdentityResult> getWorkloadIdentityPlain(GetWorkloadIdentityPlainArgs args) {
+        return getWorkloadIdentityPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::ID::WorkloadIdentity
+     * 
+     */
+    public static Output<GetWorkloadIdentityResult> getWorkloadIdentity(GetWorkloadIdentityArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getWorkloadIdentity:getWorkloadIdentity", TypeShape.of(GetWorkloadIdentityResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::WorkloadIdentity
+     * 
+     */
+    public static Output<GetWorkloadIdentityResult> getWorkloadIdentity(GetWorkloadIdentityArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:id/getWorkloadIdentity:getWorkloadIdentity", TypeShape.of(GetWorkloadIdentityResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::ID::WorkloadIdentity
+     * 
+     */
+    public static CompletableFuture<GetWorkloadIdentityResult> getWorkloadIdentityPlain(GetWorkloadIdentityPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:id/getWorkloadIdentity:getWorkloadIdentity", TypeShape.of(GetWorkloadIdentityResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Data Source schema for Volcengine::ID::WorkloadPool
