@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Instance{}
 	case "volcenginecc:filenas/mountPoint:MountPoint":
 		r = &MountPoint{}
+	case "volcenginecc:filenas/permissionGroup:PermissionGroup":
+		r = &PermissionGroup{}
 	case "volcenginecc:filenas/snapshot:Snapshot":
 		r = &Snapshot{}
 	default:
@@ -48,6 +50,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"volcenginecc",
 		"filenas/mountPoint",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"volcenginecc",
+		"filenas/permissionGroup",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

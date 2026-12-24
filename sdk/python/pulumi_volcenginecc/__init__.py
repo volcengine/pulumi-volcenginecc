@@ -459,6 +459,14 @@ _utilities.register(
  },
  {
   "pkg": "volcenginecc",
+  "mod": "apig/route",
+  "fqn": "pulumi_volcenginecc.apig",
+  "classes": {
+   "volcenginecc:apig/route:Route": "Route"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
   "mod": "apig/upstream",
   "fqn": "pulumi_volcenginecc.apig",
   "classes": {
@@ -1195,6 +1203,14 @@ _utilities.register(
  },
  {
   "pkg": "volcenginecc",
+  "mod": "filenas/permissionGroup",
+  "fqn": "pulumi_volcenginecc.filenas",
+  "classes": {
+   "volcenginecc:filenas/permissionGroup:PermissionGroup": "PermissionGroup"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
   "mod": "filenas/snapshot",
   "fqn": "pulumi_volcenginecc.filenas",
   "classes": {
@@ -1239,6 +1255,14 @@ _utilities.register(
   "fqn": "pulumi_volcenginecc.fwcenter",
   "classes": {
    "volcenginecc:fwcenter/natFireWallControlPolicy:NatFireWallControlPolicy": "NatFireWallControlPolicy"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
+  "mod": "fwcenter/vpcFireWall",
+  "fqn": "pulumi_volcenginecc.fwcenter",
+  "classes": {
+   "volcenginecc:fwcenter/vpcFireWall:VpcFireWall": "VpcFireWall"
   }
  },
  {

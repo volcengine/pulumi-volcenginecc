@@ -22,6 +22,8 @@ import com.volcengine.volcenginecc.fwcenter.inputs.GetNatFireWallControlPolicyPl
 import com.volcengine.volcenginecc.fwcenter.inputs.GetNatFireWallPlainArgs;
 import com.volcengine.volcenginecc.fwcenter.inputs.GetVpcFireWallAclRuleArgs;
 import com.volcengine.volcenginecc.fwcenter.inputs.GetVpcFireWallAclRulePlainArgs;
+import com.volcengine.volcenginecc.fwcenter.inputs.GetVpcFireWallArgs;
+import com.volcengine.volcenginecc.fwcenter.inputs.GetVpcFireWallPlainArgs;
 import com.volcengine.volcenginecc.fwcenter.outputs.GetAddressBookResult;
 import com.volcengine.volcenginecc.fwcenter.outputs.GetAddressBooksResult;
 import com.volcengine.volcenginecc.fwcenter.outputs.GetControlPoliciesResult;
@@ -34,6 +36,8 @@ import com.volcengine.volcenginecc.fwcenter.outputs.GetNatFireWallResult;
 import com.volcengine.volcenginecc.fwcenter.outputs.GetNatFireWallsResult;
 import com.volcengine.volcenginecc.fwcenter.outputs.GetVpcFireWallAclRuleResult;
 import com.volcengine.volcenginecc.fwcenter.outputs.GetVpcFireWallAclRulesResult;
+import com.volcengine.volcenginecc.fwcenter.outputs.GetVpcFireWallResult;
+import com.volcengine.volcenginecc.fwcenter.outputs.GetVpcFireWallsResult;
 import java.util.concurrent.CompletableFuture;
 
 public final class FwcenterFunctions {
@@ -458,6 +462,41 @@ public final class FwcenterFunctions {
         return Deployment.getInstance().invokeAsync("volcenginecc:fwcenter/getNatFireWalls:getNatFireWalls", TypeShape.of(GetNatFireWallsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Data Source schema for Volcengine::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallResult> getVpcFireWall(GetVpcFireWallArgs args) {
+        return getVpcFireWall(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::FWCenter::VpcFirewall
+     * 
+     */
+    public static CompletableFuture<GetVpcFireWallResult> getVpcFireWallPlain(GetVpcFireWallPlainArgs args) {
+        return getVpcFireWallPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallResult> getVpcFireWall(GetVpcFireWallArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:fwcenter/getVpcFireWall:getVpcFireWall", TypeShape.of(GetVpcFireWallResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallResult> getVpcFireWall(GetVpcFireWallArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:fwcenter/getVpcFireWall:getVpcFireWall", TypeShape.of(GetVpcFireWallResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::FWCenter::VpcFirewall
+     * 
+     */
+    public static CompletableFuture<GetVpcFireWallResult> getVpcFireWallPlain(GetVpcFireWallPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:fwcenter/getVpcFireWall:getVpcFireWall", TypeShape.of(GetVpcFireWallResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * Data Source schema for Volcengine::FWCenter::VpcFirewallAclRule
      * 
      */
@@ -540,5 +579,54 @@ public final class FwcenterFunctions {
      */
     public static CompletableFuture<GetVpcFireWallAclRulesResult> getVpcFireWallAclRulesPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("volcenginecc:fwcenter/getVpcFireWallAclRules:getVpcFireWallAclRules", TypeShape.of(GetVpcFireWallAclRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallsResult> getVpcFireWalls() {
+        return getVpcFireWalls(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::FWCenter::VpcFirewall
+     * 
+     */
+    public static CompletableFuture<GetVpcFireWallsResult> getVpcFireWallsPlain() {
+        return getVpcFireWallsPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallsResult> getVpcFireWalls(InvokeArgs args) {
+        return getVpcFireWalls(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::FWCenter::VpcFirewall
+     * 
+     */
+    public static CompletableFuture<GetVpcFireWallsResult> getVpcFireWallsPlain(InvokeArgs args) {
+        return getVpcFireWallsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallsResult> getVpcFireWalls(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:fwcenter/getVpcFireWalls:getVpcFireWalls", TypeShape.of(GetVpcFireWallsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::FWCenter::VpcFirewall
+     * 
+     */
+    public static Output<GetVpcFireWallsResult> getVpcFireWalls(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:fwcenter/getVpcFireWalls:getVpcFireWalls", TypeShape.of(GetVpcFireWallsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::FWCenter::VpcFirewall
+     * 
+     */
+    public static CompletableFuture<GetVpcFireWallsResult> getVpcFireWallsPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:fwcenter/getVpcFireWalls:getVpcFireWalls", TypeShape.of(GetVpcFireWallsResult.class), args, Utilities.withVersion(options));
     }
 }
