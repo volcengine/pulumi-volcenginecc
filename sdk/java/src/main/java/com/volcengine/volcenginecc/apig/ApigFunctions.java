@@ -16,6 +16,8 @@ import com.volcengine.volcenginecc.apig.inputs.GetGatewayArgs;
 import com.volcengine.volcenginecc.apig.inputs.GetGatewayPlainArgs;
 import com.volcengine.volcenginecc.apig.inputs.GetGatewayServiceArgs;
 import com.volcengine.volcenginecc.apig.inputs.GetGatewayServicePlainArgs;
+import com.volcengine.volcenginecc.apig.inputs.GetRouteArgs;
+import com.volcengine.volcenginecc.apig.inputs.GetRoutePlainArgs;
 import com.volcengine.volcenginecc.apig.inputs.GetUpstreamArgs;
 import com.volcengine.volcenginecc.apig.inputs.GetUpstreamPlainArgs;
 import com.volcengine.volcenginecc.apig.inputs.GetUpstreamSourceArgs;
@@ -26,6 +28,8 @@ import com.volcengine.volcenginecc.apig.outputs.GetGatewayResult;
 import com.volcengine.volcenginecc.apig.outputs.GetGatewayServiceResult;
 import com.volcengine.volcenginecc.apig.outputs.GetGatewayServicesResult;
 import com.volcengine.volcenginecc.apig.outputs.GetGatewaysResult;
+import com.volcengine.volcenginecc.apig.outputs.GetRouteResult;
+import com.volcengine.volcenginecc.apig.outputs.GetRoutesResult;
 import com.volcengine.volcenginecc.apig.outputs.GetUpstreamResult;
 import com.volcengine.volcenginecc.apig.outputs.GetUpstreamSourceResult;
 import com.volcengine.volcenginecc.apig.outputs.GetUpstreamSourcesResult;
@@ -284,6 +288,90 @@ public final class ApigFunctions {
      */
     public static CompletableFuture<GetGatewaysResult> getGatewaysPlain(InvokeArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("volcenginecc:apig/getGateways:getGateways", TypeShape.of(GetGatewaysResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::APIG::Route
+     * 
+     */
+    public static Output<GetRouteResult> getRoute(GetRouteArgs args) {
+        return getRoute(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::APIG::Route
+     * 
+     */
+    public static CompletableFuture<GetRouteResult> getRoutePlain(GetRoutePlainArgs args) {
+        return getRoutePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Data Source schema for Volcengine::APIG::Route
+     * 
+     */
+    public static Output<GetRouteResult> getRoute(GetRouteArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:apig/getRoute:getRoute", TypeShape.of(GetRouteResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::APIG::Route
+     * 
+     */
+    public static Output<GetRouteResult> getRoute(GetRouteArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:apig/getRoute:getRoute", TypeShape.of(GetRouteResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Data Source schema for Volcengine::APIG::Route
+     * 
+     */
+    public static CompletableFuture<GetRouteResult> getRoutePlain(GetRoutePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:apig/getRoute:getRoute", TypeShape.of(GetRouteResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::APIG::Route
+     * 
+     */
+    public static Output<GetRoutesResult> getRoutes() {
+        return getRoutes(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::APIG::Route
+     * 
+     */
+    public static CompletableFuture<GetRoutesResult> getRoutesPlain() {
+        return getRoutesPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::APIG::Route
+     * 
+     */
+    public static Output<GetRoutesResult> getRoutes(InvokeArgs args) {
+        return getRoutes(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::APIG::Route
+     * 
+     */
+    public static CompletableFuture<GetRoutesResult> getRoutesPlain(InvokeArgs args) {
+        return getRoutesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Plural Data Source schema for Volcengine::APIG::Route
+     * 
+     */
+    public static Output<GetRoutesResult> getRoutes(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:apig/getRoutes:getRoutes", TypeShape.of(GetRoutesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::APIG::Route
+     * 
+     */
+    public static Output<GetRoutesResult> getRoutes(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("volcenginecc:apig/getRoutes:getRoutes", TypeShape.of(GetRoutesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Plural Data Source schema for Volcengine::APIG::Route
+     * 
+     */
+    public static CompletableFuture<GetRoutesResult> getRoutesPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("volcenginecc:apig/getRoutes:getRoutes", TypeShape.of(GetRoutesResult.class), args, Utilities.withVersion(options));
     }
     /**
      * Data Source schema for Volcengine::APIG::Upstream

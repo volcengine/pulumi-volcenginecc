@@ -27,6 +27,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Gateway{}
 	case "volcenginecc:apig/gatewayService:GatewayService":
 		r = &GatewayService{}
+	case "volcenginecc:apig/route:Route":
+		r = &Route{}
 	case "volcenginecc:apig/upstream:Upstream":
 		r = &Upstream{}
 	case "volcenginecc:apig/upstreamSource:UpstreamSource":
@@ -57,6 +59,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"volcenginecc",
 		"apig/gatewayService",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"volcenginecc",
+		"apig/route",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
