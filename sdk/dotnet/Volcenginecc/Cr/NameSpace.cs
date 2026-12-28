@@ -25,9 +25,10 @@ namespace Volcengine.Pulumi.Volcenginecc.Cr
     /// {
     ///     var namespaceDemo = new Volcenginecc.Cr.NameSpace("NamespaceDemo", new()
     ///     {
-    ///         Registry = "test",
-    ///         Name = "testnamespace",
+    ///         Registry = "demo-registry",
+    ///         Name = "demo-namespace",
     ///         Project = "default",
+    ///         RepositoryDefaultAccessLevel = "Private",
     ///     });
     /// 
     /// });
@@ -65,6 +66,12 @@ namespace Volcengine.Pulumi.Volcenginecc.Cr
         /// </summary>
         [Output("registry")]
         public Output<string> Registry { get; private set; } = null!;
+
+        /// <summary>
+        /// Default access level for artifact repository, only set when creating a namespace
+        /// </summary>
+        [Output("repositoryDefaultAccessLevel")]
+        public Output<string> RepositoryDefaultAccessLevel { get; private set; } = null!;
 
 
         /// <summary>
@@ -131,6 +138,12 @@ namespace Volcengine.Pulumi.Volcenginecc.Cr
         [Input("registry", required: true)]
         public Input<string> Registry { get; set; } = null!;
 
+        /// <summary>
+        /// Default access level for artifact repository, only set when creating a namespace
+        /// </summary>
+        [Input("repositoryDefaultAccessLevel")]
+        public Input<string>? RepositoryDefaultAccessLevel { get; set; }
+
         public NameSpaceArgs()
         {
         }
@@ -162,6 +175,12 @@ namespace Volcengine.Pulumi.Volcenginecc.Cr
         /// </summary>
         [Input("registry")]
         public Input<string>? Registry { get; set; }
+
+        /// <summary>
+        /// Default access level for artifact repository, only set when creating a namespace
+        /// </summary>
+        [Input("repositoryDefaultAccessLevel")]
+        public Input<string>? RepositoryDefaultAccessLevel { get; set; }
 
         public NameSpaceState()
         {

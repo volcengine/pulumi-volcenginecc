@@ -14,9 +14,10 @@ import * as utilities from "../utilities";
  * import * as volcenginecc from "@volcengine/pulumi-volcenginecc";
  *
  * const namespaceDemo = new volcenginecc.cr.NameSpace("NamespaceDemo", {
- *     registry: "test",
- *     name: "testnamespace",
+ *     registry: "demo-registry",
+ *     name: "demo-namespace",
  *     project: "default",
+ *     repositoryDefaultAccessLevel: "Private",
  * });
  * ```
  *
@@ -70,6 +71,10 @@ export class NameSpace extends pulumi.CustomResource {
      * Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
      */
     declare public readonly registry: pulumi.Output<string>;
+    /**
+     * Default access level for artifact repository, only set when creating a namespace
+     */
+    declare public readonly repositoryDefaultAccessLevel: pulumi.Output<string>;
 
     /**
      * Create a NameSpace resource with the given unique name, arguments, and options.
@@ -88,6 +93,7 @@ export class NameSpace extends pulumi.CustomResource {
             resourceInputs["name"] = state?.name;
             resourceInputs["project"] = state?.project;
             resourceInputs["registry"] = state?.registry;
+            resourceInputs["repositoryDefaultAccessLevel"] = state?.repositoryDefaultAccessLevel;
         } else {
             const args = argsOrState as NameSpaceArgs | undefined;
             if (args?.name === undefined && !opts.urn) {
@@ -99,6 +105,7 @@ export class NameSpace extends pulumi.CustomResource {
             resourceInputs["name"] = args?.name;
             resourceInputs["project"] = args?.project;
             resourceInputs["registry"] = args?.registry;
+            resourceInputs["repositoryDefaultAccessLevel"] = args?.repositoryDefaultAccessLevel;
             resourceInputs["createdTime"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -126,6 +133,10 @@ export interface NameSpaceState {
      * Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
      */
     registry?: pulumi.Input<string | undefined>;
+    /**
+     * Default access level for artifact repository, only set when creating a namespace
+     */
+    repositoryDefaultAccessLevel?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -144,4 +155,8 @@ export interface NameSpaceArgs {
      * Specify the image repository instance name. Obtain it via ListRegistries or from the instance list page in the image repository console.
      */
     registry: pulumi.Input<string>;
+    /**
+     * Default access level for artifact repository, only set when creating a namespace
+     */
+    repositoryDefaultAccessLevel?: pulumi.Input<string | undefined>;
 }

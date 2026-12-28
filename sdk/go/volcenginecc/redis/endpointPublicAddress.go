@@ -29,9 +29,9 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := redis.NewEndpointPublicAddress(ctx, "RedisEndpointPublicAddressDemo", &redis.EndpointPublicAddressArgs{
-//				InstanceId: pulumi.String("redis-cnlfii2cw1xxxxxx"),
+//				InstanceId: pulumi.String("redis-example"),
 //				Port:       pulumi.Int(6379),
-//				EipId:      pulumi.String("eip-w08rcc38bsw0865yxxxxx"),
+//				EipId:      pulumi.String("eip-example"),
 //			})
 //			if err != nil {
 //				return err
@@ -45,7 +45,7 @@ import (
 // ## Import
 //
 // ```sh
-// $ pulumi import volcenginecc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id|eip_id"
+// $ pulumi import volcenginecc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id"
 // ```
 type EndpointPublicAddress struct {
 	pulumi.CustomResourceState

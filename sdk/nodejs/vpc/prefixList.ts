@@ -16,18 +16,17 @@ import * as utilities from "../utilities";
  * import * as volcenginecc from "@volcengine/pulumi-volcenginecc";
  *
  * const prefixlistDemo = new volcenginecc.vpc.PrefixList("PrefixlistDemo", {
- *     description: "PrefixlistDemo Example",
+ *     prefixListName: "my-prefix-list",
+ *     description: "Application network prefixes",
  *     ipVersion: "IPv4",
  *     maxEntries: 20,
- *     prefixListName: "my-prefix-list",
- *     projectName: "default",
  *     prefixListEntries: [{
- *         cidr: "192.168.0.0/*",
- *         description: "privite description",
+ *         cidr: "192.0.2.0/24",
+ *         description: "Application subnet",
  *     }],
  *     tags: [{
  *         key: "env",
- *         value: "test",
+ *         value: "demo",
  *     }],
  * });
  * ```

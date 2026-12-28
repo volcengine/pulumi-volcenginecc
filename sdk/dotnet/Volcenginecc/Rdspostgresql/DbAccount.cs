@@ -25,11 +25,11 @@ namespace Volcengine.Pulumi.Volcenginecc.Rdspostgresql
     /// {
     ///     var rDSPostgreSQLDBAccountNormalDemo = new Volcenginecc.Rdspostgresql.DbAccount("RDSPostgreSQLDBAccountNormalDemo", new()
     ///     {
-    ///         InstanceId = "postgres-xxxxxxx",
-    ///         AccountName = "ccapi-test-Normal",
-    ///         AccountPassword = "**********",
+    ///         InstanceId = "postgres-example",
+    ///         AccountName = "demo_user",
+    ///         AccountPassword = "ExampleOnly_2026!",
     ///         AccountType = "Normal",
-    ///         AccountPrivileges = "Inherit,Login,CreateRole,CreateDB",
+    ///         AccountPrivileges = "Inherit,Login",
     ///         NotAllowPrivileges = new[]
     ///         {
     ///             "DDL",
@@ -65,6 +65,12 @@ namespace Volcengine.Pulumi.Volcenginecc.Rdspostgresql
         /// </summary>
         [Output("accountPrivileges")]
         public Output<string> AccountPrivileges { get; private set; } = null!;
+
+        /// <summary>
+        /// Account Status. Unavailable: Not Available. Available: Available.
+        /// </summary>
+        [Output("accountStatus")]
+        public Output<string> AccountStatus { get; private set; } = null!;
 
         /// <summary>
         /// Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.
@@ -158,8 +164,8 @@ namespace Volcengine.Pulumi.Volcenginecc.Rdspostgresql
         /// <summary>
         /// Instance ID
         /// </summary>
-        [Input("instanceId")]
-        public Input<string>? InstanceId { get; set; }
+        [Input("instanceId", required: true)]
+        public Input<string> InstanceId { get; set; } = null!;
 
         [Input("notAllowPrivileges")]
         private InputList<string>? _notAllowPrivileges;
@@ -198,6 +204,12 @@ namespace Volcengine.Pulumi.Volcenginecc.Rdspostgresql
         /// </summary>
         [Input("accountPrivileges")]
         public Input<string>? AccountPrivileges { get; set; }
+
+        /// <summary>
+        /// Account Status. Unavailable: Not Available. Available: Available.
+        /// </summary>
+        [Input("accountStatus")]
+        public Input<string>? AccountStatus { get; set; }
 
         /// <summary>
         /// Database account type. Valid values: Super: High privilege account. Normal: Normal account. InstanceReadOnly: Instance read-only account.

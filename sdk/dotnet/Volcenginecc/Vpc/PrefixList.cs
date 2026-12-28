@@ -25,17 +25,16 @@ namespace Volcengine.Pulumi.Volcenginecc.Vpc
     /// {
     ///     var prefixlistDemo = new Volcenginecc.Vpc.PrefixList("PrefixlistDemo", new()
     ///     {
-    ///         Description = "PrefixlistDemo Example",
+    ///         PrefixListName = "my-prefix-list",
+    ///         Description = "Application network prefixes",
     ///         IpVersion = "IPv4",
     ///         MaxEntries = 20,
-    ///         PrefixListName = "my-prefix-list",
-    ///         ProjectName = "default",
     ///         PrefixListEntries = new[]
     ///         {
     ///             new Volcenginecc.Vpc.Inputs.PrefixListPrefixListEntryArgs
     ///             {
-    ///                 Cidr = "192.168.0.0/*",
-    ///                 Description = "privite description",
+    ///                 Cidr = "192.0.2.0/24",
+    ///                 Description = "Application subnet",
     ///             },
     ///         },
     ///         Tags = new[]
@@ -43,7 +42,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Vpc
     ///             new Volcenginecc.Vpc.Inputs.PrefixListTagArgs
     ///             {
     ///                 Key = "env",
-    ///                 Value = "test",
+    ///                 Value = "demo",
     ///             },
     ///         },
     ///     });

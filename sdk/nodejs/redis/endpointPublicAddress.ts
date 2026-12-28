@@ -14,16 +14,16 @@ import * as utilities from "../utilities";
  * import * as volcenginecc from "@volcengine/pulumi-volcenginecc";
  *
  * const redisEndpointPublicAddressDemo = new volcenginecc.redis.EndpointPublicAddress("RedisEndpointPublicAddressDemo", {
- *     instanceId: "redis-cnlfii2cw1xxxxxx",
+ *     instanceId: "redis-example",
  *     port: 6379,
- *     eipId: "eip-w08rcc38bsw0865yxxxxx",
+ *     eipId: "eip-example",
  * });
  * ```
  *
  * ## Import
  *
  * ```sh
- * $ pulumi import volcenginecc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id|eip_id"
+ * $ pulumi import volcenginecc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id"
  * ```
  */
 export class EndpointPublicAddress extends pulumi.CustomResource {
