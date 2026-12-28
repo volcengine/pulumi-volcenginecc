@@ -37,6 +37,9 @@ namespace Volcengine.Pulumi.Volcenginecc.Tos.Inputs
         [Input("lifecycleRuleId")]
         public Input<string>? LifecycleRuleId { get; set; }
 
+        /// <summary>
+        /// Expiration and deletion configuration for historical version objects
+        /// </summary>
         [Input("noCurrentVersionExpiration")]
         public Input<Inputs.BucketLifecycleConfigNoCurrentVersionExpirationArgs>? NoCurrentVersionExpiration { get; set; }
 

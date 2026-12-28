@@ -278,15 +278,15 @@ class EndpointPublicAddress(pulumi.CustomResource):
         import pulumi_volcenginecc as volcenginecc
 
         redis_endpoint_public_address_demo = volcenginecc.redis.EndpointPublicAddress("RedisEndpointPublicAddressDemo",
-            instance_id="redis-cnlfii2cw1xxxxxx",
+            instance_id="redis-example",
             port=6379,
-            eip_id="eip-w08rcc38bsw0865yxxxxx")
+            eip_id="eip-example")
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import volcenginecc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id|eip_id"
+        $ pulumi import volcenginecc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id"
         ```
 
 
@@ -314,15 +314,15 @@ class EndpointPublicAddress(pulumi.CustomResource):
         import pulumi_volcenginecc as volcenginecc
 
         redis_endpoint_public_address_demo = volcenginecc.redis.EndpointPublicAddress("RedisEndpointPublicAddressDemo",
-            instance_id="redis-cnlfii2cw1xxxxxx",
+            instance_id="redis-example",
             port=6379,
-            eip_id="eip-w08rcc38bsw0865yxxxxx")
+            eip_id="eip-example")
         ```
 
         ## Import
 
         ```sh
-        $ pulumi import volcenginecc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id|eip_id"
+        $ pulumi import volcenginecc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id"
         ```
 
 

@@ -25,9 +25,9 @@ namespace Volcengine.Pulumi.Volcenginecc.Redis
     /// {
     ///     var redisEndpointPublicAddressDemo = new Volcenginecc.Redis.EndpointPublicAddress("RedisEndpointPublicAddressDemo", new()
     ///     {
-    ///         InstanceId = "redis-cnlfii2cw1xxxxxx",
+    ///         InstanceId = "redis-example",
     ///         Port = 6379,
-    ///         EipId = "eip-w08rcc38bsw0865yxxxxx",
+    ///         EipId = "eip-example",
     ///     });
     /// 
     /// });
@@ -36,7 +36,7 @@ namespace Volcengine.Pulumi.Volcenginecc.Redis
     /// ## Import
     /// 
     /// ```sh
-    /// $ pulumi import volcenginecc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id|eip_id"
+    /// $ pulumi import volcenginecc:redis/endpointPublicAddress:EndpointPublicAddress example "instance_id"
     /// ```
     /// </summary>
     [VolcengineccResourceType("volcenginecc:redis/endpointPublicAddress:EndpointPublicAddress")]

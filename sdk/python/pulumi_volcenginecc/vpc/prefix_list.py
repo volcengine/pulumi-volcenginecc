@@ -407,18 +407,17 @@ class PrefixList(pulumi.CustomResource):
         import pulumi_volcenginecc as volcenginecc
 
         prefixlist_demo = volcenginecc.vpc.PrefixList("PrefixlistDemo",
-            description="PrefixlistDemo Example",
+            prefix_list_name="my-prefix-list",
+            description="Application network prefixes",
             ip_version="IPv4",
             max_entries=20,
-            prefix_list_name="my-prefix-list",
-            project_name="default",
             prefix_list_entries=[{
-                "cidr": "192.168.0.0/*",
-                "description": "privite description",
+                "cidr": "192.0.2.0/24",
+                "description": "Application subnet",
             }],
             tags=[{
                 "key": "env",
-                "value": "test",
+                "value": "demo",
             }])
         ```
 
@@ -457,18 +456,17 @@ class PrefixList(pulumi.CustomResource):
         import pulumi_volcenginecc as volcenginecc
 
         prefixlist_demo = volcenginecc.vpc.PrefixList("PrefixlistDemo",
-            description="PrefixlistDemo Example",
+            prefix_list_name="my-prefix-list",
+            description="Application network prefixes",
             ip_version="IPv4",
             max_entries=20,
-            prefix_list_name="my-prefix-list",
-            project_name="default",
             prefix_list_entries=[{
-                "cidr": "192.168.0.0/*",
-                "description": "privite description",
+                "cidr": "192.0.2.0/24",
+                "description": "Application subnet",
             }],
             tags=[{
                 "key": "env",
-                "value": "test",
+                "value": "demo",
             }])
         ```
 

@@ -1315,6 +1315,14 @@ _utilities.register(
  },
  {
   "pkg": "volcenginecc",
+  "mod": "hbase/allowList",
+  "fqn": "pulumi_volcenginecc.hbase",
+  "classes": {
+   "volcenginecc:hbase/allowList:AllowList": "AllowList"
+  }
+ },
+ {
+  "pkg": "volcenginecc",
   "mod": "hbase/instance",
   "fqn": "pulumi_volcenginecc.hbase",
   "classes": {
